@@ -12,7 +12,7 @@ The [counts and checks](research/review.md) cover 484 execution records, 177 Boa
 
 Run `python tools/build_data.py export.xlsx`, then `node tools/audit_evidence.cjs` and `node tools/audit_evidence.cjs --check`. Work on a draft branch. Push to `main` only when Kevin approves that version. Use a full checkout for new scans. For unchanged scans in a sparse checkout, GTD_CERT_MANIFEST may point to the prior certificates.js from the same revision. This reuses only scan layout metadata and checks paths against source-assets.csv. Superseded newspaper captures are inventoried from that CSV. Check new scans directly.
 
-The site is at https://kevinhegg.github.io/virginiasexecuted/. This repository starts with a fresh history. The scans in `clips/` and `img/certs/` are compressed copies at the original pixel size, so that the site stays under the 1 GB limit for GitHub Pages.
+The site is at https://kevinhegg.github.io/VirginiasExecuted/. This repository starts with a fresh history. The scans in `clips/` and `img/certs/` are compressed copies at the original pixel size, so that the site stays under the 1 GB limit for GitHub Pages.
 
 ## Reviewing the trial evidence
 

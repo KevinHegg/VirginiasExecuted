@@ -29,7 +29,7 @@ Sheet, the **comprehensive master**:
 6. Reread the sentences around numbers that moved (they are `<span data-stat="...">` in `index.html`). The
    numbers update themselves; the sentences do not.
 7. Commit `data/`, `clips/` and any page changes on a draft branch. Push to `main` only when Kevin approves that
-   version. GitHub Pages serves the `main` branch at https://kevinhegg.github.io/virginiasexecuted/
+   version. GitHub Pages serves the `main` branch at https://kevinhegg.github.io/VirginiasExecuted/
 8. New scans: keep the pixel size, but compress them (grayscale JPEG at about quality 70, or a PNG with a small
    palette). The published site must stay well under 1 GB.
 

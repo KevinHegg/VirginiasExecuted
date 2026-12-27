@@ -12,7 +12,7 @@ from collections import defaultdict, Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = 'https://kevinhegg.github.io/virginiasexecuted/'
+BASE = 'https://kevinhegg.github.io/VirginiasExecuted/'
 
 def rows(name):
     with (ROOT / 'data' / name).open(newline='') as f:

@@ -4,7 +4,7 @@ const fs=require('node:fs'), path=require('node:path'), assert=require('node:ass
 global.window=global;
 for(const f of ['data/site-data','data/certificates','data/appeals','js/evidence']) require('../'+f+'.js');
 const {audit,byId,clips,texts,courts,catalog,provisional,key,eligible}=GTD_EVIDENCE;
-const base='https://kevinhegg.github.io/virginiasexecuted/';
+const base='https://kevinhegg.github.io/VirginiasExecuted/';
 const quote=x=>'"'+String(x??'').replaceAll('"','""')+'"';
 const unique=values=>[...new Set(values)];
 const join=list=>unique(list).join(' | ');
