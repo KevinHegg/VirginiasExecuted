@@ -66,7 +66,11 @@ const reviewed = require('./reviewed-clippings.json');
 const newPrintings = new Set(Object.values(reviewed).map(x=>x.images[0]));
 // Replacing a short scan of a printing already counted does not add a source.
 const replacements = new Set(Object.values(reviewed).filter(x=>x.existing).map(x=>x.images[0]));
-assert.equal(clips.length,895+newPrintings.size-replacements.size);
+// Earlier records for one printing can have separate scans in the baseline.
+const merged = Object.values(reviewed).filter(x=>x.consolidates);
+for (const x of merged) for (const id of x.consolidates) assert.deepEqual(reviewed[id].images,x.images);
+const duplicates = merged.reduce((n,x)=>n+x.consolidates.length-1,0);
+assert.equal(clips.length,895+newPrintings.size-replacements.size-duplicates);
 if(reviewed.A0411) assert.deepEqual(reviewed.A0134.images,reviewed.A0411.images);
 for(const [id,item] of Object.entries(reviewed)){
   const a=GTD_DATA.articles.find(r=>r.id===id);
