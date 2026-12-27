@@ -26,6 +26,7 @@ The pardon cases have a page of their own, `pardon.html`: the candidates, everyo
 |---|---|
 | `index.html` | Landing page, timeline and searchable case files. |
 | `mob.html` | Mob threats and due process: the eight effects, the cases and the counts. |
+| `due-process.html` | Juries, lawyers and time: who sat on the jury, how long it was out, when the accused got a lawyer, and how fast the case moved. |
 | `undertaker.html` | The Bliley company and the State Anatomical Board. The counts are typed by hand from the death records. |
 | `casefiles.html` | The illustrated case files. The text is in `js/cases.js`. |
 | `pardon.html` | The pardon cases: candidates, the full list and the Martinsville Seven. |
@@ -490,6 +491,23 @@ and nothing is said about a person that the sources do not say. Pictures cut for
 ## Open questions in the data
 
 Three records have no recorded race and two lack map coordinates. A0423 now documents the Board’s refusal of Charlie Cremeans’s request and reported shipment to Charlottesville. A0661 and A0662 support July 16 provisionally. A0418 and A0850 disagree on an execution date. See [review notes](research/review.md) for the denominators and [the build report](data/build-report.txt) for source rows requiring investigation.
+
+## Juries, lawyers and time (`due-process.html`)
+
+`due-process.html`, `css/due.css` and `js/due.js`, with a short part inside `#mob` on `index.html`. The facts are in
+`tools/due-process.csv`, written by hand: one row for each fact a source reports.
+
+| Topic | Value |
+|---|---|
+| `jury` | `yes` or `no`: did any Black person sit on the jury? Only when a source says so. |
+| `minutes` | How long the jury that chose death was out. |
+| `lawyer` | `none`, `day` (found on the day of the trial) or `days` (one or two days before). |
+| `trial` | Date of the alleged crime, a slash, and the first day of the first trial. |
+
+To add a case from a new transcript, add a row and run `python3 tools/build_due.py` after `build_data.py`. It checks the person
+and the source, and writes `data/due.js` and `data/due-process.csv`. Every count on the page is worked out from those rows; reread the
+sentences around a number that moved. `tools/due-sources.csv` links to the newspaper page for reports the site still shows only
+in part. Once the site has the full text, the link goes to the site.
 
 ## Mob threats and due process (`mob.html`)
 
