@@ -1,0 +1,88 @@
+Build of 2026-12-26
+
+THE NUMBERS ON THE SITE
+  executions 1880 through 1948      396
+  Board or medical school           175
+  other disposition                 153
+  unknown                            68
+  all records, every year           484
+  newspaper catalog rows           1401
+
+WHAT CHANGED SINCE THE LAST BUILD
+  Nothing that changes a number.
+
+TO LOOK AT
+  excluded by master:
+    - Kennedy, John — Excluded from executions. Reprieve and escape.
+    - Wilson, Arizona — Excluded from executions. Retained in the Board research.
+    - Neale, Albert — Excluded from executions. Duplicate retained for cross-reference.
+    - Chabrol, Andrew — Excluded from executions. Duplicate retained for cross-reference.
+  value to check:
+    - Executions row 447 (Archer Hines): race is "Mixed"; kept as written. The charts compare Black and White and set other values apart.
+    - Article A0032 (Richmond Planet (Richmond, Virginia), 1895-05-11): the article type "Editorial" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0581 (The Richmond News Leader, 1948-06-28): Reading is "Duplicate lead for A0264 (full transcription there)". Treated as not yet read. Use blank, Excerpt, Summary only, Search result only, Kevin Hegg's clipping note, or Quoted in.
+    - Article A0689 (The Times-Dispatch (Richmond, Va.), 1908-02-27): the article type "Death sentence (execution unverified)" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0696 (Lexington Gazette (Lexington, Va.), 1904-02-17): the article type "Reprieve or escape" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0697 (The Times-Dispatch (Richmond, Va.), 1904-03-15): the article type "Reprieve or escape" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0698 (Staunton Spectator and Vindicator (Staunton, Va.), 1904-03-18): the article type "Reprieve or escape" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0716 (Alexandria Gazette (Alexandria, Va.), 1870-08-19): the article type "Related execution report" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0718 (The Daily State Journal (Alexandria, Va.), 1871-07-26): the article type "Letter to the editor" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0768 (The Norfolk Virginian (Norfolk, Va.), 1873-12-16): the article type "Death before scheduled execution" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0770 (Pittsburgh Commercial Gazette (Pittsburgh, Pa.), 1881-11-12): the article type "Related execution report" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0779 (Daily Press (Newport News, Va.), 1961-02-19): the article type "Related execution report" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0784 (The News Leader (Staunton, Va.), 1932-01-31): the article type "Related report • connection unverified" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0958 (Delaware Tribune, and the Delaware State Journal, 1868-07-02): the article type "Death sentence (execution unverified)" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0962 (Richmond Dispatch, 1866-08-11): the article type "Death sentence (execution unverified)" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0963 (The Day Book (Norfolk, Va.), 1866-08-16): the article type "Death sentence (execution unverified)" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0964 (The Day Book (Norfolk, Va.), 1866-08-20): the article type "Death sentence (execution unverified)" is new. It appears under "All" in the press section but under none of the filters.
+    - Article H0245 (Richmond Dispatch, 1902-08-23): the article type "Report of the trial" is new. It appears under "All" in the press section but under none of the filters.
+    - Article H0326 (Danville Bee, 1947-07-25): the article type "Editorial" is new. It appears under "All" in the press section but under none of the filters.
+    - Article H0325 (Danville Bee, 1947-08-20): the article type "Report of a reprieve" is new. It appears under "All" in the press section but under none of the filters.
+    - Article H0324 (Danville Bee, 1947-12-11): the article type "Follow-up" is new. It appears under "All" in the press section but under none of the filters.
+    - Article H0327 (Danville Bee, 1952-01-24): the article type "Retrospective" is new. It appears under "All" in the press section but under none of the filters.
+    - Article H0230 (Richmond Planet, 1900-05-19): the article type "Editorial and trial report" is new. It appears under "All" in the press section but under none of the filters.
+    - Article H0262 (Richmond Planet, 1905-01-14): the article type "Report of sentencing" is new. It appears under "All" in the press section but under none of the filters.
+    - Article H0329 (Smithfield Times, 1954-01-14): the article type "Retrospective" is new. It appears under "All" in the press section but under none of the filters.
+    - Article H0330 (Danville Bee, 1951-01-04): the article type "Editorial" is new. It appears under "All" in the press section but under none of the filters.
+    - Article H0069 (Peninsula Enterprise, 1900-10-27): the article type "Newspaper clipping" is new. It appears under "All" in the press section but under none of the filters.
+    - 10 articles have no Genre (Reporting or Editorial), so they appear under neither: A0689, A0695, A0696, A0697, A0698, A0716, A0718, A0768, A0770, A0779
+  link broken:
+    - Article A0125 (Staunton Daily News, 1904-02-11) points to the execution ID "anat-19040212-unknown-01", which is not in the Executions tab. Shown as a general article.
+    - Article A0187 (Roanoke Times (Roanoke, Va.), 1910-11-30) points to the execution ID "anat-19101100-51540-01", which is not in the Executions tab. Shown as a general article.
+    - Article A0481 (Virginian-Pilot (Norfolk, Va.), 1911-09-15) names "Wilkes" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0526 (Daily Star (Fredericksburg, Va.), 1922-10-23) names "Beaumont, Faust" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0527 (Free Lance (Fredericksburg, Va.), 1922-10-24) names "Beaumont, Faust" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0528 (Culpeper Exponent (Culpeper, Va.), 1922-10-26) names "Beaumont, Faust" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0567 (Norfolk Virginian-Pilot (Norfolk, Va.), 1946-04-27) names "King, Alligood" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0604 (Daily Press (Newport News, Va.), 1959-02-22) names "Smith, Calvin" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0695 (The Roanoke Times (Roanoke, Va.), 1910-11-30) points to the execution ID "anat-19101100-51540-01", which is not in the Executions tab. Shown as a general article.
+    - Article A0696 (Lexington Gazette (Lexington, Va.), 1904-02-17) points to the execution ID "anat-19040212-unknown-01", which is not in the Executions tab. Shown as a general article.
+    - Article A0697 (The Times-Dispatch (Richmond, Va.), 1904-03-15) points to the execution ID "anat-19040212-unknown-01", which is not in the Executions tab. Shown as a general article.
+    - Article A0698 (Staunton Spectator and Vindicator (Staunton, Va.), 1904-03-18) points to the execution ID "anat-19040212-unknown-01", which is not in the Executions tab. Shown as a general article.
+    - Article A0768 (The Norfolk Virginian (Norfolk, Va.), 1873-12-16) names "Croxton, Andrew" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0770 (Pittsburgh Commercial Gazette (Pittsburgh, Pa.), 1881-11-12) names "Jenkins, Henry" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0958 (Delaware Tribune, and the Delaware State Journal, 1868-07-02) names "Unidentified man (possible Abel Anthony)" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0962 (Richmond Dispatch, 1866-08-11) names "Stamper, Solomon" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0963 (The Day Book (Norfolk, Va.), 1866-08-16) names "Stamper, Solomon" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0964 (The Day Book (Norfolk, Va.), 1866-08-20) names "Stamper, Solomon" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+  outside study period:
+    - Article A0608 (News Leader (Richmond, Va.), 1965-03-25)
+  execution excluded by source:
+    - Article A0953 (The Baltimore Sun (Baltimore, Md.), 1891-05-16) documents the commutation of Watson, Randall, not a completed execution. Shown as a general article.
+    - Article A0954 (Richmond Dispatch, 1891-05-20) documents the commutation of Watson, Randall, not a completed execution. Shown as a general article.
+  row held back:
+    - 2 article rows have no issue date and are left off the site: A0609 (Unknown (capture suffix0)); A0610 (Unknown (capture suffix206))
+  newspaper index:
+    - 0 citation-only entries remain in Kevin Hegg’s index after attaching readings.
+  not yet read:
+    - 12 of 1401 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 0 more are excerpts an assistant recorded and nobody has checked.
+
+FULL REGISTER AND EVIDENCE
+  Board or school 177, other 188, unresolved 119
+  Distinct clippings 1317, catalog rows without a reading 12
+  Death records 249, pages 251
+  Court entries 66, people 62
+  Family relationships 310 people, 702 relatives, 25 names withheld
+  Prison catalog descriptions 236
+  Next steps 81 records to request, 236 execution files with a box and folder
+  Pardon review 100, of whom 7 pardoned in 2021, trial summaries 100

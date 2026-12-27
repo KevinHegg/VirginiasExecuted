@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exhibit layout checks</title>
+<style>
+body{font:15px system-ui;margin:8px}label,button,a{margin-right:.6em}button,select{padding:.4em}
+iframe{display:block;border:1px solid #999;background:white;height:820px;margin-top:6px}
+output{display:block;font:14px/1.4 monospace;max-width:85ch;margin:.4em 0}
+</style>
+<h1 style="font-size:1rem">Exhibit layout checks</h1>
+<label>Width <select id="width"><option>390</option><option>320</option><option>768</option><option>1024</option><option>1280</option></select></label>
+<label>Page <select id="page"><option value="index">Exhibit</option><option value="sources">Sources</option><option value="casefiles">Reader</option></select></label>
+<button id="load">Load preview</button><button id="test" disabled>Check layout</button>
+<a href="../index.html" target="_blank">Open exhibit</a>
+<output id="result" aria-live="polite">Choose a width and load a preview.</output>
+<div id="frame"></div>
+<script>
+const id=s=>document.getElementById(s),result=id('result');
+let frame, page;
+id('load').onclick=()=>{
+  id('test').disabled=true;
+  page=id('page').value;
+  frame=document.createElement('iframe');
+  frame.width=id('width').value;
+  frame.title='Public exhibit';
+  result.value='Loading '+page+' at '+frame.width+' px…';
+  frame.onload=()=>{id('test').disabled=false;result.value=page+' at '+frame.width+' px. Ready to check.';};
+  frame.src='../'+page+'.html?layout=steps3'+(page==='casefiles'?'#pannell':'');
+  id('frame').replaceChildren(frame);
+};
+id('test').onclick=async()=>{
+  id('load').disabled=id('test').disabled=true;
+  const doc=frame.contentDocument,w=frame.contentWindow;
+  const get=s=>doc.getElementById(s),all=s=>Array.from(doc.querySelectorAll(s));
+  const tick=()=>new Promise(resolve=>w.requestAnimationFrame(()=>w.requestAnimationFrame(resolve)));
+  const problems=[],notes=[];
+  const check=(ok,msg)=>{if(!ok)problems.push(msg)};
+  result.value='Checking…';
+  try{
+    await doc.fonts.ready;
+    const root=doc.documentElement;
+    check(root.scrollWidth<=root.clientWidth+1,'page width '+root.scrollWidth);
+    notes.push(root.clientWidth+' px');
+    if(page==='casefiles'){
+      check(get('bar').scrollWidth<=get('bar').clientWidth,'header width');
+      check(get('canonical-case').getAttribute('href')==='index.html#r-anat-19320520-51083-01','case link');
+    }
+    if(page==='sources')check(all('#source-results .library-result').length>0,'inventory');
+    if(page==='index'){
+      const G=w.GTD;
+      check(G.S.n_all===G.ALL.length && G.S.n_exec===G.E.length,'period totals');
+      notes.push(G.S.n_all+' files, '+G.S.n_exec+' in comparison');
+      const heat=get('life-map'), range=get('year-slider');
+      check(heat.scrollWidth<=heat.clientWidth+1,'map width '+heat.scrollWidth);
+      check(all('#life-svg path[data-area]').length===133,'Virginia polygons');
+      check(get('life-total').textContent==='477 executions' && get('life-summary').textContent.includes('475 mapped'),'statewide coverage');
+      const places=get('life-list');
+      check(places.clientHeight>=88 && places.clientHeight<places.scrollHeight,'scrollable locality list');
+      check(get('life-chart-title').getBoundingClientRect().top-get('life-key').getBoundingClientRect().bottom<110,'chart follows map');
+      const setYear=y=>{range.value=y;range.dispatchEvent(new w.Event('input'));};
+      const select=(id,value)=>{get(id).value=value;get(id).dispatchEvent(new w.Event('change'));};
+      const bars=()=>all('#years i');
+      select('life-offense','rape-related');
+      check(bars().length===111 && get('life-total').textContent==='111 executions','rape-related filter');
+      check(all('#years i[data-race="Black"]').length===108,'Black count');
+      check(doc.querySelector('#years button[value="1951"] i').dataset.race==='White','1951 stack order');
+      select('life-race','White');
+      check(bars().length===3 && get('life-total').textContent==='3 executions','race and offense');
+      select('life-offense','attempt');
+      check(!bars().length && get('life-total').textContent==='0 executions','empty combination');
+      select('life-race','Black');
+      check(bars().length===29,'attempted rape');
+      get('life-reset').click();
+      check(bars().length===477 && get('life-total').textContent==='477 executions','clear filters');
+      const speeds=all('.playback-speed');
+      check(speeds.length===4 && !all('select.playback-speed').length,'speed controls');
+      for(const [id,direction,rate] of [
+        ['life-speed','slower','½×'],['map-speed','faster','1×'],['pn-pace','faster','2×'],
+        ['wire-speed','faster','3×'],['life-speed','slower','2×'],['map-speed','slower','1×']
+      ]){
+        get(id).querySelector('.'+direction).click();
+        check(speeds.every(c=>c.querySelector('b').textContent===rate &&
+          c.querySelector('.slower').disabled===(rate==='½×') &&
+          c.querySelector('.faster').disabled===(rate==='3×')),'speed '+rate);
+      }
+      check(all('#ai #ev-rates tr').length===2 && !all('[data-stat^="ai_"]:not(#ai *)').length,'comparison tables');
+      if(get('life-expand').offsetWidth){
+        get('life-expand').click();
+        check(get('life-chart').scrollWidth>get('life-chart').clientWidth,'wide timeline');
+        get('life-expand').click();
+      }
+      notes.push('race, offense, speed');
+      get('life-single').click();setYear(1951);
+      const city=doc.querySelector('#life-svg circle[data-area="51690"]');
+      city.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+      check(all('#life-list [data-record]').length===7,'Martinsville cases');
+      doc.querySelector('#life-list [data-record]').click();
+      check(!/original register listed|AI-assisted review/.test(get('rec-research').textContent),'case notes');
+      check(get('rec-pos').textContent.includes('of 7'),'local navigation');get('rec-close').click();
+      get('life-full').click();get('life-place').value='51165';get('life-place').dispatchEvent(new w.Event('change'));
+      check(get('life-list').textContent.includes('Pink Barbour'),'Rockingham');
+      get('life-full').click();get('life-play').click();
+      check(range.value==='1865' && get('life-total').textContent==='0 executions','play from start');
+      get('year-next').click();
+      check(range.value==='1866' && get('life-play').getAttribute('aria-pressed')==='false','pause on step');
+      get('life-full').click();
+      notes.push('county map');
+      const stories=w.GTD_ESSAYS.filter(f=>f.eid);
+      get('story-filter').click();await tick();
+      check(all('#results [data-record]').length===stories.length,'story filter');
+      for(const f of stories){
+        G.openRecord(f.eid);
+        const fold=doc.querySelector('.story-fold');
+        fold.open=true;await tick();
+        check(all('.story-passage').length===f.pages.length-1,f.id+' passages');
+        check(!get('rec-body').innerText.includes('[object Object]'),f.id+' text');
+        for(const el of [get('rec-body'),doc.querySelector('.rec-bar')])check(el.scrollWidth<=el.clientWidth+1,f.id+' '+el.className+' '+el.scrollWidth);
+        get('rec-close').click();await tick();
+      }
+      notes.push(stories.length+' stories');
+      get('filters').reset();await tick();
+      const rows=all('.full-register-row');
+      for(const row of rows){
+        row.click();await tick();
+        const count=Number(row.querySelector('.full-register-total').textContent);
+        check(get('result-count').textContent.match(/\d+/)?.[0]===String(count),'decade '+row.firstChild.textContent+' '+get('result-count').textContent);
+      }
+      notes.push(rows.length+' periods');
+      get('filters').reset();
+      const toggle=get('race-scope');toggle.click();
+      check(all('#chart-race .s-unknown').length===2,'race totals');toggle.click();
+      for(const [input,prev,next] of [['year-slider','year-prev','year-next'],['map-range','map-prev','map-next']]){
+        const start=+get(input).value;
+        get(prev).click();await tick();check(+get(input).value===start-1,prev);
+        get(next).click();await tick();check(+get(input).value===start,next);
+      }
+      const news=doc.querySelector('.claim-row [data-newspaper]');
+      news.click();await tick();
+      const popup=doc.querySelector('.press-reader[open]');
+      check(!!popup,'source viewer');if(popup)popup.close();
+      check(all('#chart-time svg').length===2,'time chart');
+      const nav=doc.querySelector('.nav');
+      check(nav.scrollWidth<=nav.clientWidth+1,'desktop menu width '+nav.scrollWidth);
+      w.scrollTo({top:0,behavior:'instant'});
+    }
+  }catch(e){problems.push(e.message+' '+String(e.stack).slice(0,200))}
+  result.value=(problems.length?'Check '+problems.join(', '):'Pass')+' · '+notes.join(', ');
+  id('load').disabled=id('test').disabled=false;
+};
+</script></html>

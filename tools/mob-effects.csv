@@ -1,0 +1,200 @@
+execution_id,name,kind,source
+anat-18850618-51540-01,Joe Barbour,guard,A1096
+anat-18870812-51149-01,Holmes Puryear,guard,A1081
+anat-18871230-51165-01,William Finchum,moved,A1140
+anat-18890531-51740-01,Henry Albert Coleman,guard,A1076
+anat-18891005-51177-01,Paul Key,moved,case file
+anat-18891005-51177-01,Paul Key,lawyer,A1030; A1034
+anat-18900815-unknown-01,John Phillips,moved,A1109
+anat-18900815-unknown-01,John Phillips,guard,A1110
+anat-18900815-unknown-01,John Phillips,lawyer,A1111
+anat-18900822-51067-01,George Early,moved,A1068
+anat-18900822-51067-01,George Early,lawyer,A1069
+anat-18900822-51067-02,Bird Woods,moved,A0853
+anat-18900822-51067-02,Bird Woods,lawyer,A1069
+anat-18910421-51540-01,William Jordan,moved,A1147
+anat-18910421-51540-01,William Jordan,guard,A1146
+anat-18910421-51540-01,William Jordan,rush,A1146
+anat-18910421-51540-01,William Jordan,refused,A0314
+anat-18910523-51730-01,Walter Johnson,moved,A1136
+anat-18910523-51730-01,Walter Johnson,guard,A1138
+anat-18910523-51730-01,Walter Johnson,jury,A1137
+anat-18910523-51730-01,Walter Johnson,confession,A1136
+anat-18911023-51650-01,Robert Jordan,moved,H0009
+anat-18911120-unknown-01,Henry Nowlin,moved,A1077
+anat-18940427-51153-01,Jim Robinson,moved,A1094
+anat-18940427-51153-01,Jim Robinson,guard,A1095; A1062
+anat-18940427-51153-01,Jim Robinson,lawyer,case file
+anat-18940427-51153-02,Benjamin White,moved,A1094
+anat-18940427-51153-02,Benjamin White,guard,A1062
+anat-18940427-51153-02,Benjamin White,refused,A0891
+anat-18940608-51015-01,Lawrence Spiller,guard,A1119; A1121
+anat-18940608-51015-01,Lawrence Spiller,rush,A1121
+anat-18940608-51015-01,Lawrence Spiller,lawyer,A1121
+anat-18940817-51155-01,William G. Taylor,moved,A1141
+anat-18941114-unknown-01,Moses Christopher,rush,A1125
+anat-18950419-51069-01,Thornton Parker,moved,A0788
+anat-18950419-51069-01,Thornton Parker,guard,A1047
+anat-18950419-51069-01,Thornton Parker,rush,A0788
+anat-18951011-51520-01,Kit Leftwich,moved,A1117
+anat-18951011-51520-01,Kit Leftwich,guard,A1118
+anat-18951011-51520-01,Kit Leftwich,rush,A1118
+anat-18951018-51183-01,Robert Ridley,moved,A1129
+anat-18960612-51103-01,John Johnson,guard,A1104
+anat-18960703-51147-01,Solomon Marable,moved,A1045
+anat-18960703-51147-01,Solomon Marable,guard,A1046; A1045
+anat-18970604-51059-01,James Lewis,guard,A1087
+anat-18970604-51059-01,James Lewis,rush,A0896
+anat-18970604-51059-01,James Lewis,jury,A1088
+anat-18970826-51760-01,Joseph Fife,rush,A1113
+anat-18980518-51061-01,James Eskins,moved,A1085
+anat-18980518-51061-01,James Eskins,rush,case file
+anat-18980518-51061-01,James Eskins,lawyer,A0897
+anat-18980518-51061-01,James Eskins,mercy,case file
+anat-18990123-unknown-01,George Hite,guard,A1084
+anat-18981104-unknown-01,Robert Morton,refused,A1128
+anat-18981209-51175-01,Jordan Webb,moved,H0056
+anat-18981216-unknown-01,Arthur Lovitt,moved,A1061
+anat-18981216-unknown-01,Arthur Lovitt,rush,A1061; A1060
+anat-18981216-unknown-01,Arthur Lovitt,jury,A1060
+anat-18990106-51019-01,James Webster,moved,A1092
+anat-18990915-51155-01,Noah Finley,guard,A0966
+anat-18990915-51155-01,Noah Finley,rush,A0970
+anat-18990915-51155-01,Noah Finley,jury,A0967; A0966; A0973
+anat-19000102-unknown-01,Junius Robinson,moved,A1116
+anat-19000323-51147-01,Ruben Carter,guard,case file
+anat-19000621-unknown-01,Charles Hairston,moved,H0232
+anat-19000621-unknown-01,Charles Hairston,guard,H0233
+anat-19000621-unknown-01,Charles Hairston,rush,case file
+anat-19000710-51117-01,Stephen Baptist,moved,A1130
+anat-19000710-51117-01,Stephen Baptist,guard,A1131; A1132
+anat-19000710-51117-01,Stephen Baptist,jury,A1132
+anat-19001221-51001-01,John Holden,moved,A1103; H0069; H0070
+anat-19001221-51001-01,John Holden,rush,A1102
+anat-19010712-51155-01,Edward Payne,rush,A1065
+anat-19020224-51680-01,Joe Higginbotham,moved,A1097
+anat-19020224-51680-01,Joe Higginbotham,guard,case file
+anat-19020224-51680-01,Joe Higginbotham,lawyer,case file
+anat-19020312-51740-01,Neal Stanback,guard,H0249
+anat-19020312-51740-01,Neal Stanback,rush,H0249
+anat-19020531-51740-01,Mark Banks,rush,H0082
+anat-19020531-51740-01,Mark Banks,lawyer,H0082
+anat-19020909-51193-01,John Lomax,moved,H0253
+anat-19020909-51193-01,John Lomax,guard,A1107
+anat-19020909-51193-01,John Lomax,lawyer,A1108
+anat-19020923-51127-01,Burrell Johnson,guard,H0092
+anat-19020923-51127-01,Burrell Johnson,rush,H0092
+anat-19020923-51127-01,Burrell Johnson,jury,H0092
+anat-19020923-51127-01,Burrell Johnson,lawyer,H0092
+anat-19021003-51109-01,John Hicks,mercy,A0849
+anat-19021222-51085-01,Jerry Kimbrough,moved,A1093
+anat-19021222-51085-01,Jerry Kimbrough,rush,H0101
+anat-19021222-51085-01,Jerry Kimbrough,lawyer,H0101
+anat-19021222-51085-01,Jerry Kimbrough,jury,H0101
+anat-19030410-51083-01,Alex Spencer,moved,A1055
+anat-19030902-51117-01,Anderson Finch,moved,A0946; A1009
+anat-19030902-51117-01,Anderson Finch,guard,A0948
+anat-19030902-51117-01,Anderson Finch,rush,A0948
+anat-19030902-51117-01,Anderson Finch,confession,H0103
+anat-19031003-51117-01,Doc Bacon,moved,A1009
+anat-19031003-51117-01,Doc Bacon,guard,A0948
+anat-19031003-51117-01,Doc Bacon,rush,A0948
+anat-19031003-51117-01,Doc Bacon,lawyer,A0948
+anat-19031003-51117-01,Doc Bacon,mercy,A0935
+anat-19040318-51161-01,Henry Williams,moved,A1078
+anat-19040318-51161-01,Henry Williams,guard,H0119
+anat-19040318-51161-01,Henry Williams,rush,A1079
+anat-19040318-51161-01,Henry Williams,refused,case file
+anat-19050106-51760-01,James Goode,moved,A1086
+anat-19050317-51005-01,Robert Bowles,moved,"Bowles v. Commonwealth, 103 Va. 816, 821"
+anat-19050317-51005-01,Robert Bowles,refused,"Bowles v. Commonwealth, 103 Va. 816, 822–823"
+anat-19050317-51005-01,Robert Bowles,jury,"Bowles v. Commonwealth, 103 Va. 816, 821–822"
+anat-19050317-51750-01,James Linkous,moved,A0994
+anat-19050317-51750-01,James Linkous,guard,A1091
+anat-19050317-51750-01,James Linkous,rush,A1090; A0413
+anat-19051124-51067-01,Cephas Poindexter,moved,A0992; A0419
+anat-19051124-51067-01,Cephas Poindexter,mercy,A0419
+anat-19060608-51099-01,Gabriel Battaile,moved,A0993; H0265
+anat-19060608-51099-01,Gabriel Battaile,guard,A0993; H0265
+anat-19060608-51099-01,Gabriel Battaile,rush,A0936
+anat-19060608-51099-01,Gabriel Battaile,lawyer,A0936
+anat-19070822-51117-01,Frank Allen,moved,H0123
+anat-19070822-51117-01,Frank Allen,guard,case file
+anat-19070822-51117-01,Frank Allen,rush,H0123
+anat-19070822-51117-01,Frank Allen,lawyer,H0123
+anat-19071018-51041-01,William Harris,moved,H0127
+anat-19071018-51041-01,William Harris,lawyer,A1145
+anat-19080214-51510-01,George Midgets,moved,A1070
+anat-19080214-51510-01,George Midgets,guard,A1071
+anat-19080214-51510-01,George Midgets,refused,A1072
+anat-19080328-51185-01,Walter Rippey,moved,H0276; A1139
+anat-19080328-51185-01,Walter Rippey,rush,H0276
+anat-19080328-51185-01,Walter Rippey,jury,H0276
+anat-19081013-51740-01,Henry Smith,moved,case file
+anat-19081030-51041-01,Winston Green,moved,A1048
+anat-19081030-51041-01,Winston Green,rush,A0785
+anat-19081030-51041-01,Winston Green,lawyer,A0786
+anat-19090218-51760-01,Charles Gillespie,rush,H0144; H0284
+anat-19090322-51023-01,Arthelius Christian,rush,A1059
+anat-19090322-51023-01,Arthelius Christian,lawyer,A1058
+anat-19091217-51790-01,Clifton Breckenridge,rush,H0145
+anat-19091217-51790-01,Clifton Breckenridge,lawyer,case file
+anat-19100211-51027-01,Howard Little,guard,A1083
+anat-19100211-51027-01,Howard Little,moved,A1082
+anat-19100211-51027-01,Howard Little,refused,A1083
+anat-19100923-51163-01,Pink Barbour,rush,A1126
+anat-19130516-51011-01,Alfred Wright,moved,A1005
+anat-19130516-51011-01,Alfred Wright,guard,H0312; A1004
+anat-19130516-51011-01,Alfred Wright,rush,"Wright v. Commonwealth, 114 Va. 872, 873–874"
+anat-19130516-51011-01,Alfred Wright,jury,A1005
+anat-19130516-51011-01,Alfred Wright,refused,"Wright v. Commonwealth, 114 Va. 872, 874–875"
+anat-19130627-51019-01,Owen Goggins,moved,H0307
+anat-19130808-51059-01,Benjamin Franklin Bailey,guard,case file
+anat-19130808-51059-01,Benjamin Franklin Bailey,rush,H0158; H0301
+anat-19131205-51810-01,Lee Archer,moved,H0159
+anat-19131205-51810-01,Lee Archer,rush,H0159
+anat-19141218-51147-01,John Edmond,moved,A1098
+anat-19141218-51147-01,John Edmond,rush,A1098
+anat-19150430-51183-01,Herbert Caple,moved,A1080
+anat-19150604-51117-01,Thomas Cole,moved,A1133
+anat-19150604-51117-01,Thomas Cole,guard,A1134
+anat-19150604-51117-01,Thomas Cole,lawyer,A1135
+anat-19150611-51191-01,Luther Canter,moved,A1122
+anat-19150611-51191-01,Luther Canter,guard,A1124
+anat-19150611-51191-01,Luther Canter,rush,A1123
+anat-19150820-51033-01,George Matthews,rush,H0337
+anat-19150820-51033-02,John Lewis Rollins,moved,A1105
+anat-19150820-51033-02,John Lewis Rollins,rush,H0337
+anat-19150917-51143-01,Sherman Stanfield,moved,case file
+anat-19160528-51135-01,John Henry Williams,guard,A1099
+anat-19160528-51135-01,John Henry Williams,rush,A1100
+anat-19160528-51135-01,John Henry Williams,lawyer,A1101
+anat-19160707-51195-01,Milton Maloy,moved,case file
+anat-19160707-51195-01,Milton Maloy,rush,A0865
+anat-19160707-51195-01,Milton Maloy,jury,case file
+anat-19170620-51540-01,Hampton Cosby,moved,A0996; A1073
+anat-19170620-51540-01,Hampton Cosby,guard,A1075
+anat-19170620-51540-01,Hampton Cosby,rush,A0996
+anat-19170620-51540-02,Robert Jones,moved,A0996; A1073
+anat-19170620-51540-02,Robert Jones,guard,A1127
+anat-19170620-51540-02,Robert Jones,rush,A0996
+anat-19170831-51037-01,Albert Barrett,moved,A1053; A1054
+anat-19170831-51037-01,Albert Barrett,rush,A1053; A1054
+anat-19171026-51059-01,William H. Burgess,moved,A1142; A0998; H0319
+anat-19171026-51059-01,William H. Burgess,guard,A0998; H0318
+anat-19201113-unknown-01,Robert Williams,moved,case file
+anat-19210624-51087-01,William Turner,moved,A1149
+anat-19210624-51087-01,William Turner,guard,A1148
+anat-19210930-51053-01,Judge Griffith,moved,A1114
+anat-19210930-51053-01,Judge Griffith,rush,A1115
+anat-19210930-51053-02,Raleigh Haskins,moved,A1114
+anat-19210930-51053-02,Raleigh Haskins,rush,A1115
+anat-19220123-51015-01,Harry Hart,guard,A1010; A0791; A0999
+anat-19220123-51015-01,Harry Hart,rush,A1010; A0789; A0999
+anat-19220123-51015-01,Harry Hart,jury,A0999
+anat-19220207-51023-01,Edward T. Thompson,refused,"Thompson v. Commonwealth, 131 Va. 847"
+anat-19230206-51153-01,Alvin W. Harris,moved,A1056
+anat-19250417-51147-01,Jesse Carter,moved,H0177
+anat-19310626-51009-01,Calvin Grooms,moved,H0180
+anat-19320520-51083-01,Sam Pannell,lawyer,A0792
+anat-19350311-51023-01,Philip Jones,moved,A0916

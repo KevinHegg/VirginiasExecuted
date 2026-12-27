@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Source files and research data · Virginia’s Executed</title>
+  <link rel="stylesheet" href="css/site.css?v=2027a">
+  <link rel="stylesheet" href="css/source-library.css?v=2027a">
+  <link rel="stylesheet" href="css/reading.css?v=2027a">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <main class="library-page">
+    <nav aria-label="Site navigation" class="library-nav"><a href="index.html#evidence">← Evidence</a><a href="index.html#records">Case files</a><a href="index.html#ai">How AI helped</a><a href="#two-hangings">Two deaths by hanging</a><a href="next-steps.html">Next steps</a></nav>
+    <header class="library-header">
+      <p class="eyebrow">Virginia’s Executed: Trials and Remains</p>
+      <h1>Source files and research data</h1>
+      <p>Browse the images and PDFs held on this site. The inventory lists each file separately, including alternate scans, details and individual pages. Some files have yet to be linked to a person.</p>
+    </header>
+    <section class="library-downloads" aria-labelledby="downloads-title">
+      <h2 id="downloads-title">Download research data</h2>
+      <p><a class="library-primary" href="data/research-register.csv" download>Research register (CSV)</a> <a href="data/source-assets.csv" download>Source file inventory (CSV)</a></p>
+      <p>Each row gives one person’s name, execution date, recorded offense, disposition and sources. An offense may reflect an allegation. Consult the court record for the verdict and sentence. The full exports include transcriptions and additional fields.</p>
+      <p class="library-links"><a href="data/executions.csv" download>Full execution data</a> · <a href="data/articles.csv" download>Newspaper entries and text</a> · <a href="data/certificates.csv" download>Death record metadata</a> · <a href="data/appeals.csv" download>Court decisions</a> · <a href="data/evidence-audit.csv" download>Evidence audit</a> · <a href="data/hegg-index.csv" download>Hegg’s newspaper index</a></p>
+    </section>
+    <section aria-labelledby="files-title">
+      <h2 id="files-title">Archival image and document files</h2>
+      <p>Some newspaper images lack a verified match to the cited article. A filename alone cannot establish a citation. The evidence counts exclude these images. See the <a href="data/capture-reconciliation.csv" download>list of newspaper images and matches (CSV)</a> and the <a href="https://github.com/KevinHegg/virginiasexecuted/blob/main/research/website-audit.md">inventory audit</a>.</p>
+      <div class="library-filters" role="search">
+        <label>Search file, name, date, article ID, or citation<input type="search" id="source-query" placeholder="e.g. Pannell, A0556, 1932"></label>
+        <label>Type<select id="source-type"><option value="">All types</option></select></label>
+        <label>Access status<select id="source-status"><option value="">All statuses</option></select></label>
+        <button type="button" id="source-clear">Clear filters</button>
+      </div>
+      <p id="source-summary" role="status">Loading the public inventory…</p>
+      <div id="source-results" class="library-results"></div>
+      <div class="library-paging"><button type="button" id="prev-source">Previous</button><span id="source-page"></span><button type="button" id="next-source">Next</button></div>
+      <noscript><p>JavaScript is not required to download the <a href="data/source-assets.csv">file inventory</a>, which contains a direct URL to every file.</p></noscript>
+    </section>
+    <section class="library-hangings" aria-labelledby="two-hangings">
+      <h2 id="two-hangings">Two deaths by hanging</h2>
+    <p>County registers give the cause of death for both men as “Hanged.” Newspapers tell more. In Croxton’s case, a newspaper contradicts the register. No court order for either man has been found. The execution count leaves both men out. Each register line below is cut into five strips so that it can be read.</p>
+    <div class="register-pair">
+    <figure>
+      <a class="register-strip" aria-label="Open the full register page for Andrew Croxton" href="img/research/croxton-register.jpg"><img width="2064" height="819" loading="lazy" src="img/research/croxton-lines.jpg" alt="Essex County register of deaths, 1873, line 5: Andrew Croxton, December 12, Tappahannock, Hanged, 16, parents Smith and Anna Croxton, farmer, married, sheriff, friend."></a>
+      <figcaption><strong>Andrew Croxton</strong> Essex County, Central Township, register of deaths, 1873, line 5. The entry records a Black male, 16, a married farmer, who died December 12 at Tappahannock. The cause is “Hanged.” His parents were Smith and Anna Croxton. The sheriff supplied the information. <span class="register-press">The <a href="index.html#news-A0768"><i>Norfolk Virginian</i> of December 16, 1873</a>, citing the Fredericksburg <i>Ledger</i>, reported that Croxton was “under sentence of death at Tappahannock, for rape.” It said he died in jail on the Sunday night before the Friday set for his hanging, and that Governor Walker, unaware of his death, rejected his request for commutation two days later.</span><span class="register-actions"><a href="img/research/croxton-register.jpg" aria-label="Full-page scan for Andrew Croxton">Full-page scan</a> <a href="img/research/croxton-detail.jpg" aria-label="Uncut line for Andrew Croxton">Uncut line</a></span></figcaption>
+    </figure>
+    <figure>
+      <a class="register-strip" aria-label="Open the full register page for Henry Jinkins" href="img/research/jinkins-register.jpg"><img width="1860" height="819" loading="lazy" src="img/research/jinkins-lines.jpg" alt="Wythe County register of deaths, 1881, line 34: Henry Jinkins, November 11 as read here, Wythe County, Hanged, 24 years 2 months, parents Anthony and Amanda Jinkins, laborer, unmarried, reported by his father."></a>
+      <figcaption><strong>Henry Jinkins</strong> Wythe County, Western District, register of deaths, 1881, line 34. The entry records a Black male, 24 years and 2 months, an unmarried laborer. The cause is “Hanged.” His parents were Anthony and Amanda Jinkins, and his father reported the death. The date appears to read November 11. The two strokes could also be ditto marks for the 22 on the line above. <span class="register-press">The <a href="index.html#news-A0770"><i>Pittsburgh Commercial Gazette</i> of November 12, 1881</a> reported that Henry Jenkins was hanged on November 11 at Fayetteville, West Virginia, for murder. The name, date and cause agree. The register gives the place as Wythe County, and no source yet confirms that they were the same man.</span><span class="register-actions"><a href="img/research/jinkins-register.jpg" aria-label="Full-page scan for Henry Jinkins">Full-page scan</a> <a href="img/research/jinkins-detail.jpg" aria-label="Uncut line for Henry Jinkins">Uncut line</a></span></figcaption>
+    </figure>
+    </div>
+    <h3>Court records for Croxton and Jinkins</h3>
+    <ul>
+      <li><strong>Andrew Croxton:</strong> <a href="https://www.lva.virginia.gov/collections/ccmf/VA/VA079">Essex Circuit Court, Law Order Book 4, 1867–1889 (Library of Virginia microfilm reel 454)</a>; also County Court Order Book 4, 1873–1878 (reel 125). Both are indexed. The <a href="https://arvasarchive.org/catalog/vi_vi03335_c02">loose Commonwealth causes and judgments</a> may offer another route. The Essex public newspaper archive contains only two issues from 1873, May 10 and October 18, not the December issues needed here.</li>
+      <li><strong>Henry Jinkins:</strong> <a href="https://www.lva.virginia.gov/collections/ccmf/VA/VA305">Wythe Circuit Court, Law Orders C, 1879–1889 (reel 75)</a>. The <a href="https://wcgha.org/resources/wcgha-resources/">Wythe County Genealogical and Historical Association</a> lists criminal and law case indexes through 1912; the <a href="https://kegley.org/wp-content/uploads/2024/10/newspaper-guide.pdf#page=33">Kegley Library newspaper inventory</a> lists 1881 holdings of the <i>Southwest Virginia Enterprise</i>. Coverage of Jinkins in those issues remains unconfirmed.</li>
+    </ul>
+    <p>Both circuit court books are available through interlibrary loan. No one on this project has read them yet. See the <a href="https://github.com/KevinHegg/virginiasexecuted/blob/main/research/croxton-jinkins.md">court and newspaper citations</a>.</p>
+    <p>For Croxton and Jinkins, see <a href="https://communityhistoryarchives.com/places/essex-public-library-va/">Essex Public Library newspaper holdings</a> and <a href="https://kegley.org/kegley-library-collections/">Kegley Library’s Wythe County court records</a>.</p>
+    </section>
+    <section id="early-court-records">
+      <h2>Original court and executive records</h2>
+      <p><strong>Abel Anthony.</strong> <a href="index.html#r-anat-18680724-51131-01">Execution record</a> · <a href="https://www.familysearch.org/ark:/61903/3:1:3QS7-L9PH-39SJ">June 1868 trial</a> · <a href="https://www.familysearch.org/ark:/61903/3:1:3QS7-L9PH-399V">sentence</a> · <a href="https://www.familysearch.org/ark:/61903/3:1:3QS7-L9PH-3S3G">September 14, 1869 payment order confirming execution in 1868</a>. July 24 is the scheduled date; the exact execution day and burial remain unresolved. Original images are linked at the archive.</p>
+      <p><strong>Thomas H. Laurence (Lawrence).</strong> <a href="https://www.familysearch.org/ark:/61903/3:1:3QHV-J3DD-L8J6">November 9, 1867 judgment</a> · <a href="https://www.familysearch.org/ark:/61903/3:1:3QHV-V3DD-L8N9">November 11 motion</a>. The conviction and sentence are documented; execution is not confirmed.</p>
+      <p><strong>Solomon Stamper.</strong> <a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSPG-279N-2">Grayson County examination</a> · <a href="https://www.familysearch.org/ark:/61903/3:1:S3HY-6X48-76">Freedmen’s Bureau endorsement</a> · <a href="https://www.familysearch.org/ark:/61903/3:1:3Q9M-C9TD-N7R5-5">assistant commissioner register</a>. A petition requested commutation; the final decision and execution remain unverified.</p>
+      <p><strong>Governor Swanson’s report.</strong> <a href="img/research/swanson-1910-clemency-excerpt.pdf">Senate Document No. 5, January 31, 1910, pp. 56–63 (original scan excerpt)</a>. It confirms Toler’s commutation and Strother’s respites; it does not determine Goode’s fate.</p>
+      <p><a href="https://github.com/KevinHegg/virginiasexecuted/blob/main/research/record-search.md#execution-leads-checked-against-the-public-list">Full search findings and source citations for the nine disputed executions</a>.</p>
+    </section>
+    <footer><p>Check quotations against the original image. Cite the document and the archive that holds it.</p></footer>
+  </main>
+  <script src="js/chronicle-views.js?v=2027a" defer></script>
+  <script src="js/source-library.js?v=2027a" defer></script>
+</body>
+</html>

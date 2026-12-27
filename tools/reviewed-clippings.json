@@ -1,0 +1,3012 @@
+{
+  "H0341": {
+    "date": "1952-08-30",
+    "images": [
+      "clips/press-k001a.jpg",
+      "clips/press-k001b.jpg"
+    ]
+  },
+  "H0245": {
+    "date": "1902-08-23",
+    "images": [
+      "clips/press-k002a.jpg",
+      "clips/press-k002b.jpg"
+    ]
+  },
+  "A0333": {
+    "date": "1896-07-03",
+    "images": [
+      "clips/press-k003a.jpg",
+      "clips/press-k003b.jpg",
+      "clips/press-k003c.jpg",
+      "clips/press-k003d.jpg"
+    ]
+  },
+  "A0334": {
+    "date": "1896-07-06",
+    "images": [
+      "clips/press-k004.jpg"
+    ]
+  },
+  "A0534": {
+    "date": "1925-12-26",
+    "images": [
+      "clips/press-k005a.jpg",
+      "clips/press-k005b.jpg"
+    ]
+  },
+  "A0432": {
+    "date": "1907-03-09",
+    "images": [
+      "clips/press-k006.jpg"
+    ]
+  },
+  "H0326": {
+    "date": "1947-07-25",
+    "images": [
+      "clips/press-k007.jpg"
+    ]
+  },
+  "H0325": {
+    "date": "1947-08-20",
+    "images": [
+      "clips/press-k008.jpg"
+    ]
+  },
+  "H0323": {
+    "date": "1947-10-17",
+    "images": [
+      "clips/press-k009.jpg"
+    ]
+  },
+  "H0328": {
+    "date": "1947-10-17",
+    "images": [
+      "clips/press-k010a.jpg",
+      "clips/press-k010b.jpg"
+    ],
+    "existing": true
+  },
+  "H0324": {
+    "date": "1947-12-11",
+    "images": [
+      "clips/press-k011a.jpg",
+      "clips/press-k011b.jpg"
+    ]
+  },
+  "H0327": {
+    "date": "1952-01-24",
+    "images": [
+      "clips/press-k012a.jpg",
+      "clips/press-k012b.jpg"
+    ]
+  },
+  "H0230": {
+    "date": "1900-05-19",
+    "images": [
+      "clips/press-k013a.jpg",
+      "clips/press-k013b.jpg"
+    ]
+  },
+  "A0340": {
+    "date": "1897-01-05",
+    "images": [
+      "clips/press-k014a.jpg",
+      "clips/press-k014b.jpg",
+      "clips/press-k014c.jpg",
+      "clips/press-k014d.jpg",
+      "clips/press-k014e.jpg",
+      "clips/press-k014f.jpg"
+    ],
+    "long": "tools/long-k014.txt",
+    "public_note": "The Public Ledger gives Charles Williams’s age as 22. It reports that his body went to Mt. Bethel Baptist Church, that his cousin Jennie Williams would pay for the funeral and that he wanted his half brother Scapper Kittrell to have his shoes. Same article as A0339."
+  },
+  "H0262": {
+    "date": "1905-01-14",
+    "images": [
+      "clips/press-k015.jpg"
+    ]
+  },
+  "H0329": {
+    "date": "1954-01-14",
+    "images": [
+      "clips/press-k017a.jpg",
+      "clips/press-k017b.jpg",
+      "clips/press-k017c.jpg",
+      "clips/press-k017d.jpg"
+    ]
+  },
+  "A0548": {
+    "date": "1933-10-09",
+    "images": [
+      "clips/press-k018.jpg"
+    ]
+  },
+  "A0426": {
+    "date": "1906-06-09",
+    "images": [
+      "clips/press-k019.jpg"
+    ]
+  },
+  "A0428": {
+    "date": "1906-06-09",
+    "images": [
+      "clips/press-k020.jpg"
+    ]
+  },
+  "A0555": {
+    "date": "1938-11-25",
+    "images": [
+      "clips/press-k021a.jpg",
+      "clips/press-k021b.jpg",
+      "clips/press-k021c.jpg"
+    ]
+  },
+  "A0514": {
+    "date": "1918-07-03",
+    "images": [
+      "clips/press-k022.jpg"
+    ]
+  },
+  "A0482": {
+    "date": "1911-10-03",
+    "images": [
+      "clips/press-k023.jpg"
+    ]
+  },
+  "A0484": {
+    "date": "1911-11-28",
+    "images": [
+      "clips/press-k024.jpg"
+    ]
+  },
+  "A0406": {
+    "date": "1904-03-25",
+    "images": [
+      "clips/press-k025.jpg"
+    ]
+  },
+  "H0260": {
+    "date": "1904-11-18",
+    "images": [
+      "clips/press-k026a.jpg",
+      "clips/press-k026b.jpg"
+    ]
+  },
+  "A0359": {
+    "date": "1898-12-09",
+    "images": [
+      "clips/press-k027a.jpg",
+      "clips/press-k027b.jpg",
+      "clips/press-k027c.jpg"
+    ]
+  },
+  "A0360": {
+    "date": "1898-12-09",
+    "images": [
+      "clips/press-k028a.jpg",
+      "clips/press-k028b.jpg"
+    ]
+  },
+  "H0250": {
+    "date": "1902-09-12",
+    "images": [
+      "clips/press-k029.jpg"
+    ]
+  },
+  "A0353": {
+    "date": "1897-08-26",
+    "images": [
+      "clips/press-k030a.jpg",
+      "clips/press-k030b.jpg",
+      "clips/press-k030c.jpg",
+      "clips/press-k030d.jpg",
+      "clips/press-k030e.jpg"
+    ]
+  },
+  "A0355": {
+    "date": "1897-08-27",
+    "images": [
+      "clips/press-k031.jpg"
+    ]
+  },
+  "A0356": {
+    "date": "1897-08-28",
+    "images": [
+      "clips/press-k032.jpg"
+    ]
+  },
+  "A0552": {
+    "date": "1937-08-21",
+    "images": [
+      "clips/press-k033.jpg"
+    ]
+  },
+  "A0461": {
+    "date": "1908-04-17",
+    "images": [
+      "clips/press-k034.jpg"
+    ]
+  },
+  "H0335": {
+    "date": "1960-08-29",
+    "images": [
+      "clips/press-k035.jpg"
+    ]
+  },
+  "H0334": {
+    "date": "1960-09-03",
+    "images": [
+      "clips/press-k036a.jpg",
+      "clips/press-k036b.jpg"
+    ]
+  },
+  "H0332": {
+    "date": "1960-12-17",
+    "images": [
+      "clips/press-k037.jpg"
+    ]
+  },
+  "H0333": {
+    "date": "1961-02-18",
+    "images": [
+      "clips/press-k038.jpg"
+    ]
+  },
+  "A0423": {
+    "date": "1906-04-13",
+    "images": [
+      "clips/press-k039a.jpg",
+      "clips/press-k039b.jpg",
+      "clips/press-k039c.jpg"
+    ],
+    "public_note": "The Lebanon News reprinted the Bluefield Daily Telegraph’s account. Pearisburg residents raised money for a local burial. The Board denied Charlie Cremeans’s request for his father’s body and ordered shipment to UVA. The paper reports dispatch on train No. 6, without confirming receipt or dissection."
+  },
+  "A0325": {
+    "date": "1895-04-24",
+    "images": [
+      "clips/press-k040a.jpg",
+      "clips/press-k040b.jpg",
+      "clips/press-k040c.jpg"
+    ]
+  },
+  "A0390": {
+    "date": "1902-03-13",
+    "images": [
+      "clips/press-k041a.jpg",
+      "clips/press-k041b.jpg"
+    ]
+  },
+  "A0510": {
+    "date": "1916-03-17",
+    "images": [
+      "clips/press-k042.jpg"
+    ]
+  },
+  "A0329": {
+    "date": "1895-07-24",
+    "images": [
+      "clips/press-k043a.jpg",
+      "clips/press-k043b.jpg"
+    ]
+  },
+  "A0424": {
+    "date": "1906-05-18",
+    "images": [
+      "clips/press-k044.jpg"
+    ]
+  },
+  "A0397": {
+    "date": "1903-04-24",
+    "images": [
+      "clips/press-k045a.jpg",
+      "clips/press-k045b.jpg",
+      "clips/press-k045c.jpg",
+      "clips/press-k045d.jpg"
+    ]
+  },
+  "A0401": {
+    "date": "1903-04-28",
+    "images": [
+      "clips/press-k046a.jpg",
+      "clips/press-k046b.jpg"
+    ]
+  },
+  "A0515": {
+    "date": "1918-07-03",
+    "images": [
+      "clips/press-k022.jpg"
+    ]
+  },
+  "A0339": {
+    "date": "1897-01-05",
+    "images": [
+      "clips/press-k014a.jpg",
+      "clips/press-k014b.jpg",
+      "clips/press-k014c.jpg",
+      "clips/press-k014d.jpg",
+      "clips/press-k014e.jpg",
+      "clips/press-k014f.jpg"
+    ],
+    "long": "tools/long-k014.txt"
+  },
+  "A0435": {
+    "date": "1907-08-30",
+    "images": [
+      "clips/press-k049.jpg"
+    ]
+  },
+  "A0278": {
+    "date": "1880-08-16",
+    "images": [
+      "clips/press-k050.jpg"
+    ]
+  },
+  "A0281": {
+    "date": "1883-03-15",
+    "images": [
+      "clips/press-k053.jpg"
+    ]
+  },
+  "A0282": {
+    "date": "1883-12-17",
+    "images": [
+      "clips/press-k054.jpg"
+    ]
+  },
+  "A0284": {
+    "date": "1884-01-04",
+    "images": [
+      "clips/press-k056.jpg"
+    ]
+  },
+  "A0286": {
+    "date": "1884-01-05",
+    "images": [
+      "clips/press-k058.jpg"
+    ]
+  },
+  "A0287": {
+    "date": "1884-01-05",
+    "images": [
+      "clips/press-k059a.jpg",
+      "clips/press-k059b.jpg"
+    ]
+  },
+  "A0293": {
+    "date": "1884-01-29",
+    "images": [
+      "clips/press-k065.jpg"
+    ]
+  },
+  "A0294": {
+    "date": "1884-05-13",
+    "images": [
+      "clips/press-k066.jpg"
+    ]
+  },
+  "A0295": {
+    "date": "1884-05-21",
+    "images": [
+      "clips/press-k067.jpg"
+    ]
+  },
+  "A0298": {
+    "date": "1884-08-25",
+    "images": [
+      "clips/press-k070.jpg"
+    ]
+  },
+  "A0300": {
+    "date": "1884-10-23",
+    "images": [
+      "clips/press-k072.jpg"
+    ]
+  },
+  "A0302": {
+    "date": "1886-12-18",
+    "images": [
+      "clips/press-k074.jpg"
+    ]
+  },
+  "A0303": {
+    "date": "1887-01-28",
+    "images": [
+      "clips/press-k075.jpg"
+    ]
+  },
+  "A0304": {
+    "date": "1887-02-04",
+    "images": [
+      "clips/press-k076.jpg"
+    ]
+  },
+  "A0305": {
+    "date": "1887-05-19",
+    "images": [
+      "clips/press-k077.jpg"
+    ]
+  },
+  "A0306": {
+    "date": "1887-11-03",
+    "images": [
+      "clips/press-k078.jpg"
+    ]
+  },
+  "A0307": {
+    "date": "1887-11-08",
+    "images": [
+      "clips/press-k079.jpg"
+    ]
+  },
+  "A0308": {
+    "date": "1887-11-09",
+    "images": [
+      "clips/press-k080.jpg"
+    ]
+  },
+  "A0310": {
+    "date": "1889-04-04",
+    "images": [
+      "clips/press-k081.jpg"
+    ]
+  },
+  "A0311": {
+    "date": "1889-04-05",
+    "images": [
+      "clips/press-k082.jpg"
+    ]
+  },
+  "A0313": {
+    "date": "1890-07-03",
+    "images": [
+      "clips/press-k083.jpg"
+    ]
+  },
+  "A0321": {
+    "date": "1892-05-17",
+    "images": [
+      "clips/press-k087.jpg"
+    ]
+  },
+  "A0323": {
+    "date": "1894-12-14",
+    "images": [
+      "clips/press-k089.jpg"
+    ]
+  },
+  "A0326": {
+    "date": "1895-05-01",
+    "images": [
+      "clips/press-k090.jpg"
+    ]
+  },
+  "A0327": {
+    "date": "1895-05-09",
+    "images": [
+      "clips/press-k091.jpg"
+    ]
+  },
+  "A0328": {
+    "date": "1895-06-27",
+    "images": [
+      "clips/press-k092.jpg"
+    ]
+  },
+  "A0331": {
+    "date": "1895-08-20",
+    "images": [
+      "clips/press-k094.jpg"
+    ]
+  },
+  "A0332": {
+    "date": "1895-12-14",
+    "images": [
+      "clips/press-k095.jpg"
+    ]
+  },
+  "A0336": {
+    "date": "1896-08-18",
+    "images": [
+      "clips/press-k096.jpg"
+    ]
+  },
+  "A0342": {
+    "date": "1897-01-14",
+    "images": [
+      "clips/press-k097.jpg"
+    ]
+  },
+  "A0343": {
+    "date": "1897-02-16",
+    "images": [
+      "clips/press-k098.jpg"
+    ]
+  },
+  "A0344": {
+    "date": "1897-02-25",
+    "images": [
+      "clips/press-k099.jpg"
+    ]
+  },
+  "A0347": {
+    "date": "1897-04-03",
+    "images": [
+      "clips/press-k102.jpg"
+    ]
+  },
+  "A0348": {
+    "date": "1897-04-20",
+    "images": [
+      "clips/press-k103.jpg"
+    ]
+  },
+  "A0349": {
+    "date": "1897-05-04",
+    "images": [
+      "clips/press-k104.jpg"
+    ]
+  },
+  "A0350": {
+    "date": "1897-05-05",
+    "images": [
+      "clips/press-k105.jpg"
+    ]
+  },
+  "A0352": {
+    "date": "1897-08-20",
+    "images": [
+      "clips/press-k107a.jpg",
+      "clips/press-k107b.jpg"
+    ]
+  },
+  "A0354": {
+    "date": "1897-08-26",
+    "images": [
+      "clips/press-k108c.jpg"
+    ]
+  },
+  "A0361": {
+    "date": "1898-12-09",
+    "images": [
+      "clips/press-k109a.jpg",
+      "clips/press-k109b.jpg",
+      "clips/press-k109c.jpg",
+      "clips/press-k109d.jpg",
+      "clips/press-k109e.jpg"
+    ]
+  },
+  "A0363": {
+    "date": "1899-03-23",
+    "images": [
+      "clips/press-k111.jpg"
+    ]
+  },
+  "A0367": {
+    "date": "1900-01-07",
+    "images": [
+      "clips/press-k112.jpg"
+    ]
+  },
+  "A0368": {
+    "date": "1900-01-07",
+    "images": [
+      "clips/press-k113.jpg"
+    ]
+  },
+  "A0370": {
+    "date": "1900-01-20",
+    "images": [
+      "clips/press-k115.jpg"
+    ]
+  },
+  "A0371": {
+    "date": "1900-01-20",
+    "images": [
+      "clips/press-k116.jpg"
+    ]
+  },
+  "A0375": {
+    "date": "1900-03-22",
+    "images": [
+      "clips/press-k120.jpg"
+    ]
+  },
+  "A0376": {
+    "date": "1900-03-22",
+    "images": [
+      "clips/press-k121.jpg"
+    ]
+  },
+  "A0379": {
+    "date": "1900-08-12",
+    "images": [
+      "clips/press-k123.jpg"
+    ]
+  },
+  "A0380": {
+    "date": "1900-09-19",
+    "images": [
+      "clips/press-k124.jpg"
+    ]
+  },
+  "A0382": {
+    "date": "1901-01-26",
+    "images": [
+      "clips/press-k125.jpg"
+    ]
+  },
+  "A0389": {
+    "date": "1902-02-13",
+    "images": [
+      "clips/press-k128.jpg"
+    ]
+  },
+  "A0392": {
+    "date": "1903-02-01",
+    "images": [
+      "clips/press-k129.jpg"
+    ]
+  },
+  "A0395": {
+    "date": "1903-04-11",
+    "images": [
+      "clips/press-k131.jpg"
+    ]
+  },
+  "A0398": {
+    "date": "1903-04-25",
+    "images": [
+      "clips/press-k132a.jpg",
+      "clips/press-k132b.jpg"
+    ]
+  },
+  "A0400": {
+    "date": "1903-04-25",
+    "images": [
+      "clips/press-k133.jpg"
+    ]
+  },
+  "A0402": {
+    "date": "1903-05-23",
+    "images": [
+      "clips/press-k134a.jpg",
+      "clips/press-k134b.jpg"
+    ]
+  },
+  "A0404": {
+    "date": "1904-03-20",
+    "images": [
+      "clips/press-k135.jpg"
+    ]
+  },
+  "A0405": {
+    "date": "1904-03-23",
+    "images": [
+      "clips/press-k136.jpg"
+    ]
+  },
+  "A0408": {
+    "date": "1904-06-26",
+    "images": [
+      "clips/press-k137.jpg"
+    ]
+  },
+  "A0410": {
+    "date": "1905-01-04",
+    "images": [
+      "clips/press-k138.jpg"
+    ]
+  },
+  "A0134": {
+    "date": "1905-02-11",
+    "images": [
+      "clips/press-k139a.jpg",
+      "clips/press-k139d.jpg",
+      "clips/press-k139e.jpg",
+      "clips/press-k139b.jpg",
+      "clips/press-k139c.jpg"
+    ],
+    "existing": true
+  },
+  "A0411": {
+    "date": "1905-02-11",
+    "images": [
+      "clips/press-k139a.jpg",
+      "clips/press-k139d.jpg",
+      "clips/press-k139e.jpg",
+      "clips/press-k139b.jpg",
+      "clips/press-k139c.jpg"
+    ]
+  },
+  "A0420": {
+    "date": "1905-12-19",
+    "images": [
+      "clips/press-k141.jpg"
+    ]
+  },
+  "A0421": {
+    "date": "1905-12-21",
+    "images": [
+      "clips/press-k142a.jpg",
+      "clips/press-k142b.jpg"
+    ]
+  },
+  "A0422": {
+    "date": "1905-12-22",
+    "images": [
+      "clips/press-k143.jpg"
+    ]
+  },
+  "A0430": {
+    "date": "1906-12-14",
+    "images": [
+      "clips/press-k144a.jpg",
+      "clips/press-k144b.jpg"
+    ]
+  },
+  "A0433": {
+    "date": "1907-03-14",
+    "images": [
+      "clips/press-k146.jpg"
+    ]
+  },
+  "A0442": {
+    "date": "1908-01-31",
+    "images": [
+      "clips/press-k147.jpg"
+    ]
+  },
+  "A0443": {
+    "date": "1908-01-31",
+    "images": [
+      "clips/press-k149.jpg"
+    ]
+  },
+  "A0444": {
+    "date": "1908-01-31",
+    "images": [
+      "clips/press-k149.jpg"
+    ]
+  },
+  "A0445": {
+    "date": "1908-02-01",
+    "images": [
+      "clips/press-k150.jpg"
+    ]
+  },
+  "A0446": {
+    "date": "1908-02-05",
+    "images": [
+      "clips/press-k151.jpg"
+    ]
+  },
+  "A0447": {
+    "date": "1908-02-06",
+    "images": [
+      "clips/press-k152.jpg"
+    ]
+  },
+  "A0448": {
+    "date": "1908-02-06",
+    "images": [
+      "clips/press-k153.jpg"
+    ]
+  },
+  "A0449": {
+    "date": "1908-02-06",
+    "images": [
+      "clips/press-k154.jpg"
+    ]
+  },
+  "A0450": {
+    "date": "1908-02-06",
+    "images": [
+      "clips/press-k155.jpg"
+    ]
+  },
+  "A0451": {
+    "date": "1908-02-07",
+    "images": [
+      "clips/press-k156.jpg"
+    ]
+  },
+  "A0452": {
+    "date": "1908-02-07",
+    "images": [
+      "clips/press-k157.jpg"
+    ]
+  },
+  "A0453": {
+    "date": "1908-02-13",
+    "images": [
+      "clips/press-k159a.jpg",
+      "clips/press-k159b.jpg"
+    ]
+  },
+  "A0454": {
+    "date": "1908-02-13",
+    "images": [
+      "clips/press-k159a.jpg",
+      "clips/press-k159b.jpg"
+    ]
+  },
+  "A0455": {
+    "date": "1908-03-27",
+    "images": [
+      "clips/press-k160.jpg"
+    ]
+  },
+  "A0457": {
+    "date": "1908-03-28",
+    "images": [
+      "clips/press-k162.jpg"
+    ]
+  },
+  "A0458": {
+    "date": "1908-03-28",
+    "images": [
+      "clips/press-k163.jpg"
+    ]
+  },
+  "A0462": {
+    "date": "1908-05-21",
+    "images": [
+      "clips/press-k165.jpg"
+    ]
+  },
+  "A0467": {
+    "date": "1910-11-20",
+    "images": [
+      "clips/press-k168.jpg"
+    ]
+  },
+  "A0468": {
+    "date": "1910-11-24",
+    "images": [
+      "clips/press-k169.jpg"
+    ]
+  },
+  "A0470": {
+    "date": "1911-07-17",
+    "images": [
+      "clips/press-k171a.jpg",
+      "clips/press-k171b.jpg"
+    ]
+  },
+  "A0471": {
+    "date": "1911-07-18",
+    "images": [
+      "clips/press-k172.jpg"
+    ]
+  },
+  "A0474": {
+    "date": "1911-07-18",
+    "images": [
+      "clips/press-k174.jpg"
+    ]
+  },
+  "A0475": {
+    "date": "1911-07-19",
+    "images": [
+      "clips/press-k175.jpg"
+    ]
+  },
+  "A0476": {
+    "date": "1911-07-19",
+    "images": [
+      "clips/press-k176.jpg"
+    ]
+  },
+  "A0477": {
+    "date": "1911-07-20",
+    "images": [
+      "clips/press-k177.jpg"
+    ],
+    "existing": true
+  },
+  "A0479": {
+    "date": "1911-07-27",
+    "images": [
+      "clips/press-k178.jpg"
+    ]
+  },
+  "A0480": {
+    "date": "1911-09-15",
+    "images": [
+      "clips/press-k179.jpg"
+    ]
+  },
+  "A0481": {
+    "date": "1911-09-15",
+    "images": [
+      "clips/press-k180.jpg"
+    ]
+  },
+  "A0485": {
+    "date": "1911-12-14",
+    "images": [
+      "clips/press-k182.jpg"
+    ]
+  },
+  "A0487": {
+    "date": "1912-01-31",
+    "images": [
+      "clips/press-k184.jpg"
+    ]
+  },
+  "A0488": {
+    "date": "1912-01-31",
+    "images": [
+      "clips/press-k185.jpg"
+    ]
+  },
+  "A0489": {
+    "date": "1912-01-31",
+    "images": [
+      "clips/press-k186.jpg"
+    ]
+  },
+  "A0490": {
+    "date": "1912-02-03",
+    "images": [
+      "clips/press-k187.jpg"
+    ]
+  },
+  "A0493": {
+    "date": "1912-03-05",
+    "images": [
+      "clips/press-k190.jpg"
+    ]
+  },
+  "A0494": {
+    "date": "1912-03-05",
+    "images": [
+      "clips/press-k191.jpg"
+    ]
+  },
+  "A0495": {
+    "date": "1912-03-06",
+    "images": [
+      "clips/press-k192.jpg"
+    ]
+  },
+  "A0500": {
+    "date": "1913-06-06",
+    "images": [
+      "clips/press-k197.jpg"
+    ]
+  },
+  "A0503": {
+    "date": "1914-02-21",
+    "images": [
+      "clips/press-k199.jpg"
+    ]
+  },
+  "A0507": {
+    "date": "1915-09-18",
+    "images": [
+      "clips/press-k202.jpg"
+    ]
+  },
+  "A0509": {
+    "date": "1916-03-15",
+    "images": [
+      "clips/press-k203.jpg"
+    ]
+  },
+  "A0511": {
+    "date": "1916-05-26",
+    "images": [
+      "clips/press-k204.jpg"
+    ]
+  },
+  "A0516": {
+    "date": "1918-07-04",
+    "images": [
+      "clips/press-k207.jpg"
+    ]
+  },
+  "A0518": {
+    "date": "1920-08-27",
+    "images": [
+      "clips/press-k209.jpg"
+    ]
+  },
+  "A0521": {
+    "date": "1920-12-21",
+    "images": [
+      "clips/press-k212.jpg"
+    ]
+  },
+  "A0522": {
+    "date": "1921-10-29",
+    "images": [
+      "clips/press-k213a.jpg",
+      "clips/press-k213b.jpg"
+    ]
+  },
+  "A0523": {
+    "date": "1921-12-09",
+    "images": [
+      "clips/press-k214.jpg"
+    ]
+  },
+  "A0525": {
+    "date": "1922-10-20",
+    "images": [
+      "clips/press-k215a.jpg",
+      "clips/press-k215b.jpg"
+    ]
+  },
+  "A0526": {
+    "date": "1922-10-23",
+    "images": [
+      "clips/press-k216.jpg"
+    ]
+  },
+  "A0527": {
+    "date": "1922-10-24",
+    "images": [
+      "clips/press-k217.jpg"
+    ]
+  },
+  "A0528": {
+    "date": "1922-10-26",
+    "images": [
+      "clips/press-k218.jpg"
+    ]
+  },
+  "A0529": {
+    "date": "1923-03-21",
+    "images": [
+      "clips/press-k219.jpg"
+    ]
+  },
+  "A0531": {
+    "date": "1924-04-19",
+    "images": [
+      "clips/press-k221.jpg"
+    ]
+  },
+  "A0533": {
+    "date": "1925-02-24",
+    "images": [
+      "clips/press-k223.jpg"
+    ]
+  },
+  "A0536": {
+    "date": "1926-02-27",
+    "images": [
+      "clips/press-k225.jpg"
+    ]
+  },
+  "A0538": {
+    "date": "1927-01-15",
+    "images": [
+      "clips/press-k227.jpg"
+    ]
+  },
+  "A0539": {
+    "date": "1927-08-30",
+    "images": [
+      "clips/press-k228.jpg"
+    ]
+  },
+  "A0541": {
+    "date": "1929-12-28",
+    "images": [
+      "clips/press-k230.jpg"
+    ]
+  },
+  "A0544": {
+    "date": "1930-09-17",
+    "images": [
+      "clips/press-k231.jpg"
+    ]
+  },
+  "A0547": {
+    "date": "1933-10-07",
+    "images": [
+      "clips/press-k233.jpg"
+    ]
+  },
+  "A0551": {
+    "date": "1937-06-18",
+    "images": [
+      "clips/press-k235a.jpg",
+      "clips/press-k235b.jpg"
+    ]
+  },
+  "A0560": {
+    "date": "1939-05-15",
+    "images": [
+      "clips/press-k237a.jpg",
+      "clips/press-k237b.jpg"
+    ]
+  },
+  "A0561": {
+    "date": "1940-03-14",
+    "images": [
+      "clips/press-k238.jpg"
+    ]
+  },
+  "A0577": {
+    "date": "1948-02-25",
+    "images": [
+      "clips/press-k240.jpg"
+    ]
+  },
+  "A0582": {
+    "date": "1948-09-16",
+    "images": [
+      "clips/press-k241.jpg"
+    ]
+  },
+  "A0596": {
+    "date": "1955-08-18",
+    "images": [
+      "clips/press-k243.jpg"
+    ]
+  },
+  "A0999": {
+    "date": "1920-12-11",
+    "images": [
+      "clips/press-l011a.jpg",
+      "clips/press-l011b.jpg"
+    ]
+  },
+  "A0992": {
+    "date": "1905-07-31",
+    "images": [
+      "clips/press-l063.jpg"
+    ]
+  },
+  "A0993": {
+    "date": "1906-05-01",
+    "images": [
+      "clips/press-l066a.jpg",
+      "clips/press-l066b.jpg"
+    ]
+  },
+  "A0996": {
+    "date": "1917-04-14",
+    "images": [
+      "clips/press-l074.jpg"
+    ]
+  },
+  "A0994": {
+    "date": "1904-12-27",
+    "images": [
+      "clips/press-l089.jpg"
+    ]
+  },
+  "A0998": {
+    "date": "1917-08-27",
+    "images": [
+      "clips/press-l143a.jpg",
+      "clips/press-l143b.jpg"
+    ]
+  },
+  "H0301": {
+    "date": "1913-05-28",
+    "images": [
+      "clips/press-l150.jpg"
+    ]
+  },
+  "H0305": {
+    "date": "1913-12-06",
+    "images": [
+      "clips/press-l173.jpg"
+    ]
+  },
+  "H0320": {
+    "date": "1917-08-27",
+    "images": [
+      "clips/press-l178.jpg"
+    ]
+  },
+  "H0319": {
+    "date": "1917-09-11",
+    "images": [
+      "clips/press-l179.jpg"
+    ]
+  },
+  "H0318": {
+    "date": "1917-09-19",
+    "images": [
+      "clips/press-l180.jpg"
+    ]
+  },
+  "A0995": {
+    "date": "1915-03-23",
+    "images": [
+      "clips/press-l197.jpg"
+    ]
+  },
+  "A0997": {
+    "date": "1915-09-11",
+    "images": [
+      "clips/press-l206.jpg"
+    ]
+  },
+  "A0297": {
+    "date": "1884-06-30",
+    "images": [
+      "clips/press-k069.jpg"
+    ]
+  },
+  "A0317": {
+    "date": "1891-09-29",
+    "images": [
+      "clips/press-k085.jpg"
+    ]
+  },
+  "A0330": {
+    "date": "1895-08-19",
+    "images": [
+      "clips/press-k093.jpg"
+    ]
+  },
+  "A0374": {
+    "date": "1900-02-06",
+    "images": [
+      "clips/press-k119.jpg"
+    ]
+  },
+  "A0417": {
+    "date": "1905-10-17",
+    "images": [
+      "clips/press-k140a.jpg",
+      "clips/press-k140b.jpg"
+    ]
+  },
+  "A0431": {
+    "date": "1906-12-14",
+    "images": [
+      "clips/press-k145.jpg"
+    ]
+  },
+  "A0456": {
+    "date": "1908-03-28",
+    "images": [
+      "clips/press-k161.jpg"
+    ]
+  },
+  "A0537": {
+    "date": "1926-07-15",
+    "images": [
+      "clips/press-k226.jpg"
+    ]
+  },
+  "A0575": {
+    "date": "1948-02-20",
+    "images": [
+      "clips/press-k239.jpg"
+    ]
+  },
+  "A0601": {
+    "date": "1957-01-15",
+    "images": [
+      "clips/press-k244a.jpg",
+      "clips/press-k244b.jpg"
+    ]
+  },
+  "A0351": {
+    "date": "1897-07-10",
+    "images": [
+      "clips/press-k106a.jpg",
+      "clips/press-k106b.jpg"
+    ]
+  },
+  "A0362": {
+    "date": "1899-03-23",
+    "images": [
+      "clips/press-k110.jpg"
+    ]
+  },
+  "A0372": {
+    "date": "1900-01-25",
+    "images": [
+      "clips/press-k117.jpg"
+    ]
+  },
+  "A0378": {
+    "date": "1900-06-24",
+    "images": [
+      "clips/press-k122.jpg"
+    ]
+  },
+  "A0463": {
+    "date": "1908-10-20",
+    "images": [
+      "clips/press-k166.jpg"
+    ]
+  },
+  "A0469": {
+    "date": "1911-04-01",
+    "images": [
+      "clips/press-k170.jpg"
+    ]
+  },
+  "A0550": {
+    "date": "1936-04-12",
+    "images": [
+      "clips/press-k234a.jpg",
+      "clips/press-k234b.jpg"
+    ]
+  },
+  "A0559": {
+    "date": "1939-03-08",
+    "images": [
+      "clips/press-k236a.jpg",
+      "clips/press-k236b.jpg"
+    ]
+  },
+  "A0279": {
+    "date": "1881-03-28",
+    "images": [
+      "clips/press-k051.jpg"
+    ]
+  },
+  "A0492": {
+    "date": "1912-02-03",
+    "images": [
+      "clips/press-k189a.jpg",
+      "clips/press-k189b.jpg"
+    ]
+  },
+  "A0519": {
+    "date": "1920-08-28",
+    "images": [
+      "clips/press-k210a.jpg",
+      "clips/press-k210b.jpg"
+    ]
+  },
+  "A0288": {
+    "date": "1884-01-07",
+    "images": [
+      "clips/press-k060a.jpg",
+      "clips/press-k060b.jpg"
+    ]
+  },
+  "A0369": {
+    "date": "1900-01-16",
+    "images": [
+      "clips/press-k114.jpg"
+    ]
+  },
+  "A0393": {
+    "date": "1903-02-06",
+    "images": [
+      "clips/press-k130.jpg"
+    ]
+  },
+  "A0512": {
+    "date": "1916-08-02",
+    "images": [
+      "clips/press-k205a.jpg",
+      "clips/press-k205b.jpg",
+      "clips/press-k205c.jpg"
+    ]
+  },
+  "A0283": {
+    "date": "1883-12-18",
+    "images": [
+      "clips/press-k055.jpg"
+    ]
+  },
+  "A0285": {
+    "date": "1884-01-05",
+    "images": [
+      "clips/press-k057a.jpg",
+      "clips/press-k057b.jpg"
+    ]
+  },
+  "A0290": {
+    "date": "1884-01-15",
+    "images": [
+      "clips/press-k062.jpg"
+    ]
+  },
+  "A0296": {
+    "date": "1884-06-06",
+    "images": [
+      "clips/press-k068a.jpg",
+      "clips/press-k068b.jpg"
+    ]
+  },
+  "A0299": {
+    "date": "1884-10-03",
+    "images": [
+      "clips/press-k071.jpg"
+    ]
+  },
+  "A0301": {
+    "date": "1884-12-05",
+    "images": [
+      "clips/press-k073a.jpg",
+      "clips/press-k073b.jpg"
+    ]
+  },
+  "A0520": {
+    "date": "1920-10-03",
+    "images": [
+      "clips/press-k211.jpg"
+    ]
+  },
+  "A0592": {
+    "date": "1955-01-14",
+    "images": [
+      "clips/press-k242a.jpg",
+      "clips/press-k242b.jpg"
+    ]
+  },
+  "A0280": {
+    "date": "1882-12-22",
+    "images": [
+      "clips/press-k052a.jpg",
+      "clips/press-k052b.jpg",
+      "clips/press-k052c.jpg"
+    ]
+  },
+  "A0289": {
+    "date": "1884-01-08",
+    "images": [
+      "clips/press-k061a.jpg",
+      "clips/press-k061b.jpg"
+    ]
+  },
+  "A0315": {
+    "date": "1891-07-09",
+    "images": [
+      "clips/press-k084.jpg"
+    ]
+  },
+  "A0322": {
+    "date": "1892-06-01",
+    "images": [
+      "clips/press-k088a.jpg",
+      "clips/press-k088b.jpg"
+    ]
+  },
+  "A0345": {
+    "date": "1897-03-06",
+    "images": [
+      "clips/press-k100a.jpg",
+      "clips/press-k100b.jpg"
+    ]
+  },
+  "A0346": {
+    "date": "1897-03-07",
+    "images": [
+      "clips/press-k101a.jpg",
+      "clips/press-k101b.jpg",
+      "clips/press-k101c.jpg"
+    ]
+  },
+  "A0384": {
+    "date": "1901-03-05",
+    "images": [
+      "clips/press-k126a.jpg",
+      "clips/press-k126b.jpg"
+    ]
+  },
+  "A0385": {
+    "date": "1901-03-06",
+    "images": [
+      "clips/press-k127a.jpg",
+      "clips/press-k127b.jpg",
+      "clips/press-k127c.jpg"
+    ]
+  },
+  "A0466": {
+    "date": "1910-06-29",
+    "images": [
+      "clips/press-k167a.jpg",
+      "clips/press-k167b.jpg",
+      "clips/press-k167c.jpg"
+    ]
+  },
+  "H0312": {
+    "date": "1912-06-28",
+    "images": [
+      "clips/press-l002a.jpg",
+      "clips/press-l002b.jpg"
+    ],
+    "public_note": "The Appomattox correspondent reported an armed guard and a line around the jail to keep the crowd back. Alfred Wright denied the accusation. The report gives his age as eighteen and describes two arrests, naming only Wright."
+  },
+  "A1005": {
+    "date": "1912-06-30",
+    "images": [
+      "clips/press-l005a.jpg"
+    ],
+    "public_note": "The correspondent reported that the sheriff secretly moved Alfred Wright to a schoolhouse, that a jury was sworn within forty-eight hours and that a lynching was rumored if the verdict went otherwise. The paper gives his age as sixteen, compared with eighteen on June 28. August 9 was the sentence date set for execution. Wright was executed May 16, 1913."
+  },
+  "H0311": {
+    "date": "1912-08-15",
+    "images": [
+      "clips/press-l007a.jpg"
+    ],
+    "public_note": "The Mathews Journal printed Judge R. H. Cardwell’s request that the full court consider whether haste denied Wright a fair trial. The account qualifies the reported confession and spells the judge’s name Caldwell in its last paragraph."
+  },
+  "A1010": {
+    "date": "1920-12-10",
+    "images": [
+      "clips/press-l010a.jpg"
+    ],
+    "public_note": "Two Associated Press dispatches report the formation of a mob after Harry Hart’s jury failed to agree and the governor’s order sending the Charlottesville company to Staunton. Compare the Alexandria Gazette of December 11."
+  },
+  "A1065": {
+    "date": "1901-06-12",
+    "images": [
+      "clips/press-l065a.jpg"
+    ],
+    "public_note": "The Clarke Courier praised the speed of Edward Payne’s trial and sentence, arguing that swift punishment would discourage lynching."
+  },
+  "A1090": {
+    "date": "1905-01-10",
+    "images": [
+      "clips/press-l090a.jpg"
+    ],
+    "public_note": "The Associated Press reported two indictments against James Linkous and said officers moved him to Roanoke to prevent a lynching. The report anticipated a Wednesday trial."
+  },
+  "A1148": {
+    "date": "1920-05-24",
+    "images": [
+      "clips/press-l148a.jpg"
+    ],
+    "public_note": "The Times-Dispatch reported that cavalry from Fort Myer dispersed a crowd estimated at 1,000 outside the Arlington County jail. The left edge of the column obscures several letters."
+  },
+  "A1149": {
+    "date": "1920-05-25",
+    "images": [
+      "clips/press-l149a.jpg",
+      "clips/press-l149b.jpg",
+      "clips/press-l149c.jpg"
+    ],
+    "public_note": "The paper reported that more than 200 men surrounded the jail and dispersed after seeing an empty cell. The article gives conflicting accounts of William Turner’s removal and destination. The continuation on page 2 discusses federal jurisdiction."
+  },
+  "A0291": {
+    "date": "1884-01-15",
+    "images": [
+      "clips/press-k063a.jpg",
+      "clips/press-k063b.jpg",
+      "clips/press-k063c.jpg",
+      "clips/press-k063d.jpg"
+    ]
+  },
+  "A0292": {
+    "date": "1884-01-15",
+    "images": [
+      "clips/press-k064a.jpg",
+      "clips/press-k064b.jpg",
+      "clips/press-k064c.jpg"
+    ]
+  },
+  "A0984": {
+    "date": "1895-07-11",
+    "images": [
+      "clips/press-l037a.jpg"
+    ],
+    "public_note": "The Berryville correspondent reported that the jury withheld its verdict until Sheriff Briggs could leave with Henry Robinson. The court imposed a fourteen-year prison sentence. Robinson was later pardoned."
+  },
+  "H0271": {
+    "date": "1908-10-14",
+    "images": [
+      "clips/press-l049a.jpg"
+    ],
+    "public_note": "The Gazette announced four scheduled electrocutions, including Winston Green’s. It calls the Portsmouth man Harry Smith. The register identifies him as Henry Smith. The schedule alone does not establish the outcomes."
+  },
+  "A1059": {
+    "date": "1909-02-26",
+    "images": [
+      "clips/press-l059a.jpg"
+    ],
+    "public_note": "The paper claimed that a special court tried and sentenced Christian within twenty-four hours. It described a feared lynching, a guard at Fincastle and a transfer to the penitentiary. The register uses the name Arthelius Christian."
+  },
+  "A1071": {
+    "date": "1907-03-28",
+    "images": [
+      "clips/press-l071a.jpg",
+      "clips/press-l071b.jpg"
+    ],
+    "public_note": "Two adjacent notices describe the military escort and jury selection. The first calls the prisoner George Midgets. The second calls him Wm. Johnson, alias Midgets."
+  },
+  "A1084": {
+    "date": "1898-05-12",
+    "images": [
+      "clips/press-l084a.jpg"
+    ],
+    "public_note": "The guard and the rumored lynching concern George Hite, on trial for killing William Bowers. The last two paragraphs turn to Isaac Paylor, describing his drawings of the gallows and his grave."
+  },
+  "A1086": {
+    "date": "1904-07-07",
+    "images": [
+      "clips/press-l086a.jpg"
+    ],
+    "public_note": "The Gazette reported that the acting police chief hid James Goode in his office until the hearing. The Richmond location distinguishes him from the James Goode executed in 1913."
+  },
+  "A1097": {
+    "date": "1902-01-17",
+    "images": [
+      "clips/press-l097a.jpg"
+    ],
+    "public_note": "The writer reported that Joe Higginbotham had been moved to Roanoke because of the danger of lynching and called for a death sentence within a week."
+  },
+  "A1138": {
+    "date": "1890-12-06",
+    "images": [
+      "clips/press-l138a.jpg"
+    ],
+    "public_note": "The Petersburg correspondent credited two military companies with preventing a lynching and reported that the Petersburg Grays escorted Walter Johnson from Nottoway to jail in Petersburg."
+  },
+  "A1140": {
+    "date": "1886-03-17",
+    "images": [
+      "clips/press-l140a.jpg"
+    ],
+    "public_note": "The Spectator attributed its account to a Richmond Dispatch telegram and reported that William Finchum had been taken from the neighborhood for fear of lynching."
+  },
+  "H0225": {
+    "date": "1899-01-11",
+    "images": [
+      "clips/press-l165a.jpg"
+    ],
+    "public_note": "The Gazette describes James Webster’s last meal and hanging, attributes a statement to him and reports a confession. Some letters in the lower lines are faint."
+  },
+  "A1183": {
+    "date": "1912-04-07",
+    "images": [
+      "clips/press-l183a.jpg"
+    ],
+    "public_note": "The Bowling Green report names William and Peter Ferguson as the men who captured Byrd Jackson. It quotes competing accounts of the robbery and says J. L. Farmer survived the attack. The report estimates Jackson’s age at twenty-one. The register gives eighteen."
+  },
+  "H0152": {
+    "date": "1912-06-27",
+    "images": [
+      "clips/press-l188a.jpg"
+    ],
+    "existing": true,
+    "public_note": "The Mathews Journal reports the executions of Byrd Jackson and Clarence Nixon. The recovered opening describes Jackson’s robbery conviction. Compare the April 7 report, which says Farmer survived."
+  },
+  "H0308": {
+    "date": "1912-06-29",
+    "images": [
+      "clips/press-l003a.jpg"
+    ],
+    "public_note": "The Gazette reports fears that Alfred Wright would be lynched before trial and identifies the two chief witnesses."
+  },
+  "H0313": {
+    "date": "1912-07-01",
+    "images": [
+      "clips/press-l006a.jpg"
+    ],
+    "public_note": "The Gazette reports that a special term of the Appomattox court convicted Alfred Wright and set August 9 for his execution."
+  },
+  "A1047": {
+    "date": "1895-03-15",
+    "images": [
+      "clips/press-l047a.jpg"
+    ],
+    "public_note": "The paper reports lynching threats against Thornton Parker and the arrival of three companies of troops in Winchester."
+  },
+  "A0983": {
+    "date": "1895-07-09",
+    "images": [
+      "clips/press-l036a.jpg"
+    ],
+    "public_note": "The Dispatch describes an armed mob seeking Henry Robinson, an exchange of gunfire, the defense’s alibi evidence and the arrival of the Monticello Guards."
+  },
+  "A1029": {
+    "date": "1889-05-26",
+    "images": [
+      "clips/press-l029a.jpg"
+    ],
+    "public_note": "Paul Keys denied the charge and said he could establish an alibi. The correspondent questioned his account."
+  },
+  "A1030": {
+    "date": "1889-06-06",
+    "images": [
+      "clips/press-l030a.jpg"
+    ],
+    "public_note": "The report describes lawyers’ refusal to represent Keys, Judge Wallace’s appeal to A. H. Dickinson and the extra guard ordered at the jail."
+  },
+  "A1031": {
+    "date": "1889-06-07",
+    "images": [
+      "clips/press-l031a.jpg"
+    ],
+    "public_note": "The court asked A. H. Dickinson to represent Keys and ordered a guard after Keys pleaded not guilty."
+  },
+  "A1032": {
+    "date": "1889-06-12",
+    "images": [
+      "clips/press-l032a.jpg"
+    ],
+    "public_note": "The correspondent reports that a crowd threatened defense lawyer A. H. Dickinson’s life after he questioned Mrs. Ballard."
+  },
+  "A1033": {
+    "date": "1889-06-12",
+    "images": [
+      "clips/press-l033a.jpg"
+    ],
+    "public_note": "The Dispatch reports repeated interruptions during cross-examination at Paul Keys’s trial and says fifty prospective jurors were needed to seat a jury."
+  },
+  "H0310": {
+    "date": "1912-06-28",
+    "images": [
+      "clips/press-l001a.jpg"
+    ],
+    "public_note": "The Gazette reports that Alfred Wright was under guard and that residents feared a lynching before morning."
+  },
+  "A0982": {
+    "date": "1895-07-07",
+    "images": [
+      "clips/press-l035a.jpg"
+    ],
+    "public_note": "The trial report describes Black residents’ resolve to resist a lynching and calls the evidence against Robinson almost entirely circumstantial. The clipping covers the trial portion of the county column."
+  },
+  "A0986": {
+    "date": "1895-07-16",
+    "images": [
+      "clips/press-l039a.jpg"
+    ],
+    "public_note": "Robinson’s counsel withdrew a request to delay his fourteen-year prison sentence. The sheriff was ordered to take him from the Albemarle jail to Richmond."
+  },
+  "A0989": {
+    "date": "1898-01-05",
+    "images": [
+      "clips/press-l042a.jpg"
+    ],
+    "public_note": "Tyler granted James H. Kitchen a pardon. Henry Robinson’s application, reported under the name Robertson, was still pending."
+  },
+  "A0991": {
+    "date": "1898-01-09",
+    "images": [
+      "clips/press-l044a.jpg"
+    ],
+    "public_note": "The judge, the Commonwealth’s attorney and a majority of jurors recommended Robinson’s pardon, saying local excitement had denied him a fair trial."
+  },
+  "A0968": {
+    "date": "1899-08-04",
+    "images": [
+      "clips/press-l014a.jpg"
+    ],
+    "public_note": "Captain Darst described the robbery and warned of the danger Finley would have faced if caught in Dublin. The Dispatch reports a confession."
+  },
+  "A0969": {
+    "date": "1899-08-06",
+    "images": [
+      "clips/press-l015a.jpg"
+    ],
+    "public_note": "Before the special grand jury met, the Dispatch reported that residents demanded the death penalty for Noah Finley with as little delay as possible."
+  },
+  "A1046": {
+    "date": "1896-03-19",
+    "images": [
+      "clips/press-l046a.jpg"
+    ],
+    "public_note": "The paper predicts Solomon Marable’s execution before sentencing and recalls the troops sent to protect him during his first trial."
+  },
+  "A1055": {
+    "date": "1903-02-25",
+    "images": [
+      "clips/press-l055a.jpg"
+    ],
+    "public_note": "The paper reports that officers returned eighteen-year-old Alexander Spencer from Lynchburg to Halifax for trial after his indictment."
+  },
+  "A1085": {
+    "date": "1898-04-01",
+    "images": [
+      "clips/press-l085a.jpg"
+    ],
+    "public_note": "The Dispatch calls the prisoner Thomas Eskins. The execution register here lists James Eskins. The report describes the move from Warrenton to Alexandria after lynching threats."
+  },
+  "A1092": {
+    "date": "1898-11-21",
+    "images": [
+      "clips/press-l092a.jpg"
+    ],
+    "public_note": "The Gazette reports that Jim Webster was moved from Bedford City to Lynchburg for fear of a lynching."
+  },
+  "A1107": {
+    "date": "1902-07-26",
+    "images": [
+      "clips/press-l107a.jpg"
+    ],
+    "public_note": "The Free Lance reports an unconfirmed rumor that the Washington Guards would escort Lomax to Montross for trial."
+  },
+  "A1117": {
+    "date": "1895-09-12",
+    "images": [
+      "clips/press-l117a.jpg"
+    ],
+    "public_note": "The headline gives October 18 and the body October 11. The report describes crowds at the jail and courthouse and Leftwich’s transfer to Lynchburg."
+  },
+  "A1131": {
+    "date": "1900-05-22",
+    "images": [
+      "clips/press-l131a.jpg"
+    ]
+  },
+  "A1132": {
+    "date": "1900-05-24",
+    "images": [
+      "clips/press-l132a.jpg"
+    ]
+  },
+  "A0373": {
+    "date": "1900-01-28",
+    "images": [
+      "clips/press-k118a.jpg"
+    ],
+    "public_note": "The saved page matches page 5, column 2 for the Board notice. It reports Mary Reed’s death at the penitentiary and transfer to the Board. No college is named. The earlier attribution to W. W. Watts remains unverified for this issue. See A0371 for the separate report on Watts."
+  },
+  "A0472": {
+    "date": "1911-07-18",
+    "images": [
+      "clips/press-k173a.jpg",
+      "clips/press-k173b.jpg"
+    ],
+    "public_note": "The continuation on page 6 quotes the undertaker saying that Lee Thaxton asked him to withhold his sister’s body from the college. He said he waited, then turned her body over to the Anatomical Board. The paper did not identify the receiving college or confirm dissection."
+  },
+  "A0486": {
+    "date": "1912-01-18",
+    "images": [
+      "clips/press-k183a.jpg",
+      "clips/press-k183b.jpg"
+    ]
+  },
+  "A0502": {
+    "date": "1914-02-21",
+    "images": [
+      "clips/press-k198a.jpg"
+    ]
+  },
+  "A0946": {
+    "date": "1903-07-25",
+    "images": [
+      "clips/press-l057a.jpg"
+    ],
+    "existing": true
+  },
+  "A1108": {
+    "date": "1902-08-07",
+    "images": [
+      "clips/press-l108a.jpg"
+    ],
+    "public_note": "The correspondent describes John Lomax’s military escort, proceedings without jury argument, reinforcements during deliberations and the order returning him to Alexandria."
+  },
+  "A1028": {
+    "date": "1889-05-18",
+    "images": [
+      "clips/press-l028a.jpg",
+      "clips/press-l028b.jpg"
+    ],
+    "public_note": "The Dispatch reports a crowd at the mayor’s office, fears that Paul Keys would never reach the jail and a City Council resolution urging order."
+  },
+  "A1147": {
+    "date": "1889-01-16",
+    "images": [
+      "clips/press-l147a.jpg"
+    ],
+    "public_note": "The Spectator calls the prisoner Thomas Jordan and describes him as Black. The Dispatch identifies Seal’s killer as William Muscoe alias William T. Jordan (A0314). The dataset lists him as white. The discrepancy remains unresolved."
+  },
+  "A1070": {
+    "date": "1907-03-12",
+    "images": [
+      "clips/press-l070a.jpg"
+    ],
+    "public_note": "The paper identifies William Johnson as George Midgets and reports that he occupied the Paul Key cell in Fredericksburg after his transfer from Alexandria."
+  },
+  "A1072": {
+    "date": "1907-05-09",
+    "images": [
+      "clips/press-l072a.jpg"
+    ],
+    "public_note": "Counsel challenged the denial of a continuance and a change of venire, the admission of evidence and the trial court’s instructions."
+  },
+  "A0987": {
+    "date": "1895-07-20",
+    "images": [
+      "clips/press-l040a.jpg",
+      "clips/press-l040b.jpg"
+    ],
+    "public_note": "The Planet connects Mary Abernathy’s plea for a change of venue to Henry Robinson’s abandoned appeal. It says Robinson proved an alibi and his lawyers feared a second trial could bring a lynching."
+  },
+  "A1184": {
+    "date": "1912-04-16",
+    "images": [
+      "clips/press-l184a.jpg"
+    ],
+    "public_note": "Byrd Jackson withdrew his accusation against Saunders, according to the account of Jackson’s trial. The report places the opening at 10:30 and the verdict at 3 p.m."
+  },
+  "A1193": {
+    "date": "1915-03-09",
+    "images": [
+      "clips/press-l193a.jpg"
+    ],
+    "public_note": "The report describes the charges against Herbert Caple and says he had been held in Petersburg for safekeeping."
+  },
+  "A1203": {
+    "date": "1915-09-10",
+    "images": [
+      "clips/press-l203a.jpg"
+    ],
+    "public_note": "The paper reports the governor’s refusal to commute Eddie Pryor’s sentence and describes Pittman’s identification of Pryor and two trials."
+  },
+  "A1004": {
+    "date": "1912-06-29",
+    "images": [
+      "clips/press-l004a.jpg"
+    ]
+  },
+  "A1009": {
+    "date": "1903-07-28",
+    "images": [
+      "clips/press-l009a.jpg"
+    ]
+  },
+  "A0973": {
+    "date": "1899-08-10",
+    "images": [
+      "clips/press-l019a.jpg",
+      "clips/press-l019b.jpg"
+    ],
+    "public_note": "John S. Draper denied that citizens had delivered an ultimatum to the jury. A second dispatch reported fear of a lynching if the jury spared Finley and said one juror favored an eighteen-year sentence. The first dispatch prints “Davis” where other accounts give Darst."
+  },
+  "A0966": {
+    "date": "1899-08-10",
+    "images": [
+      "clips/press-l020a.jpg"
+    ],
+    "existing": true,
+    "public_note": "Two reports under one headline. The August 8 dispatch reports an ultimatum to the jury, disputed by the prosecutor in A0973. The earlier dispatch printed below it says Finley was guarded against lynching. It does not identify the guards as soldiers."
+  },
+  "H0154": {
+    "date": "1912-06-21",
+    "images": [
+      "clips/press-l186a.jpg"
+    ],
+    "existing": true,
+    "public_note": "The Gazette names Clarence Nixon in the text and Dixon in the subheading. It reports that J. L. Farmer regained consciousness and describes the alternative sentences for robbery under section 3674. The claim about the preceding fifty years is the newspaper’s."
+  },
+  "A1187": {
+    "date": "1912-06-21",
+    "images": [
+      "clips/press-l187a.jpg"
+    ],
+    "public_note": "The Virginian announced Byrd Jackson’s execution for robbery and assault. It prints the second man’s name as Clarence Dixon. The register and the text of the Alexandria Gazette report identify him as Clarence Nixon."
+  },
+  "A1012": {
+    "date": "1895-06-25",
+    "images": [
+      "clips/press-l012a.jpg"
+    ],
+    "public_note": "The brief reports threats of lynching while Henry Robinson was in jail near Berryville."
+  },
+  "A1013": {
+    "date": "1895-07-03",
+    "images": [
+      "clips/press-l013a.jpg"
+    ],
+    "public_note": "The Spectator describes the preliminary hearing and spells the complainant’s surname Nolls."
+  },
+  "A0970": {
+    "date": "1899-08-08",
+    "images": [
+      "clips/press-l016a.jpg"
+    ],
+    "public_note": "The Dispatch reports threats to lynch Noah Finley if jurors chose imprisonment. It gives both Finley and Finlay as his surname."
+  },
+  "A0972": {
+    "date": "1899-08-09",
+    "images": [
+      "clips/press-l018a.jpg"
+    ],
+    "public_note": "Three dispatches report the verdict, the initial eleven-to-one vote and a threat to lynch Finley if the jury missed a deadline. The accounts differ on the timing."
+  },
+  "H0208": {
+    "date": "1890-10-25",
+    "images": [
+      "clips/press-l175a.jpg"
+    ],
+    "public_note": "The report says a mob took Walter Johnson into the woods but relented after his plea for time to pray and see his family."
+  },
+  "H0283": {
+    "date": "1908-11-11",
+    "images": [
+      "clips/press-l161a.jpg"
+    ],
+    "public_note": "The paper identifies Henry Smith as the first person executed under Virginia’s new electrocution statute."
+  },
+  "H0220": {
+    "date": "1897-06-05",
+    "images": [
+      "clips/press-l162a.jpg"
+    ],
+    "public_note": "The report describes James Lewis’s execution at 5 a.m. to avoid a crowd and attributes a signed statement to him in the possession of R. S. Donohoe."
+  },
+  "A0971": {
+    "date": "1899-08-08",
+    "images": [
+      "clips/press-l017a.jpg"
+    ],
+    "public_note": "The Times reports that Finley pleaded guilty, his lawyers asked for mercy and a guard protected him while the jury deliberated."
+  },
+  "A0974": {
+    "date": "1899-08-12",
+    "images": [
+      "clips/press-l021a.jpg"
+    ],
+    "public_note": "The Planet reprints accounts of the jury’s deliberations and the reported ultimatum, then condemns the verdict and asks whether state officials will permit the hanging."
+  },
+  "A0979": {
+    "date": "1899-09-23",
+    "images": [
+      "clips/press-l026a.jpg"
+    ],
+    "public_note": "The Planet calls the execution judicial murder, questions whether race determined the sentence and criticizes Governor Tyler’s refusal of clemency. It spells Darst’s name Dorst."
+  },
+  "A0975": {
+    "date": "1899-08-13",
+    "images": [
+      "clips/press-l022a.jpg",
+      "clips/press-l022b.jpg"
+    ],
+    "public_note": "The Dispatch summarizes a letter from the sheriff denying that a demonstration and a lynching threat influenced the jury. It does not print the letter itself."
+  },
+  "A0988": {
+    "date": "1895-07-27",
+    "images": [
+      "clips/press-l041a.jpg",
+      "clips/press-l041b.jpg",
+      "clips/press-l041c.jpg"
+    ],
+    "public_note": "Editor Mitchell photographed Henry Robinson and the Charlottesville jail. Robinson gave his parents’ names as Scott and Diana and said he was harvesting when the alleged assault occurred. The Planet argues that fear of lynching cost him a new trial."
+  },
+  "A0985": {
+    "date": "1895-07-11",
+    "images": [
+      "clips/press-l038a.jpg"
+    ],
+    "public_note": "The Times reports fears of mob violence, Robinson’s removal by train under military guard and a thirty-day stay to allow counsel to file exceptions."
+  },
+  "A0990": {
+    "date": "1898-01-09",
+    "images": [
+      "clips/press-l043a.jpg"
+    ],
+    "public_note": "The Dispatch reports that the judge, Commonwealth’s attorney, assistant prosecutor and a majority of jurors recommended Robinson’s pardon."
+  },
+  "A0976": {
+    "date": "1899-09-02",
+    "images": [
+      "clips/press-l023a.jpg",
+      "clips/press-l023b.jpg"
+    ],
+    "public_note": "The Times reproduces the Pulaski News-Review’s argument that Finley received less time to prepare than other defendants. It urges Governor Tyler to consider a petition for commutation."
+  },
+  "A0977": {
+    "date": "1899-09-14",
+    "images": [
+      "clips/press-l024a.jpg"
+    ],
+    "public_note": "Pulaski residents wrote to the governor asking for time to seek commutation. One writer predicted that every juror, the judge and the prosecutor would sign a petition. The clipping covers the Finley portion of Capitol Notes."
+  },
+  "A0978": {
+    "date": "1899-09-15",
+    "images": [
+      "clips/press-l025a.jpg"
+    ],
+    "public_note": "The Dispatch quotes Governor Tyler’s reasons for refusing to intervene and recounts the requests for time to prepare a clemency petition."
+  },
+  "A1079": {
+    "date": "1904-02-13",
+    "images": [
+      "clips/press-l079a.jpg"
+    ],
+    "public_note": "The Gazette reports that detectives took Henry Williams to Richmond by special train and that Edward Hibarger struck him at the station. Despite the headline, the account says Williams admitted robbery and physical assault but denied a sexual assault. It anticipates a speedy trial."
+  },
+  "A1093": {
+    "date": "1902-11-15",
+    "images": [
+      "clips/press-l093a.jpg"
+    ],
+    "public_note": "The Virginia News column reports that Governor Montague ordered Jerry Kimbrough taken to Richmond for safekeeping after his arrest in Louisa County."
+  },
+  "H0284": {
+    "date": "1909-01-22",
+    "images": [
+      "clips/press-l155a.jpg"
+    ],
+    "public_note": "A short notice reports a special jury’s verdict in Richmond and a February 18 execution date."
+  },
+  "H0276": {
+    "date": "1908-02-21",
+    "images": [
+      "clips/press-l177a.jpg",
+      "clips/press-l177b.jpg"
+    ],
+    "public_note": "The paper reports that the jury first found Walter Rippey guilty without fixing punishment. Sent back, it returned in four minutes with a death sentence. The closing commentary predicts trouble had the jury spared him. It does not report that anyone delivered an ultimatum to the jurors."
+  },
+  "A1189": {
+    "date": "1914-10-07",
+    "images": [
+      "clips/press-l189a.jpg"
+    ],
+    "public_note": "The October 6 dispatch reports indictment, trial and conviction on the opening day of court. The correspondent attributes a desire to “take a firm stand” to the jurors."
+  },
+  "A1190": {
+    "date": "1914-12-10",
+    "images": [
+      "clips/press-l190a.jpg"
+    ],
+    "public_note": "The paper reports that Governor Stuart postponed Neal’s execution from December 11 to January 8 at the request of defense counsel seeking new evidence."
+  },
+  "A1102": {
+    "date": "1900-10-27",
+    "images": [
+      "clips/press-l102a.jpg"
+    ],
+    "public_note": "A separate notice on page 3 announces a special grand jury for the following Tuesday. H0069 describes Holden’s protective transfer. The notice gives no trial date."
+  },
+  "A1027": {
+    "date": "1889-05-10",
+    "images": [
+      "clips/press-l027a.jpg"
+    ],
+    "public_note": "The Dispatch reports a warrant for Paul Keys and warns of possible violence if he is caught."
+  },
+  "A1034": {
+    "date": "1889-06-13",
+    "images": [
+      "clips/press-l034a.jpg"
+    ],
+    "public_note": "Before sentencing, Paul Keys told the court public excitement prevented a fair trial. The judge disputed that claim and acknowledged that the local bar had refused to defend him."
+  },
+  "A1048": {
+    "date": "1908-09-11",
+    "images": [
+      "clips/press-l048a.jpg"
+    ],
+    "public_note": "The paper reports that officers sent Winston Green by train to Manchester while a crowd at Midlothian was told he had gone to Richmond by wagon."
+  },
+  "A1056": {
+    "date": "1922-07-30",
+    "images": [
+      "clips/press-l056a.jpg"
+    ],
+    "public_note": "The Associated Press reports that former president Wilson thanked Thomas H. Lyon for protecting Alvin Harris from a mob."
+  },
+  "A1060": {
+    "date": "1898-10-07",
+    "images": [
+      "clips/press-l060a.jpg"
+    ],
+    "public_note": "The paper describes a divided jury and a deputy’s thirteen-hour journey with Lovitt through fields and swamps to avoid men guarding the roads."
+  },
+  "A0460": {
+    "date": "1908-04-17",
+    "images": [
+      "clips/press-k164a.jpg"
+    ],
+    "public_note": "The State Anatomical Board agreed to release Leo Thurman’s body to his relatives. The report describes a planned shipment to Kentucky. Brackets restore the damaged right margin from the same-day Culpeper Enterprise printing (A0461). The April 17 paper repeats a dispatch written before the April 10 hanging."
+  },
+  "A1073": {
+    "date": "1917-04-14",
+    "images": [
+      "clips/press-l073a.jpg"
+    ],
+    "public_note": "The paper calls Robert Jones “Richard Jones.” It reports that officers took Jones and Hampton Cosby to Henrico County jail for protection and attributes to them the statement that Thomas shot Jones first."
+  },
+  "A1075": {
+    "date": "1917-04-20",
+    "images": [
+      "clips/press-l075a.jpg"
+    ],
+    "public_note": "On the day of jury selection for Cosby, the correspondent counted more soldiers on the court green than spectators in the courtroom. The dispatch also reports the verdict against Jones the previous night."
+  },
+  "A1078": {
+    "date": "1904-02-13",
+    "images": [
+      "clips/press-l078a.jpg",
+      "clips/press-l078b.jpg",
+      "clips/press-l078c.jpg"
+    ],
+    "public_note": "Pages 1 and 5. The paper reports that Williams and Mrs. Shields both denied a sexual assault. It prints a statement attributed to Williams and names his mother, Laura Williams. The main story describes a waiting mob in Roanoke, while the Roanoke dispatch says the capture was kept secret until the train passed. The Lynchburg correspondent describes an orderly crowd."
+  },
+  "A1077": {
+    "date": "1891-09-08",
+    "images": [
+      "clips/press-l077a.jpg"
+    ],
+    "public_note": "The paper says Nowlin was brought from Wytheville for safe keeping and identified by Sheriff Garland and Victoria Tomat."
+  },
+  "A1058": {
+    "date": "1909-02-20",
+    "images": [
+      "clips/press-l058a.jpg"
+    ],
+    "public_note": "The paper describes a special sitting, the appointment of three lawyers and a death sentence without a trial jury. It gives March 22 as the scheduled date."
+  },
+  "A1061": {
+    "date": "1898-12-17",
+    "images": [
+      "clips/press-l061a.jpg"
+    ],
+    "public_note": "The Norfolk dispatch describes two escapes from lynchers, two trials and the hanging in Princess Anne County. It explicitly records transfer to the State Anatomical Board."
+  },
+  "A1068": {
+    "date": "1889-11-03",
+    "images": [
+      "clips/press-l068a.jpg"
+    ],
+    "public_note": "Two dispatches describe the transfer to Lynchburg for fear of lynching. One attributes a confession to George Early and prints the name of another accused man as Bud Woods."
+  },
+  "A1069": {
+    "date": "1889-11-16",
+    "images": [
+      "clips/press-l069a.jpg"
+    ],
+    "public_note": "The paper names six defendants, including George Early and Byrd Woods. It says the cases were continued because every member of the Rocky Mount bar refused to represent them."
+  },
+  "A1076": {
+    "date": "1888-09-13",
+    "images": [
+      "clips/press-l076a.jpg",
+      "clips/press-l076b.jpg"
+    ],
+    "public_note": "Two items from the same column report on the troops guarding Coleman and on Louisa Spratt’s recovery."
+  },
+  "A1095": {
+    "date": "1894-02-08",
+    "images": [
+      "clips/press-l095a.jpg"
+    ],
+    "public_note": "The governor ordered Company F of Alexandria to escort Robinson and White to Manassas and remain until the trial ended."
+  },
+  "A1083": {
+    "date": "1909-11-26",
+    "images": [
+      "clips/press-l083a.jpg"
+    ],
+    "public_note": "Judge Burns denied a change of venue. An update at the foot of the column reports that the court seated a jury in thirty minutes and that guards watched Little day and night against possible mob violence."
+  },
+  "A1094": {
+    "date": "1894-02-04",
+    "images": [
+      "clips/press-l094a.jpg"
+    ],
+    "public_note": "The dispatch reports that officers secretly transferred Ben White and Jim Robinson to Alexandria. The Commonwealth’s attorney sought an immediate trial."
+  },
+  "A1116": {
+    "date": "1899-11-03",
+    "images": [
+      "clips/press-l116a.jpg"
+    ],
+    "public_note": "The notice reports a transfer to prevent lynching. It gives Robinson’s first name as Julius, where the register has Junius."
+  },
+  "A1118": {
+    "date": "1895-09-12",
+    "images": [
+      "clips/press-l118a.jpg"
+    ],
+    "public_note": "The paper reports that fifty special policemen guarded the jail, the jury returned a verdict within moments and Leftwich was taken to Wytheville."
+  },
+  "A1119": {
+    "date": "1894-05-01",
+    "images": [
+      "clips/press-l119a.jpg"
+    ],
+    "public_note": "Troops from Harrisonburg and Charlottesville guarded the jail. The expected two hundred men did not arrive. The report describes the indictment, jury selection and an adjournment."
+  },
+  "A1123": {
+    "date": "1915-05-02",
+    "images": [
+      "clips/press-l123a.jpg"
+    ],
+    "public_note": "The Bristol dispatch says Judge Preston W. Campbell called a special term and identifies Wednesday as the start of the grand jury investigation."
+  },
+  "A1129": {
+    "date": "1895-02-07",
+    "images": [
+      "clips/press-l129a.jpg"
+    ],
+    "public_note": "The correspondent attributes Ridley’s detention in the city jail to fears for his safety in Sussex County."
+  },
+  "A1130": {
+    "date": "1900-04-25",
+    "images": [
+      "clips/press-l130a.jpg"
+    ],
+    "public_note": "The report describes the sheriff drawing his pistol to prevent a lynching and records Baptist’s denial."
+  },
+  "A1191": {
+    "date": "1915-01-08",
+    "images": [
+      "clips/press-l191a.jpg"
+    ],
+    "public_note": "The article reports Caple’s arrest on suspicion of assault. It names Joseph Fuller in the first paragraph and Mr. Miller in the second."
+  },
+  "A1192": {
+    "date": "1915-03-09",
+    "images": [
+      "clips/press-l192a.jpg"
+    ],
+    "public_note": "The report records Herbert Caple’s denial and Fuller’s identification of him. It says that Caple had been kept in Petersburg for safekeeping."
+  },
+  "A1194": {
+    "date": "1915-03-11",
+    "images": [
+      "clips/press-l194a.jpg"
+    ],
+    "public_note": "The notice reports that Sheriff Faison returned Caple to Sussex for trial after his detention elsewhere for safekeeping."
+  },
+  "A1198": {
+    "date": "1915-05-01",
+    "images": [
+      "clips/press-l198a.jpg"
+    ],
+    "public_note": "The Virginian describes Caple’s execution as Virginia’s first for highway robbery in several years."
+  },
+  "A1204": {
+    "date": "1915-09-11",
+    "images": [
+      "clips/press-l204a.jpg"
+    ],
+    "public_note": "The paper reports that Eddie Pryor continued to assert his innocence at the time of his execution."
+  },
+  "A1205": {
+    "date": "1915-09-11",
+    "images": [
+      "clips/press-l205a.jpg"
+    ],
+    "public_note": "The Virginian describes two convictions and the failure of Thursday’s appeal for commutation. It calls the offense highway robbery and attempted murder."
+  },
+  "A1207": {
+    "date": "1914-06-21",
+    "images": [
+      "clips/press-l207a.jpg"
+    ],
+    "public_note": "The paper prints Coach and reports a murder conviction in the death of A. Murdock. The cow theft was the occasion for the arrest."
+  },
+  "A1208": {
+    "date": "1914-08-01",
+    "images": [
+      "clips/press-l208a.jpg"
+    ],
+    "public_note": "The report names F. A. Lamb as the guard who took Henry Coach to Richmond and gives August 21 as the execution date."
+  },
+  "A1195": {
+    "date": "1915-03-21",
+    "images": [
+      "clips/press-l195a.jpg"
+    ],
+    "public_note": "The report lists fourteen criminal proceedings, including Caple’s death sentence for robbery and the lesser penalties imposed that term."
+  },
+  "A1196": {
+    "date": "1915-03-22",
+    "images": [
+      "clips/press-l196a.jpg"
+    ],
+    "public_note": "The heading says murder. The detailed docket lists Caple’s conviction as robbery and gives April 30 as the execution date."
+  },
+  "A1199": {
+    "date": "1915-07-22",
+    "images": [
+      "clips/press-l199a.jpg"
+    ],
+    "public_note": "The report describes both trials and quotes Pryor’s appeal. It gives September 23 as the new date, unlike later reports that give September 10."
+  },
+  "A1200": {
+    "date": "1915-07-28",
+    "images": [
+      "clips/press-l200a.jpg"
+    ],
+    "public_note": "The paper quotes Pryor’s claim of innocence and an unfair trial. It also reports that Luther Canter exonerated his brother James shortly before his execution."
+  },
+  "A1201": {
+    "date": "1915-07-30",
+    "images": [
+      "clips/press-l201a.jpg"
+    ],
+    "public_note": "Under a headline about a separate matter, the paper reports petitions asserting Pryor’s innocence and the refusal of a third trial."
+  },
+  "A1202": {
+    "date": "1915-09-10",
+    "images": [
+      "clips/press-l202a.jpg"
+    ],
+    "public_note": "The paper reports the refusal of clemency. Its claim about the first execution for robbery in twenty years conflicts with the April execution of Herbert Caple."
+  },
+  "A1080": {
+    "date": "1915-01-09",
+    "images": [
+      "clips/press-l080a.jpg"
+    ],
+    "public_note": "After a telephone warning of imminent lynching, Judge J. F. West ordered Sheriff J. J. Faison to take Herbert Caple from the Sussex jail to Petersburg. The report names two men who accompanied the sheriff on the overnight trip."
+  },
+  "A1098": {
+    "date": "1914-10-24",
+    "images": [
+      "clips/press-l098a.jpg"
+    ],
+    "public_note": "The paper uses both Edmonds and Edmunds for John Edmond. It reports his transfer to Farmville to escape mob violence and credits Judge Hundley’s special court term with preventing a lynching. November 27 was the scheduled execution date. The register lists December 18."
+  },
+  "A1082": {
+    "date": "1909-10-13",
+    "images": [
+      "clips/press-l082a.jpg"
+    ],
+    "public_note": "The dispatch reports that officers took Howard Little to Lebanon for safekeeping and that he declared his innocence while passing through Bluefield."
+  },
+  "A1091": {
+    "date": "1905-01-13",
+    "images": [
+      "clips/press-l091a.jpg"
+    ],
+    "public_note": "The East Radford correspondent reports that prospective jurors came from Lynchburg, that one was excused for opposition to capital punishment, and that the jail would be guarded overnight even though no trouble was expected. The headline reads Linkhous and the report gives Linkous and the alias James Luckado."
+  },
+  "A1053": {
+    "date": "1917-07-20",
+    "images": [
+      "clips/press-l053a.jpg",
+      "clips/press-l053b.jpg"
+    ],
+    "public_note": "The report describes how officers recovered Aubrey Barrett, reported here as fourteen, and his father Albert from a mob and took them to Lynchburg. Governor Stuart said, “In my name these sheriffs promised a speedy trial,” and reported contacting Judge Hundley."
+  },
+  "A1054": {
+    "date": "1917-07-28",
+    "images": [
+      "clips/press-l054a.jpg"
+    ],
+    "public_note": "The Times-Dispatch reports a special court term and a fifteen-minute jury verdict for Albert Barrett. Judge Hundley tried his son Aubrey separately and reportedly accepted seventeen as his age. The July 20 Virginian had reported fourteen. The death sentences alone do not establish that both were carried out."
+  },
+  "H0300": {
+    "date": "1913-08-09",
+    "images": [
+      "clips/press-l151a.jpg"
+    ],
+    "public_note": "The notice gives Bailey’s age as thirty, in conflict with the register’s twenty-one. It also reports the execution of William Glinn the preceding Wednesday."
+  },
+  "H0287": {
+    "date": "1909-01-11",
+    "images": [
+      "clips/press-l153a.jpg"
+    ],
+    "public_note": "The Gazette describes the arrest of Charles Gillespie and a proposed special grand jury. It names Marie Louise Stumpf and identifies two detectives."
+  },
+  "H0286": {
+    "date": "1909-01-15",
+    "images": [
+      "clips/press-l154a.jpg"
+    ],
+    "public_note": "According to the Herald, Judge Witt called the police to guard the jail and promised a special grand jury and speedy trial. The crowd dispersed."
+  },
+  "H0285": {
+    "date": "1909-01-22",
+    "images": [
+      "clips/press-l156a.jpg"
+    ],
+    "public_note": "The report describes an all-day trial less than a week after the assault and jury deliberations lasting under five minutes. It names M. L. Spottswood as appointed counsel."
+  },
+  "H0234": {
+    "date": "1900-05-16",
+    "images": [
+      "clips/press-l158a.jpg"
+    ],
+    "public_note": "The Gazette describes a military cordon, restricted courtroom access and the disarming of Miss Gauldin’s father. It gives June 20 as the scheduled hanging date."
+  },
+  "H0226": {
+    "date": "1898-12-03",
+    "images": [
+      "clips/press-l163a.jpg"
+    ],
+    "public_note": "The Planet gives the sequence from indictment on Monday to sentencing the morning after trial. It prints 3:30 and 4:05 for submission to the jury and return of the verdict."
+  },
+  "H0224": {
+    "date": "1899-01-06",
+    "images": [
+      "clips/press-l164a.jpg"
+    ],
+    "public_note": "The paper says the same rope had been used to hang Hancock in Lynchburg the previous week."
+  },
+  "H0238": {
+    "date": "1901-07-13",
+    "images": [
+      "clips/press-l160a.jpg"
+    ],
+    "public_note": "The notice identifies the Rev. Leroy Diggs and describes a hymn and an eight-minute speech by Payne."
+  },
+  "H0248": {
+    "date": "1902-01-23",
+    "images": [
+      "clips/press-l166a.jpg"
+    ],
+    "public_note": "The report describes the military escort from Roanoke, reinforcements at Lynchburg and a special grand jury. A second dispatch reports indictment, conviction and sentencing in a single day."
+  },
+  "H0223": {
+    "date": "1898-09-22",
+    "images": [
+      "clips/press-l167a.jpg"
+    ],
+    "public_note": "The paper reports a crowded courthouse and congratulations to the jury. It describes spectators and gives no explicit account of a lynching attempt."
+  },
+  "H0222": {
+    "date": "1899-01-07",
+    "images": [
+      "clips/press-l168a.jpg"
+    ],
+    "public_note": "The dispatch quotes Hancock’s last words and the response of City Sergeant Johnson, who carried out the hanging."
+  },
+  "A1185": {
+    "date": "1912-04-17",
+    "images": [
+      "clips/press-l185a.jpg"
+    ],
+    "public_note": "The Gazette dates the jury’s verdict to Monday and distinguishes it from sentencing scheduled for Friday. It also names Gilford Sanders."
+  },
+  "A1146": {
+    "date": "1889-01-15",
+    "images": [
+      "clips/press-l146a.jpg"
+    ],
+    "public_note": "The paper identifies William Musco as William Thomas Jordan. It reports a special grand jury, a forty-man guard and a continuance granted to defense lawyer James H. Hayes."
+  },
+  "A1145": {
+    "date": "1907-09-10",
+    "images": [
+      "clips/press-l145a.jpg",
+      "clips/press-l145b.jpg"
+    ],
+    "public_note": "The trial report states that William Harris had no counsel. It gives twenty minutes for deliberations in the headline and twenty-two in the text. A separate court calendar on the page lists the indictment."
+  },
+  "A1045": {
+    "date": "1896-03-07",
+    "images": [
+      "clips/press-l045a.jpg",
+      "clips/press-l045b.jpg",
+      "clips/press-l045c.jpg",
+      "clips/press-l045d.jpg",
+      "clips/press-l045e.jpg"
+    ],
+    "public_note": "John Mitchell Jr. visited Solomon Marable, Pokey Barnes and Mary Abernathy in Farmville and Mary Barnes in the penitentiary. The Planet credits about 300 Black guards led by Frank Ellis with deterring a lynching. It prints Governor O’Ferrall’s offer of troops and Judge Crute’s reply that he saw no reason to expect danger. Marable maintained the women’s innocence."
+  },
+  "A1062": {
+    "date": "1894-02-08",
+    "images": [
+      "clips/press-l062a.jpg",
+      "clips/press-l062b.jpg",
+      "clips/press-l062c.jpg"
+    ],
+    "public_note": "The Alexandria Light Infantry escorted Benjamin White and Jim Robinson to Manassas. The paper reports no hostile demonstration on arrival and describes guards with loaded guns and fixed bayonets. The five-minute verdict and death sentence in the closing update concern Robinson. Contrast increased for legibility."
+  },
+  "H0293": {
+    "date": "1909-04-20",
+    "images": [
+      "clips/press-l152a.jpg"
+    ],
+    "public_note": "The newspaper names Frank Seaborn and describes assault and robbery. The index associates this item with Berry Seaborne. The name and offense differ, so this notice alone cannot establish the identification."
+  },
+  "H0251": {
+    "date": "1902-07-02",
+    "images": [
+      "clips/press-l169a.jpg"
+    ],
+    "public_note": "This account of a transfer for safekeeping names John Homer. The project index associates it with John Lomax. The notice does not give the name Lomax."
+  },
+  "H0339": {
+    "date": "1915-06-07",
+    "images": [
+      "clips/press-l174a.jpg"
+    ],
+    "public_note": "Two dispatches describe the capture and transfer of Sherman Stanfield. The Lynchburg dispatch attributes the fear of a lynching attempt to the deputy sheriff."
+  },
+  "H0322": {
+    "date": "1927-11-26",
+    "images": [
+      "clips/press-l181a.jpg"
+    ],
+    "public_note": "The Planet describes the habeas corpus application by William M. Justis and W. F. Denny, their allegation of a missing court record, and Nelson’s assertion of innocence."
+  },
+  "H0316": {
+    "date": "1914-07-02",
+    "images": [
+      "clips/press-l182a.jpg",
+      "clips/press-l182b.jpg"
+    ],
+    "public_note": "The Times-Dispatch says the special session heard evidence and sentenced Puryear within two hours. The notice continues at the top of the next column."
+  },
+  "A1139": {
+    "date": "1908-02-15",
+    "images": [
+      "clips/press-l139a.jpg"
+    ],
+    "public_note": "The paper calls the prisoner George Rippey. It describes a transfer by rail, an estimated 300 to 500 people at Pocahontas and a separate crowd at Tazewell."
+  },
+  "A1141": {
+    "date": "1893-07-22",
+    "images": [
+      "clips/press-l141a.jpg"
+    ],
+    "public_note": "Two dispatches describe Sheriff Carper hiding William Taylor and taking him to Lynchburg after warnings of a mob. The second includes an interview with Taylor."
+  },
+  "A1136": {
+    "date": "1890-10-25",
+    "images": [
+      "clips/press-l136a.jpg"
+    ],
+    "public_note": "Johnson denies confessing, describes a threat to hang him and accuses another man. The dispatch also repeats a conflicting claim that Johnson confessed to a train conductor."
+  },
+  "A1137": {
+    "date": "1890-12-05",
+    "images": [
+      "clips/press-l137a.jpg"
+    ],
+    "public_note": "The account reports armed men at Nottoway Courthouse and a threat to lynch Johnson if the jury returned any verdict other than hanging."
+  },
+  "A1134": {
+    "date": "1915-04-28",
+    "images": [
+      "clips/press-l134a.jpg"
+    ],
+    "public_note": "The report says Governor Stuart ordered two militia companies to Boydton after the sheriff warned of a lynching threat."
+  },
+  "A1135": {
+    "date": "1915-05-01",
+    "images": [
+      "clips/press-l135a.jpg"
+    ],
+    "public_note": "The account distinguishes the two indictments from the one tried, reports the appointment of counsel, and describes a large, orderly crowd and military guard."
+  },
+  "A1133": {
+    "date": "1915-03-24",
+    "images": [
+      "clips/press-l133a.jpg",
+      "clips/press-l133b.jpg"
+    ],
+    "public_note": "The dispatch attributes a confession to Tom Coles, who reportedly said Richard Carter was uninvolved. It describes the transfer to Petersburg, emergency surgery and a hospital guard."
+  },
+  "H0330": {
+    "date": "1951-01-04",
+    "images": [
+      "clips/press-k016a.jpg"
+    ],
+    "public_note": "The Bee opposed further appeals by the Martinsville Seven. The editorial discusses the men collectively and does not name them individually."
+  },
+  "A1124": {
+    "date": "1915-05-06",
+    "images": [
+      "clips/press-l124a.jpg"
+    ],
+    "public_note": "The report describes a hundred guards, a search for weapons and the appointment of N. P. Oglesby. It says Luther Canter denied that James was involved."
+  },
+  "A1125": {
+    "date": "1894-09-12",
+    "images": [
+      "clips/press-l125a.jpg"
+    ],
+    "public_note": "The paper reports Christopher’s arrest, indictment, trial and death sentence within twenty-four hours. It describes an excited crowd allowing him to be taken to jail."
+  },
+  "A1122": {
+    "date": "1915-04-26",
+    "images": [
+      "clips/press-l122a.jpg"
+    ],
+    "public_note": "The report connects Luther Canter’s surrender to fear of lynching, describes his transfer from Abingdon to Roanoke and covers the separate arrest of his brother James."
+  },
+  "A1142": {
+    "date": "1917-08-27",
+    "images": [
+      "clips/press-l142a.jpg"
+    ],
+    "public_note": "The paper describes a military escort of fifty, a transfer to Henrico County Jail and Governor Stuart’s instructions to protect Burgess."
+  },
+  "A1126": {
+    "date": "1910-07-06",
+    "images": [
+      "clips/press-l126a.jpg"
+    ],
+    "public_note": "The Gazette reports that Judge T. N. Haas and Mayor O. B. Roller promised a speedy trial to the crowd at the Harrisonburg jail. The item appears on page 3 of the issue."
+  },
+  "A1128": {
+    "date": "1898-08-02",
+    "images": [
+      "clips/press-l128a.jpg"
+    ],
+    "public_note": "The court denied a continuance sought because a defense witness was absent. D. A. Hinton withdrew and James T. Rahily was appointed. The report is on page 4."
+  },
+  "A1127": {
+    "date": "1917-04-18",
+    "images": [
+      "clips/press-l127a.jpg"
+    ],
+    "public_note": "The paper describes Judge Dabney opening court at the jail to stop a mob and the deployment of militia. It prints Hamilton Crosby as well as Cosby for the man indexed as Hampton Cosby."
+  },
+  "A1115": {
+    "date": "1921-07-17",
+    "images": [
+      "clips/press-l115a.jpg",
+      "clips/press-l115b.jpg"
+    ],
+    "public_note": "The report gives conflicting accounts from Haskins and Griffith, describes a special term and identifies the added guard at the Petersburg jail. It gives Haskins’s age as eighteen."
+  },
+  "A1121": {
+    "date": "1894-05-02",
+    "images": [
+      "clips/press-l121a.jpg",
+      "clips/press-l121b.jpg",
+      "clips/press-l121c.jpg",
+      "clips/press-l121d.jpg"
+    ],
+    "public_note": "The Spectator reports that Judge Chalkley summoned a special grand jury for a speedy trial and appointed R. S. Turk and Joseph A. Glasgow to defend Spiller. It gives no exact time for the appointment. The paper declared his guilt before the defense had presented its case."
+  },
+  "A1103": {
+    "date": "1900-11-02",
+    "images": [
+      "clips/press-l103a.jpg"
+    ],
+    "public_note": "Hampton officials had held Holden and a second prisoner for safety. The report names the men who took them back for trial."
+  },
+  "A1104": {
+    "date": "1896-04-07",
+    "images": [
+      "clips/press-l104a.jpg"
+    ],
+    "public_note": "The Warsaw dispatch reports a threat to lynch Johnson and a guard at the Lancaster jail."
+  },
+  "A1105": {
+    "date": "1915-07-14",
+    "images": [
+      "clips/press-l105a.jpg"
+    ],
+    "public_note": "The paper reports that officers took John Lewis Rollins and Clarence Roy to Richmond before a special term of court in Caroline County."
+  },
+  "A1110": {
+    "date": "1890-05-28",
+    "images": [
+      "clips/press-l110a.jpg"
+    ],
+    "public_note": "The governor ordered the Petersburg Grays to escort John Phillips to Boydton after reports of renewed lynching threats."
+  },
+  "A1100": {
+    "date": "1916-04-05",
+    "images": [
+      "clips/press-l100a.jpg"
+    ],
+    "public_note": "Williams asked for a trial in Richmond. The paper reports that a Blackstone mass meeting pledged his safety if he returned to Nottoway."
+  },
+  "A1101": {
+    "date": "1916-04-21",
+    "images": [
+      "clips/press-l101a.jpg",
+      "clips/press-l101b.jpg"
+    ],
+    "public_note": "The paper quotes Williams’s plea for mercy. It reports that a new grand jury corrected the name in the indictment and that the trial jury returned its verdict in thirteen minutes."
+  },
+  "A1109": {
+    "date": "1890-04-21",
+    "images": [
+      "clips/press-l109a.jpg"
+    ],
+    "public_note": "The brief says the purpose of the transfer was to prevent a lynching. The captain’s initials differ from those in the Richmond Times."
+  },
+  "A1111": {
+    "date": "1890-05-29",
+    "images": [
+      "clips/press-l111a.jpg"
+    ],
+    "public_note": "Before trial, the Dispatch reported that Phillips had no counsel and had been held in the jail’s dungeon. It also described the confinement of prosecution witness John Irving."
+  },
+  "H0215": {
+    "date": "1897-07-21",
+    "images": [
+      "clips/press-l171a.jpg",
+      "clips/press-l171b.jpg"
+    ],
+    "public_note": "The Virginian reports that Fife maintained his innocence and that the crowd cheered the jury. The clipping includes the shared heading and the full Fife item."
+  },
+  "A1114": {
+    "date": "1921-07-16",
+    "images": [
+      "clips/press-l114a.jpg",
+      "clips/press-l114b.jpg"
+    ],
+    "public_note": "Griffith and Haskins denied knowledge of the killing. The report describes gunfire during the arrests and the sheriff’s effort to avoid mobs on the way to Petersburg."
+  },
+  "A0491": {
+    "date": "1912-02-03",
+    "images": [
+      "clips/press-k188a.jpg",
+      "clips/press-k188b.jpg",
+      "clips/press-k188c.jpg"
+    ],
+    "public_note": "A Western State Hospital patient opposed the proposed transfer of unclaimed bodies to the State Anatomical Board. The writer described families unable to pay for transport and the risk of dissection before relatives received notice. A0203 and A0491 refer to this printing."
+  },
+  "A0203": {
+    "date": "1912-02-03",
+    "images": [
+      "clips/press-k188a.jpg",
+      "clips/press-k188b.jpg",
+      "clips/press-k188c.jpg"
+    ],
+    "existing": true,
+    "public_note": "A Western State Hospital patient opposed the proposed transfer of unclaimed bodies to the State Anatomical Board. The writer described families unable to pay for transport and the risk of dissection before relatives received notice. A0203 and A0491 refer to this printing."
+  },
+  "A1096": {
+    "date": "1883-11-20",
+    "images": [
+      "clips/press-l096a.jpg"
+    ],
+    "public_note": "The correspondent describes threats against Barbour, a crowd at the jail and the deployment of the Monticello Guard. He reports no lynching attempt that night."
+  },
+  "H0274": {
+    "date": "1908-02-20",
+    "images": [
+      "clips/press-l176a.jpg",
+      "clips/press-l176b.jpg"
+    ],
+    "public_note": "The report describes a special train to avoid a mob, the exclusion of prospective jurors who admitted possible racial prejudice, and the judge’s refusal to admit custodial statements."
+  },
+  "A1087": {
+    "date": "1897-04-28",
+    "images": [
+      "clips/press-l087a.jpg",
+      "clips/press-l087b.jpg"
+    ],
+    "public_note": "The Gazette reports that the sheriff took a rope from a man behind Lewis. It identifies the troops as the Charlottesville company and explicitly addresses why Alexandria’s was not sent."
+  },
+  "A1120": {
+    "date": "1894-05-01",
+    "images": [
+      "clips/press-l120a.jpg",
+      "clips/press-l120b.jpg"
+    ],
+    "public_note": "The Roanoke paper reports Spiller’s denial, his plea of not guilty and the arrival of three militia companies. The article calls the circumstances after the encounter on the bridge conjectural."
+  },
+  "A1088": {
+    "date": "1897-04-29",
+    "images": [
+      "clips/press-l088a.jpg"
+    ],
+    "public_note": "This report names the Alexandria Light Infantry as the guard. The Alexandria Gazette instead reports that the Charlottesville company arrived. Both describe lynching threats."
+  },
+  "A1099": {
+    "date": "1916-04-03",
+    "images": [
+      "clips/press-l099a.jpg",
+      "clips/press-l099b.jpg",
+      "clips/press-l099c.jpg"
+    ],
+    "public_note": "The paper describes the fire department turning hoses on the crowd in Petersburg, reports an assault on Williams after his capture and distinguishes rumors of approaching mobs from people present. The damaged left edge obscures initial letters on page 1."
+  },
+  "H0214": {
+    "date": "1897-07-24",
+    "images": [
+      "clips/press-l172a.jpg",
+      "clips/press-l172b.jpg"
+    ],
+    "public_note": "The Planet gives the testimony of the defense witnesses, Fife’s account of his movements, the effort to pay his lawyer, and his mother’s response when the crowd cheered the verdict."
+  },
+  "A1081": {
+    "date": "1887-08-13",
+    "images": [
+      "clips/press-l081a.jpg",
+      "clips/press-l081b.jpg",
+      "clips/press-l081c.jpg",
+      "clips/press-l081d.jpg"
+    ],
+    "public_note": "The Dispatch prints Puryear’s statement to his family, describes his execution and says his body would be sent to his parents in Dinwiddie County for burial."
+  },
+  "A1113": {
+    "date": "1897-07-16",
+    "images": [
+      "clips/press-l113a.jpg",
+      "clips/press-l113b.jpg"
+    ],
+    "public_note": "Fife denied both assaults in a jail interview. The Times describes the special grand jury and the additional guards sent to the jail after rumors of a lynching."
+  },
+  "H0272": {
+    "date": "1908-10-18",
+    "images": [
+      "clips/press-l050a.jpg"
+    ],
+    "public_note": "The Times-Dispatch reports that Governor Swanson declined to intervene. The petition lacked the endorsement of court officials or jurors. Image 13 is printed page 9. Brackets supply faint letters at the right edge."
+  },
+  "H0269": {
+    "date": "1908-10-30",
+    "images": [
+      "clips/press-l051a.jpg"
+    ],
+    "public_note": "The Star’s Richmond dispatch reports Green’s execution at 7:30 a.m. and describes him as a youth. It gives no age for him."
+  },
+  "H0270": {
+    "date": "1908-10-30",
+    "images": [
+      "clips/press-l052a.jpg"
+    ],
+    "public_note": "The Washington Times identifies Green as the second person executed in Virginia’s electric chair. The paper prints “Chestfield” for Chesterfield County."
+  },
+  "H0233": {
+    "date": "1900-05-12",
+    "images": [
+      "clips/press-l064a.jpg"
+    ],
+    "public_note": "The full column identifies R. E. Davis as sheriff of Henry County and prints the governor’s instructions for protecting Hairston.",
+    "existing": true
+  },
+  "H0253": {
+    "date": "1902-07-02",
+    "images": [
+      "clips/press-l106a.jpg"
+    ],
+    "public_note": "The Warsaw report names John Lomax. The Alexandria correspondent calls him John Horner and reports his denial. The Associated Press prints John Homer. All three reports appear together in this column.",
+    "existing": true
+  },
+  "H0056": {
+    "date": "1898-10-18",
+    "images": [
+      "clips/press-l112a.jpg"
+    ],
+    "public_note": "The Gazette reports that Webb was taken to Suffolk to protect him from lynchers.",
+    "existing": true
+  },
+  "H0127": {
+    "date": "1907-08-24",
+    "images": [
+      "clips/press-l144a.jpg"
+    ],
+    "public_note": "The account describes a transfer from Alexandria to Richmond by early train. Damage to the bottom right of the column obscures part of the last sentence.",
+    "existing": true
+  },
+  "A0498": {
+    "date": "1912-09-05",
+    "images": [
+      "clips/press-k195a.jpg"
+    ],
+    "public_note": "The Intelligencer reports that W. J. McGee left his body to Edward A. Spitzka for scientific use. The report describes a voluntary bequest and does not confirm that the dissection took place. The headline spells “DISECTING” with one s."
+  },
+  "A0320": {
+    "date": "1892-05-01",
+    "images": [
+      "clips/press-k086a.jpg",
+      "clips/press-k086b.jpg",
+      "clips/press-k086c.jpg",
+      "clips/press-k086d.jpg"
+    ],
+    "public_note": "The Wheeling Register credits the Chicago World. A man describes taking bodies from Dunning for Chicago medical schools. The bottom of the first column and the right edge of the second are torn in both scans. Brackets indicate uncertain readings or gaps. The four illustrations belong to this report.",
+    "partial": "The original page is torn. Brackets supply uncertain readings and […] marks missing text. Read the first column through panels 1–3, then the second column in panels 1 and 4."
+  },
+  "A0497": {
+    "date": "1912-03-08",
+    "images": [
+      "clips/press-k194a.jpg"
+    ],
+    "public_note": "The saved image cuts off the headline and obscures the opening. This clipping begins with the first readable line. The Norfolk printing of March 5 (A0494) carries a parallel account. The students chose burial despite Benton’s stated wish to give his body for dissection.",
+    "partial": "The headline and opening are missing. The text begins mid-sentence."
+  },
+  "H0239": {
+    "date": "1901-07-12",
+    "images": [
+      "clips/press-l159a.jpg"
+    ],
+    "public_note": "The Pulaski correspondent compared the allegation against Stanley Akers, a white man awaiting trial, with the case of Edward Payne, a Black man scheduled to hang on July 12. The prediction that Akers would hang is not evidence of his conviction or execution."
+  },
+  "H0235": {
+    "date": "1900-05-13",
+    "images": [
+      "clips/press-l157a.jpg",
+      "clips/press-l157b.jpg"
+    ],
+    "public_note": "The Martinsville correspondent reported that armed men turned back after learning the Piedmont Rifles guarded the jail and a trial was scheduled for Monday. A separate Danville dispatch said Hairston was expected there for safekeeping but had yet to arrive."
+  },
+  "H0252": {
+    "date": "1902-07-03",
+    "images": [
+      "clips/press-l170a.jpg"
+    ],
+    "public_note": "The Dispatch calls the prisoner John Homer throughout. The Times report headed “Officers Did Well With John Horner” names John Lomax in its text and identifies the same Westmoreland case and Alexandria jail. This dispatch reports rumors of lynching and says no mob had demonstrated."
+  }
+}
