@@ -1,68 +1,64 @@
-# Notes for an AI assistant working in this repository
+# Notes for the site maintainer
 
-This is the website "Virginia’s Executed: Trials and Remains" (static HTML, CSS and vanilla JavaScript, no
-build step in the browser). It is public. Its subject is the bodies of people executed by Virginia that were
-sent to medical schools for dissection. Write about them plainly and with respect.
+Read [AGENTS.md](AGENTS.md) first. It is the shared agreement for every assistant on this project, and it holds the rules on evidence,
+privacy, shared sheets, branches and approval. This file adds only the maintainer’s procedures.
+
+The website is static HTML, CSS and vanilla JavaScript. There is no build step in the browser.
 
 ## The one rule
 
-The site's data files in `data/` are generated. Never edit them by hand. The source is a private Google
-Sheet, the **comprehensive master**:
+The files in `data/` are generated. Never edit them by hand. The source is a private Google Sheet, the comprehensive master:
 
     COMPREHENSIVE MASTER - Virginia executions and the State Anatomical Board, 1880-1962 (drives the website)
 
+## “Update the site from the master”
 
-## "Update the site from the master"
+1. Export the master as .xlsx (Google Drive connector: download the file with the export type
+   `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`, saved to a file). Keep the workbook outside the
+   repository. Never commit it.
+2. Run, in this order:
 
-1. Export the comprehensive master as .xlsx (Google Drive connector: download the file with the export type
-   `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`, saved to a file). Keep the workbook
-   outside the repository. Never commit it: it holds the full text of articles published after 1928.
-2. `python3 tools/build_data.py /path/to/workbook.xlsx`
-3. Read the report it prints (also saved as `data/build-report.txt`). Tell the user what changed in the
-   numbers and list everything under "To look at". Fix what can be fixed in the sheet, not in `data/`.
-   If the build made up an ID, write it into the sheet's ID column.
-4. If the report lists clippings that are in Drive but not in `clips/`, and the user wants them on the site,
-   copy the PNGs into `clips/` under the name the report gives, and build again.
-5. Check the page: `node --check js/app.js js/map.js`, then open `index.html` in a headless browser at a
-   phone width (390px) and a desktop width. There should be no console errors, no sideways scrolling, and
-   no "NaN" or "undefined" in the text.
-6. Reread the sentences around numbers that moved (they are `<span data-stat="...">` in `index.html`). The
-   numbers update themselves; the sentences do not.
-7. Commit `data/`, `clips/` and any page changes on a draft branch. Push to `main` only when Kevin approves that
-   version. GitHub Pages serves the `main` branch at https://kevinhegg.github.io/VirginiasExecuted/
-8. New scans: keep the pixel size, but compress them (grayscale JPEG at about quality 70, or a PNG with a small
-   palette). The published site must stay well under 1 GB.
+       python3 tools/pardon_review.py MASTER.xlsx
+       python3 tools/build_data.py MASTER.xlsx
+       python3 tools/export_research.py
+       node tools/audit_evidence.cjs
+       node tools/audit_evidence.cjs --check
+       python3 tools/build_mob.py INVENTORY.xlsx LYNCHINGS.xlsx
+       python3 tools/build_pardon.py
 
-## This repository
+   `build_mob.py` needs two private lists (README). Skip it if they have not changed and no executed person was added.
+3. Read the report (`data/build-report.txt`). Tell Kevin what changed in the numbers and list everything new under “To look at”. Fix
+   what can be fixed in the sheet, not in `data/`. If the build made up an ID, write it into the sheet.
+4. If the report lists clippings that are not in `clips/`, and Kevin wants them on the site, add them as AGENTS.md section 6 describes and
+   list them in `tools/reviewed-clippings.json`.
+5. Check the pages: `node --check` on the files in `js/`, then open them in a headless browser at 390px and at a desktop width.
+   There should be no console errors, no sideways scrolling, and no “NaN” or “undefined” in the text.
+6. Reread the sentences around numbers that moved (`<span data-stat="...">` in `index.html`). The numbers update themselves. The
+   sentences do not. The audit stops if a page still prints an old count of clippings.
+7. Commit on a draft branch. Push to `main` only when Kevin approves that version. GitHub Pages serves `main`.
 
-It replaced an earlier one in December 2026 and starts with a fresh history on purpose. Never push from, merge or
-copy the history of the earlier repository. Its old commits hold material that must not be public.
+## Taking in a research branch
 
-## Do not
+1. Fetch it and compare it with `main`. Read every change outside `clips/`.
+2. Run `python3 tools/check_handoff.py HANDOFF.json --master MASTER.xlsx`. With `--apply` it adds the batch’s articles to
+   `tools/reviewed-clippings.json`.
+3. Rebuild from a fresh master. Do not merge generated data from the branch. If the build stops at an article, an older reading file no
+   longer matches the master. Settle it there.
+4. Compare a sample of the text with the scans, the longest articles first.
+5. Update the batch in the Research Handoffs tab.
 
-* Do not change Kevin Hegg's earlier sheets (his research sheet and the first MASTER). New information goes
-  in the comprehensive master only.
-* Do not delete or trash files in his Drive.
-* Do not put a person's fate on the site without a source in the sheet. "Unknown" is an honest value.
-* Do not show a summary, a search result or a clipping title as a transcription. Such rows carry a value in
-  the **Reading** column and their words go under **Finder's summary** (see README, "Articles that are
-  listed but not read"). Muse's page captures are screenshots of a viewer, not clippings: do not copy them
-  into `clips/`.
-* Kevin approved retaining existing transcriptions through 1962 on December 23, 2026.
-  Accusers may be named throughout. Keep private links and review ratings off the site.
-* Kevin decided on December 24, 2026 that parents and other kin named in public records belong on the site. Name
-  them, and cite the record. Survivors who may still be living appear with the relationship shown, the name
-  replaced by its permanent opaque `KIN-####` identifier and a note to email Kevin with that reference. The private master `Withheld reference ID` column supplies identifiers; unconfirmed candidate references are maintained separately in the restricted lookup. Never derive identifiers from names, reuse identifiers or publish the lookup sheet or its URL. Their names, and the citation of any obituary that lists them, stay in the private master (`Family research`, and `Family relationships` with "Show name on the site" set to Withhold) and must never
-  enter this public repository, including code, data, tests and commit messages.
-  For the July 1, 2027 reference date, classify a descendant born after July 1, 1927 with no documented death as potentially living. Withhold names and identifying citations when dates are unknown or ambiguous. Reaching 100 is not proof of death; retain withholding when there is other reason to believe the person may be living. Never present a possible match as a relationship.
-  `data/kin.js` is built from `Family relationships`. The build stops if a withheld name appears in a visible name or note, or an identifier is missing or duplicated. It also stops if an article about that
-  person prints the name. Black the name out in the clipping and write [name withheld] in the transcription (A0779 is the example).
-* Do not remove the `noindex` and `no-referrer` tags from `index.html` unless Kevin asks.
+## Kin names
+
+`data/kin.js` is built from the `Family relationships` tab. The build stops if a withheld name appears in a visible name or note, if a
+`KIN-####` reference is missing or repeated, or if an article about that person prints the name. Black the name out in the clipping and
+write [name withheld] in the transcription (A0779 is the example). The `Withheld reference ID` column supplies the references. Unconfirmed
+candidates are kept in the restricted lookup. Leads about people who may be living stay in `Family research`, or in `Family relationships` with
+“Show name on the site” set to Withhold.
 
 ## Where things are
 
-`casefiles.html` (with `css/cases.css` and `js/cases.js`) is the case-file reader; its text is written by hand
-in `js/cases.js` and every quotation in it must be copied from the page image (README, "Case files").
+`casefiles.html` (with `css/cases.css` and `js/cases.js`) is the case-file reader. Its text is written by hand in `js/cases.js`, and every
+quotation in it must be copied from the page image (README, “Case files”).
 
-`README.md` describes the tabs of the master, what the build accepts in new rows, the page's placeholders
-(`data-stat`, `data-cert`, `data-proof`, `data-articles`) and the open questions in the data.
+`README.md` describes the tabs of the master, what the build accepts in new rows, the placeholders on the page (`data-stat`, `data-cert`,
+`data-proof`, `data-articles`) and the open questions in the data.

@@ -79,7 +79,7 @@ window.GTDPress = (function () {
   function excerpt(a) {
     if (a.reading) return a.reading === 'passage';
     return a.extract || a.chk==='excerpt' ||
-      /(?:opening|closing|one|first|disposition|shipment|transfer) (?:excerpt|passage|(?:three )?paragraph)|^opening through|^continued from the first page/i.test(a.notes) || ['A0037','A0061','A0067','A0127'].includes(a.id) ||
+      /(?:opening|closing|one|first|disposition|shipment|transfer) (?:excerpt|passage|(?:three )?paragraph)|^opening through|^continued from the first page/i.test(a.notes) || ['A0037','A0061','A0067'].includes(a.id) ||
       /…|\.{3}|\[(?:further text|omitted|excerpt|continued|remainder)/i.test(a.text);
   }
   function unchecked(a) { return !a.reading && !restored(a) && /^(Muse|ChatGPT)/.test(a.by) && a.text && !a.withheld && !/^\[Note in original sheet/.test(a.text); }
@@ -109,10 +109,6 @@ window.GTDPress = (function () {
     p.appendChild(menu);
   }
   function transcriptionInto(p, a) {
-    if(a.id==='H0073') {
-      p.appendChild(el('p',{class:'art-note',text:'Headline only. Article text has not been verified.'}));
-      return;
-    }
     if (a.reading==='ocr') p.appendChild(el('p',{class:'art-note',text:'Uncorrected machine transcription. Words may be missing or drawn from adjacent columns. Check names and quotations against the image.'}));
     if (['checked','passage'].includes(a.reading)) p.appendChild(el('p',{class:'art-note',text:'AI-assisted transcription from the clipping. Editorial brackets mark uncertain or illegible text, cut edges and page divisions. Line breaks have been normalized.'}));
     if (isLead(a)) {
@@ -232,16 +228,13 @@ window.GTDPress = (function () {
     card.appendChild(el('p', { class: 'art-head', text: a.paper }));
     const original = GTD_DATA.press_review?.[a.id];
     const reviewed = original || /^clips\/(?:recovered|source|audit)-/.test(a.clip) || a.id==='A0391';
+    const fullScan = reviewed || /^clips\/press-/.test(a.clip);
     if (reviewed) {
       topic = '';
       card.appendChild(el('p',{class:'art-note',text:a.topic}));
     }
     if (a.id==='A0581') card.appendChild(el('button',{type:'button',class:'link-btn','data-newspaper':'A0264',text:'View the clipping and transcript'}));
     if (a.reading_note) card.appendChild(el('p',{class:'art-note',text:a.reading_note}));
-    if (a.id==='A0127') {
-      card.appendChild(el('p',{class:'art-note',text:'The left edge of this March 23 column is missing. The Rockingham Register printed a report under the same headline on March 25.'}));
-      card.appendChild(el('button',{type:'button',class:'link-btn','data-newspaper':'A0130',text:'Read the complete Rockingham Register article'}));
-    }
     if (a.id==='A0117') card.appendChild(el('button',{type:'button',class:'link-btn','data-newspaper':'A0118',text:'Read the December 23 report'}));
     if (a.chk === 'index' && !a.clip && !a.text) {
       const page = a.page ? (a.page.includes(',') ? ', pages ' : ', page ') + a.page : '';
@@ -258,7 +251,7 @@ window.GTDPress = (function () {
     else if (isLead(a)) { m.appendChild(el('span', { class: 'badge', text: 'Research lead' })); }
     else if (unchecked(a)) { m.appendChild(el('span', { class: 'badge', text: 'AI transcription, unchecked' })); }
     card.appendChild(m);
-    if (reviewed && a.locator) card.appendChild(el('p',{class:'art-meta',text:a.locator.split(' | ').join(' · ')}));
+    if (fullScan && a.locator) card.appendChild(el('p',{class:'art-meta',text:a.locator.split(' | ').join(' · ')}));
     if (a.index_note) card.appendChild(el('p', {class:'art-note',text:a.index_note}));
     if (/Kevin Hegg/.test(a.by) && a.chk!=='kevin') {
       var sourceCredit = /Newspapers\.com clipping/.test(a.by) ? 'Clipping saved by Kevin Hegg.' :
@@ -270,7 +263,7 @@ window.GTDPress = (function () {
     }
     if (topic && !/^\[/.test(topic)) { card.appendChild(el('p', { class: 'art-note', text: 'Headline: ' + topic })); }
     var noteOnly = /^\[Note in original sheet/.test(a.text);
-    var label = a.id==='H0073' ? 'Headline only' : a.reading==='passage' || /\((?:turn to|continued on) page [^)]*\)\s*$/i.test(a.text) ? 'Partial transcript' : a.reading==='ocr' ? 'OCR transcript' : a.reading==='checked' ? (reviewed ? 'Full transcript' : 'Transcript') : isLead(a) ? 'Research lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
+    var label = a.reading==='passage' || /\((?:turn to|continued on) page [^)]*\)\s*$/i.test(a.text) ? 'Partial transcript' : a.reading==='ocr' ? 'OCR transcript' : a.reading==='checked' ? (fullScan ? 'Full transcript' : 'Transcript') : isLead(a) ? 'Research lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
       noteOnly || !a.text || /^\[illegible\](?:\s*Phrase passage.*)?$/i.test(a.text) ? 'Source note' :
       restored(a) || ['A0772','A0773'].includes(a.id) ? 'Full transcript' : excerpt(a) ? 'Excerpt' : 'Transcript';
     var textView = { label: label, build: function (p) { transcriptionInto(p, a); } };

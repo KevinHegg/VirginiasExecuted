@@ -232,7 +232,7 @@
     attach(b,'Open newspaper leads',queue,'Unverified citations and captures are excluded from the evidence totals. Leads linked to individuals appear first, followed by broader coverage. Search by name, newspaper, date or identifier.');
     by('ev-filters').append(b);
   }
-  const reports=articles.filter(a=>a.type!=='Alternate capture'&&a.clip.startsWith('clips/audit-')).sort((a,b)=>a.date.localeCompare(b.date));
+  const reports=articles.filter(a=>a.type!=='Alternate capture'&&w.GTD_DATA.custody_reports.includes(a.id)).sort((a,b)=>a.date.localeCompare(b.date));
   for(const a of reports){
     const li=el('li');
     const names=ids(a).map(id=>byId.get(id).e.name).join(' and ');

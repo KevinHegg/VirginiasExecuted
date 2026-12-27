@@ -124,7 +124,7 @@ def check(browser, width):
     page.click('#evidence-audit summary')
     page.evaluate("id=>GTDPress.show(id)","H0265")
     reading=page.locator('.press-reader[open]')
-    assert reading.locator('a.clip img').count()==5
+    assert reading.locator('a.clip img').count()==1
     reading.get_by_role('tab',name='Full transcript',exact=True).click()
     assert 'shipped to Richmond to the State anatomical board' in reading.locator('.art-text').inner_text()
     page.keyboard.press('Escape')
@@ -171,8 +171,8 @@ def check(browser, width):
     }""")
     assert page.evaluate('''() => GTD.S.n_ocr===0 &&
         GTD.A.filter(a=>a.reading==='private').length===0 &&
-        GTD.A.filter(a=>a.reading==='passage').length===42 &&
-        GTD.A.filter(a=>a.reading==='checked').length===862 &&
+        GTD.A.filter(a=>a.reading==='passage').length===4 &&
+        GTD.A.filter(a=>a.reading==='checked').length===1120 &&
         GTD.A.some(a=>a.id==='H0257' && a.clip_more.split(' ').length===4 &&
           a.text.includes('FRANK S. WOODSON.') && a.text.includes('Williams Denies His Guilt.'))''')
     page.select_option('#f-source','hegg')
@@ -598,11 +598,11 @@ def check_methods(page, width):
 def check_network(page, width):
     page.goto(NETWORK)
     # Distinguish entries, town counts and distinct case-locality/town pairs.
-    assert page.inner_text('#pn-totals').split()==['708','entries','43','towns','·','294','paths']
-    assert page.locator('#pn-case option').count()==310
+    assert page.inner_text('#pn-totals').split()==['724','entries','43','towns','·','297','paths']
+    assert page.locator('#pn-case option').count()==311
     assert page.locator('#pn-map g[role=button]').count()==43
     assert page.locator('#pn-map path[d*="NaN"]').count()==0
-    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==708
+    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==724
     assert page.evaluate('document.querySelector("#pn-player").scrollWidth<=document.querySelector("#pn-player").clientWidth+1')
     page.click('#pn-play')
     page.wait_for_function("document.querySelector('#pn-date').textContent.startsWith('1866')")
@@ -622,9 +622,9 @@ def check_network(page, width):
     page.keyboard.press('Escape')
     page.locator('#pn-holder #pn-map').wait_for()
     page.locator('#pn-map g[aria-label^="Richmond,"]').press('Enter')
-    assert '382 entries' in page.inner_text('#pn-totals')
+    assert '392 entries' in page.inner_text('#pn-totals')
     page.click('#pn-clear')
-    for section,n in [('law',42),('cases',666),('board',322),('before',135)]:
+    for section,n in [('law',42),('cases',682),('board',329),('before',146)]:
         page.select_option('#pn-subject',section)
         assert page.inner_text('#pn-totals').startswith(str(n)+' entries')
         if section=='law':

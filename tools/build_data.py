@@ -622,11 +622,31 @@ def build_report(old, executions, articles):
     return '\n'.join(out) + '\n'
 
 
+def reviewed_manifest():
+    """Articles whose text comes from the master and whose scans are listed in reading order.
+    These readings are final. The older reading files describe earlier captures, so where one of
+    them no longer matches the master for an article in this list, it is out of date and is skipped."""
+    with open(os.path.join(ROOT, 'tools', 'reviewed-clippings.json'), encoding='utf-8') as source:
+        return json.load(source)
+
+
+def full_text_rows(wb):
+    """Full transcriptions of clippings from Kevin Hegg's index that have no row in the Articles tab."""
+    if 'Full texts - index clippings' not in wb.sheetnames:
+        return []
+    return [{'Article ID': r['Site ID'], 'Transcription': r['Full transcription'], 'Issue date': r['Date'],
+             'Reading': 'Transcribed from clipping', 'Read by': 'Claude'}
+            for r in read_tab(wb['Full texts - index clippings']) if r.get('Site ID')]
+
+
 def reviewed_clips(articles, rows):
     """Use the reviewed master text and ordered local scans, including continuations."""
-    with open(os.path.join(ROOT, 'tools', 'reviewed-clippings.json')) as source:
-        manifest = json.load(source)
-    master = {str(r.get('Article ID')): r for r in rows}
+    manifest = reviewed_manifest()
+    master = {}
+    for r in rows:
+        if str(r.get('Article ID')) in master:
+            raise ValueError('Two transcriptions in the master for ' + str(r['Article ID']))
+        master[str(r.get('Article ID'))] = r
     by_id = {a['id']: a for a in articles}
     for key, item in manifest.items():
         a, row = by_id[key], master[key]
@@ -648,12 +668,12 @@ def reviewed_clips(articles, rows):
                  notes=item.get('public_note', ''))
         if item.get('partial'):
             a.update(reading='passage', reading_note=item['partial'], extract=1)
-        if 'ChatGPT' not in a['by']:
-            a['by'] += ' | ChatGPT (transcription)'
-
+        reader = row.get('Read by') or ('Claude' if 'by Claude' in row.get('Clip check', '') else 'ChatGPT')
+        if reader not in a['by']:
+            a['by'] += ' | ' + reader + ' (transcription)'
 
     # Earlier captures of the same printings must include the recovered continuations.
-    for alias, full in [('H0182','H0328'),('A0274','A0477'),('A0478','A0477')]:
+    for alias, full in [('H0182','H0328'),('A0274','A0477'),('A0478','A0477'), ('H0265','A0148')]:
         a, b = by_id[alias], by_id[full]
         if a['date'] != b['date'] or not b['clip'] or a['text'][:30] != b['text'][:30]:
             raise ValueError('Reconcile duplicate printing ' + alias)
@@ -794,6 +814,13 @@ def attach_index_readings(articles):
 PRESS_URL = re.compile(r'https?://(?:[\w-]+\.)*(?:newspapers\.com|newspaperarchive\.com|virginiachronicle\.com|loc\.gov|styleweekly\.com|blackvirginia\.richmond\.edu)/[^\s)\]]+', re.I)
 
 
+def more_pages(url, other):
+    """List the further pages of the same issue, and any newspaper page image, given under Other copies."""
+    issue = re.search(r'[?&]d=(\w+)', url)
+    return [u for u in re.findall(r'https?://[^\s|)]+', other)
+            if re.search(r'newspapers\.com/image/', u) or issue and re.search(r'virginiachronicle\.com/.*[?&]d=' + issue[1] + r'\b', u)]
+
+
 def locator(url):
     if not url:
         return ''
@@ -821,8 +848,9 @@ def locator(url):
 
 
 def local_references(articles, executions, data):
+    final = reviewed_manifest()
     for a in articles:
-        urls = [a['url']] + a.pop('alternate_urls').split()
+        urls = [a['url']] + a.pop('alternate_urls').split() + (more_pages(a['url'], a['other']) if a['id'] in final else [])
         a['locator'] = ' | '.join(dict.fromkeys(locator(url) for url in urls if url))
         a['url'] = 'index.html#news-' + a['id']
         if a['id'] in ('H0069', 'H0328'):
@@ -847,10 +875,18 @@ def local_references(articles, executions, data):
     write_csv(os.path.join(data, 'hegg-index.csv'), rows)
 
 
+def cite(a, archive, where, scan):
+    """Add an archive and a page reference to an article without repeating one it already has."""
+    for field, extra in (('archive', [archive, 'Newspapers.com' if scan else '']),
+                         ('locator', [where, 'Newspapers.com image ' + scan if scan else ''])):
+        a[field] = ' | '.join(dict.fromkeys(v for s in [a[field]] + extra for v in s.split(' | ') if v))
+
+
 def attach_lead_readings(articles):
     """Apply the newspaper review only to the original page captures."""
     with open(os.path.join(ROOT, 'tools', 'lead-readings.json'), encoding='utf-8') as f:
         pending = json.load(f)
+    final = reviewed_manifest()
     captures = {}
     for a in articles:
         key = a['id']
@@ -858,7 +894,13 @@ def attach_lead_readings(articles):
             continue
         r = pending.pop(key)
         if (a['date'], a['paper'], a['eid'], a['clip']) != (r['date'], r['paper'], r['eid'], r['capture']) or a['chk'] != 'summary' or a['text']:
-            raise ValueError('Review no longer matches the original lead ' + key)
+            if key not in final:
+                raise ValueError('Review no longer matches the original lead ' + key)
+            # The master now has a later reading. Keep only the bibliographic details found here.
+            captures[key] = r['capture']
+            a.update(topic=a['topic'] or r['topic'], page=r['page'], paper=r.get('title', a['paper']), type=r.get('type', a['type']))
+            cite(a, 'Virginia Chronicle' if r.get('vc') else '', 'Virginia Chronicle ' + r['vc'] if r.get('vc') else '', r.get('scan'))
+            continue
         captures[key] = a['clip']
         status, images = r['status'], r['images']
         if status not in ('lead', 'passage', 'checked') or bool(r.get('text')) != (status != 'lead'):
@@ -894,13 +936,19 @@ def attach_press_recovery(articles, filename='press-recovery.json'):
     """Apply readings from additional scans without renumbering source records."""
     with open(os.path.join(ROOT, 'tools', filename), encoding='utf-8') as f:
         pending = json.load(f)
+    final = reviewed_manifest()
     for a in articles:
         key = a['id']
         if key not in pending:
             continue
         r = pending.pop(key)
         if any(a[k] != r[k] for k in ('date', 'paper', 'eid', 'clip', 'chk')):
-            raise ValueError('Check source before applying transcription ' + key)
+            if key not in final or a['date'] != r['date'] or a['eid'] != r['eid']:
+                raise ValueError('Check source before applying transcription ' + key)
+            # The master now has a later reading. Keep only the bibliographic details found here.
+            a.update(topic=a['topic'] or r['topic'], page=r.get('page', a['page']), paper=r.get('title', a['paper']), type=r.get('type', a['type']))
+            cite(a, r.get('archive', ''), r.get('locator', ''), r.get('scan'))
+            continue
         status, images = r['status'], r['images']
         if status not in ('passage', 'checked') or not images or not r['text'].strip():
             raise ValueError('Missing evidence for ' + key)
@@ -944,10 +992,18 @@ def attach_source_scans(articles, executions):
                      board='Receipt by the school or the Anatomical Board remains unverified.')
 
 
+def custody_reports():
+    """List the articles checked for custody and burial. A later scan of the article does not remove it from the list."""
+    with open(os.path.join(ROOT, 'tools', 'case-review.json'), encoding='utf-8') as f:
+        found = json.load(f)['articles']
+    return [aid for aid, item in found.items() if item['images'][0].startswith('clips/audit-')]
+
+
 def attach_case_review(articles, executions):
     """Preserve record IDs and register categories while auditing the basis for each decision."""
     with open(os.path.join(ROOT, 'tools', 'case-review.json'), encoding='utf-8') as f:
         review = json.load(f)
+    final = reviewed_manifest()
     by_id = {a['id']: a for a in articles}
     people = {e['id']: e for e in executions}
     for aid, item in review['articles'].items():
@@ -958,15 +1014,18 @@ def attach_case_review(articles, executions):
             a = dict.fromkeys(articles[0], '')
             a.update(id=aid, type='Report of the execution', genre='Reporting', url='index.html#news-' + aid)
             articles.append(a)
-        elif not a or (a['eid'], a['date'], a['clip']) != (item.get('previousEid', item['eid']), item['date'], item['previous']):
+        elif not a or (a['eid'], a['date']) != (item.get('previousEid', item['eid']), item['date']) or (
+                a['clip'] != item['previous'] and aid not in final):
             raise ValueError('Reconcile newspaper citation: ' + aid)
         for path in item['images']:
             if not path.startswith('clips/') or not os.path.isfile(os.path.join(ROOT, path)):
                 raise ValueError('Missing scan: ' + path)
+        later = {key: a[key] for key in ('topic', 'notes') if aid in final and a[key] and not a[key].startswith('Unresolved')}
         a.update({key:item[key] for key in ('paper','date','page','eid','related_eids','archive','by',
                                            'reading','reading_note','locator','topic','text')})
         a.update(clip=item['images'][0], clip_more=' '.join(item['images'][1:]), chk='', extract=0,
                  withheld=0, sum='', notes='', finding='')
+        a.update(later)
         if a['hegg_ids'] and item.get('type', '').startswith('Report '):
             a['genre'] = 'Reporting'
         if item.get('type'):
@@ -1406,12 +1465,12 @@ def main(path):
             article['by'] += ' | Kevin Hegg (' + credit['source'] + ')'
     # Verified issue, page and subject. The earlier worksheet only contained a note.
     for a in articles:
-        if a['id'] == 'A0128' and a['date'] == '1904-03-23' and not a['clip']:
+        if a['id'] == 'A0128' and a['date'] == '1904-03-23':
+            # The scan gives Richmond as the dateline. It does not establish a place of publication.
+            a['paper'] = 'Evening News'
             file = '1904-03-23-williams-vc-tvn-p1.png'
-            if file in have_clips:
+            if not a['clip'] and file in have_clips:
                 a['clip'] = 'clips/' + file
-                # The scan gives Richmond as the dateline. It does not establish a place of publication.
-                a['paper'] = 'Evening News'
     # Some verified JPEG filenames retain uppercase article IDs.
     with open(os.path.join(ROOT, 'tools', 'verified-supplements.json')) as src:
         supplements = json.load(src)['articles']
@@ -1433,8 +1492,7 @@ def main(path):
         note('value to check', '%d articles have no Genre (Reporting or Editorial), so they appear under neither: %s%s'
              % (len(no_genre), ', '.join(no_genre[:12]), ' ...' if len(no_genre) > 12 else ''))
     linked_clips = {a['id'] for a in articles if a['clip']}
-    with open(os.path.join(ROOT, 'tools', 'reviewed-clippings.json')) as source:
-        linked_clips.update(json.load(source))
+    linked_clips.update(reviewed_manifest())
     missing_clips = [x for x in missing_clips if x.split(':')[0] not in linked_clips]
     if missing_clips:
         note('clipping not in the repository', '%d articles name a clip file that is not in clips/, so they show the transcription only: %s%s'
@@ -1508,7 +1566,7 @@ def main(path):
     attach_source_scans(articles, executions)
     case_review = attach_case_review(articles, executions)
     attach_press_recovery(articles, 'complete-columns.json')
-    reviewed_clips(articles, ar_rows)
+    reviewed_clips(articles, ar_rows + full_text_rows(wb))
     apply_disposition_review(executions, case_review)
     # Kevin asked on December 24, 2026 to keep parents and other kin named in public records.
     # The "Family research" tab stays private: it holds unproved leads and people who may be living.
@@ -1537,7 +1595,7 @@ def main(path):
         f.write('/* Generated by tools/build_data.py. Do not edit by hand. */\n')
         f.write('window.GTD_DATA = {\n"built": ' + json.dumps(datetime.date.today().isoformat()) + ',\n"executions": [\n')
         f.write(',\n'.join(json.dumps(e, ensure_ascii=False) for e in executions))
-        f.write('\n],\n"case_review": ' + json.dumps(case_review, ensure_ascii=False) + ',\n"press_review": ' + json.dumps(review, ensure_ascii=False) + ',\n"articles": [\n')
+        f.write('\n],\n"case_review": ' + json.dumps(case_review, ensure_ascii=False) + ',\n"custody_reports": ' + json.dumps(custody_reports()) + ',\n"press_review": ' + json.dumps(review, ensure_ascii=False) + ',\n"articles": [\n')
         f.write(',\n'.join(json.dumps(a, ensure_ascii=False) for a in articles))
         f.write('\n]};\n')
     for name, recs in (('executions.csv', executions), ('articles.csv', articles)):

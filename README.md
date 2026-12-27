@@ -8,7 +8,7 @@ are still being checked.
 
 ## December 26 review
 
-The [counts and checks](research/review.md) cover 484 execution records, 177 Board or school classifications, 188 other outcomes and 119 unresolved. For 1880–1948 the corresponding counts are 396, 175, 153 and 68. There are 1,401 newspaper entries, 1,329 distinct readable clippings, 249 death records, 66 CourtListener entries and 236 prison catalog descriptions. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
+The [counts and checks](research/review.md) cover 484 execution records, 177 Board or school classifications, 188 other outcomes and 119 unresolved. For 1880–1948 the corresponding counts are 396, 175, 153 and 68. There are 1,413 newspaper entries, 1,342 distinct readable clippings, 249 death records, 66 CourtListener entries and 236 prison catalog descriptions. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
 
 Run `python tools/build_data.py export.xlsx`, then `node tools/audit_evidence.cjs` and `node tools/audit_evidence.cjs --check`. Work on a draft branch. Push to `main` only when Kevin approves that version. Use a full checkout for new scans. For unchanged scans in a sparse checkout, GTD_CERT_MANIFEST may point to the prior certificates.js from the same revision. This reuses only scan layout metadata and checks paths against source-assets.csv. Superseded newspaper captures are inventoried from that CSV. Check new scans directly.
 
@@ -43,6 +43,10 @@ The pardon cases have a page of their own, `pardon.html`: the candidates, everyo
 | `img/certs/` | Full returns, facing pages and burial details. |
 | `fonts/` | Libre Caslon Display, Source Serif 4, IBM Plex Mono (SIL Open Font License). |
 | `tools/build_data.py` | Rebuilds every data file from the comprehensive master workbook. |
+| `tools/reviewed-clippings.json` | The scans that belong to each checked article, in reading order. |
+| `tools/check_handoff.py` | Checks a batch of new research before it is added. |
+| `research/handoffs/` | One note and one list for each batch of research. |
+| `AGENTS.md` | The working agreement for every AI assistant on the project. `CLAUDE.md` adds the maintainer’s procedures. |
 
 There is no build step and nothing is loaded from other sites. To look at it locally, open `index.html`
 in a browser, or run `python3 -m http.server` in this folder and go to http://localhost:8000.
@@ -63,6 +67,8 @@ original research sheet. The build combines workbook entries with the editorial 
 | About | What the file is, how it was merged, who compiled what | no |
 | Executions | One row per execution, 1880-1962, with Kevin's original finding beside the current one | yes |
 | Articles | One row per newspaper article, with transcription and who found it | yes |
+| Full texts - index clippings | Full transcriptions of clippings from Kevin’s newspaper index that the Articles tab does not list | yes |
+| Research Handoffs | One row per batch of research, from handoff to publication | no |
 | Certificates | One row per death certificate image, with the reading of the burial lines | yes |
 | Family relationships | One row per relative: the executed person, the relationship, the relative’s name, whether the site may show it, and the sources. Only `Yes` under "Show name on the site" publishes a name. Any other value publishes the relationship with an opaque identifier from `Withheld reference ID` instead of the name. Keep that ID permanent and unique. Optional `Historical record citations` and `Historical record URLs` contain paired, newline-separated citations and direct links to original historical record images; these are emitted only for rows marked `Yes` | yes |
 | Next steps | Records that someone still has to request from an archive, a clerk or another office. Drives `next-steps.html` | yes |
@@ -560,6 +566,11 @@ Harris and Robert Williams come from one Greensville report. The 29 Newspapers.c
 pages and two Virginia Chronicle pages are transcribed through the visible end of
 each article. The site displays 72 images in reading order. Shared printings retain
 each source ID and case association. The inventory counts each clipping once.
+
+For an article in `tools/reviewed-clippings.json` the build takes the text from the master and the scans from that file. It
+skips any older reading of the article in the files below. If an older reading no longer matches the master and the article is not in
+that file, the build stops. `node tools/audit_evidence.cjs` also stops if one printing would be counted twice, if a scan is
+missing, or if a page prints an old count.
 
 The build applies `tools/source-scans.json` after the earlier newspaper corrections.
 It checks the citation and the image files before applying each reading. The complete

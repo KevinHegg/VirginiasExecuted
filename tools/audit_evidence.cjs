@@ -63,14 +63,29 @@ assert.equal(audit.filter(r=>r.e.year>=1880&&r.e.year<=1948&&r.classified).lengt
 assert.equal(byId.get('anat-19060406-51071-01').e.status,'Yes');
 assert(eligible(GTD_DATA.articles.find(a=>a.id==='A0423')));
 const reviewed = require('./reviewed-clippings.json');
-const newPrintings = new Set(Object.values(reviewed).map(x=>x.images[0]));
-// Replacing a short scan of a printing already counted does not add a source.
-const replacements = new Set(Object.values(reviewed).filter(x=>x.existing).map(x=>x.images[0]));
-// Earlier records for one printing can have separate scans in the baseline.
-const merged = Object.values(reviewed).filter(x=>x.consolidates);
-for (const x of merged) for (const id of x.consolidates) assert.deepEqual(reviewed[id].images,x.images);
-const duplicates = merged.reduce((n,x)=>n+x.consolidates.length-1,0);
-assert.equal(clips.length,895+newPrintings.size-replacements.size-duplicates);
+// Count printings from the evidence itself. Two entries for one printing must share their scans, or the count is too high.
+const letters = s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const sameDay = new Map();
+for(const [first] of clips){
+  const k=first.date+letters(first.paper.replace(/^the /i,'').replace(/[(].*/,'')).slice(0,12);
+  sameDay.set(k,[...(sameDay.get(k)||[]),first]);
+}
+const twice=[];
+for(const day of sameDay.values()) day.forEach((a,i)=>day.slice(i+1).forEach(b=>{
+  if(key(a)===key(b)) return;
+  const [x,y]=[letters(a.text||''),letters(b.text||'')].sort((p,q)=>p.length-q.length);
+  if(x.length>40 && (y.includes(x) || y.includes(x.slice(0,200)))) twice.push(a.id+' and '+b.id);
+}));
+assert.deepEqual(twice,[],'One printing is counted twice');
+// Every scan of a readable article must exist, and the counts printed on the pages must be the current ones.
+for(const [first] of clips) for(const file of [first.clip,...(first.clip_more||'').split(' ').filter(Boolean)])
+  assert(manifest?manifest[file]>0:fs.existsSync(path.join(__dirname,'..',file)),file);
+const say=n=>n.toLocaleString('en-US');
+const printed={'index.html':[`shows ${say(clips.length)} distinct newspaper clippings`],'ai.html':[`shows ${say(clips.length)} distinct newspaper clippings`],
+  'README.md':[`${say(GTD_DATA.articles.length)} newspaper entries, ${say(clips.length)} distinct readable clippings`],
+  'research/review.md':[`Of ${say(GTD_DATA.articles.length)} newspaper catalog rows`,`represent ${say(clips.length)} distinct clippings`]};
+for(const [page,lines] of Object.entries(printed)) for(const line of lines)
+  assert(fs.readFileSync(path.join(__dirname,'..',page),'utf8').includes(line),`${page} should say: ${line}`);
 if(reviewed.A0411) assert.deepEqual(reviewed.A0134.images,reviewed.A0411.images);
 for(const [id,item] of Object.entries(reviewed)){
   const a=GTD_DATA.articles.find(r=>r.id===id);
