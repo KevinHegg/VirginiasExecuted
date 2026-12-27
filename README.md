@@ -26,6 +26,7 @@ The pardon cases have a page of their own, `pardon.html`: the candidates, everyo
 |---|---|
 | `index.html` | Landing page, timeline and searchable case files. |
 | `mob.html` | Mob threats and due process: the eight effects, the cases and the counts. |
+| `undertaker.html` | The Bliley company and the State Anatomical Board. The counts are typed by hand from the death records. |
 | `casefiles.html` | The illustrated case files. The text is in `js/cases.js`. |
 | `pardon.html` | The pardon cases: candidates, the full list and the Martinsville Seven. |
 | `press-network.html`, `photographs.html`, `ai.html` | Press maps, photograph holdings and methods. |
