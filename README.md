@@ -8,7 +8,7 @@ are still being checked.
 
 ## December 26 review
 
-The [counts and checks](research/review.md) cover 484 execution records, 177 Board or school classifications, 188 other outcomes and 119 unresolved. For 1880–1948 the corresponding counts are 396, 175, 153 and 68. There are 1,401 newspaper entries, 1,317 distinct readable clippings, 249 death records, 66 CourtListener entries and 236 prison catalog descriptions. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
+The [counts and checks](research/review.md) cover 484 execution records, 177 Board or school classifications, 188 other outcomes and 119 unresolved. For 1880–1948 the corresponding counts are 396, 175, 153 and 68. There are 1,401 newspaper entries, 1,329 distinct readable clippings, 249 death records, 66 CourtListener entries and 236 prison catalog descriptions. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
 
 Run `python tools/build_data.py export.xlsx`, then `node tools/audit_evidence.cjs` and `node tools/audit_evidence.cjs --check`. Work on a draft branch. Push to `main` only when Kevin approves that version. Use a full checkout for new scans. For unchanged scans in a sparse checkout, GTD_CERT_MANIFEST may point to the prior certificates.js from the same revision. This reuses only scan layout metadata and checks paths against source-assets.csv. Superseded newspaper captures are inventoried from that CSV. Check new scans directly.
 

@@ -761,8 +761,7 @@ def attach_index_readings(articles):
         partial = a.pop('partial_note', '')
         a.update(reading='passage' if partial else '', reading_note=partial, clip_more='')
         if a['id'] == 'A0117':
-            a['reading_note'] = ('The file labeled December 22 shows the December 23 issue. '
-                                 'A separate December 22 report has yet to be verified.')
+            a['reading_note'] = "The file labeled December 22 reproduces page 3 of the December 23, 1902 Times (A0118). Both Virginia Chronicle and Newspapers.com go from December 21 to December 23. December 22 is the Hanover dateline and execution date. A separate December 22 printing remains unverified."
         annotate_clipping(a)
         d = readings.pop(a['id'], None)
         if not d:
