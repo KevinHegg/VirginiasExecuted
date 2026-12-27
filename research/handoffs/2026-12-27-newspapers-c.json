@@ -1,0 +1,340 @@
+{
+  "batch": "2026-12-27-newspapers-c",
+  "date": "2026-12-27",
+  "contributor": "ChatGPT",
+  "area": "newspapers",
+  "branch": "research/newspapers-2026-12-27",
+  "starting_commit": "978ebb528e7a33e9a9a84cd3994202213dd9ee17",
+  "master_fields": [
+    "Transcription",
+    "Full transcription"
+  ],
+  "articles": {
+    "A0459": {
+      "date": "1908-04-09",
+      "status": "complete",
+      "images": [
+        "clips/press-a0459a.jpg",
+        "clips/press-a0459b.jpg",
+        "clips/press-a0459c.jpg"
+      ],
+      "public_note": "The April 9 report quotes J. F. Bright authorizing delivery to the family. Thurman doubts his brother can pay for transport. The article establishes neither delivery nor shipment to Louisville. Norfolk permit 19497 names Elmwood Cemetery."
+    },
+    "A0655": {
+      "date": "1946-04-09",
+      "status": "complete",
+      "images": [
+        "clips/press-a0655a.jpg",
+        "clips/press-a0655b.jpg",
+        "clips/press-a0655c.jpg"
+      ],
+      "public_note": "The paper reports that Hamrick and Co. embalmed George Luther Conner’s body before shipment to the Virginia Anatomical Board in Richmond. Relatives could still claim it. This was a custodial death. See also the spelling Coiner in the April 8 Evening Leader and Conner in A0566."
+    },
+    "H0170": {
+      "date": "1921-09-16",
+      "status": "complete",
+      "images": [
+        "clips/press-h0170a.jpg",
+        "clips/press-h0170b.jpg"
+      ],
+      "public_note": "Pages 1–2 of the Staunton News-Leader. The continuation records competing arguments about the speed of the trial and fear of a mob. Heavy print damage affects parts of the defense argument. Brackets identify uncertain readings."
+    },
+    "H0185": {
+      "date": "1958-11-09",
+      "status": "complete",
+      "images": [
+        "clips/press-h0185a.jpg",
+        "clips/press-h0185b.jpg",
+        "clips/press-h0185c.jpg"
+      ],
+      "public_note": "The missing lines connect the two columns. Police described Bunch as a suspect in the other five break-ins."
+    },
+    "H0186": {
+      "date": "1958-10-18",
+      "status": "complete",
+      "images": [
+        "clips/press-h0186.jpg"
+      ],
+      "public_note": "The report describes evidence sent to the FBI. It gives no laboratory results. The Williamsburg woman’s age appears as 51 here and 56 in the October 17 report. Daily Press, page 10, Newspapers.com image 231358020. The printed date appears to be September 20 here and September 30 on October 17."
+    },
+    "H0187": {
+      "date": "1958-10-17",
+      "status": "complete",
+      "images": [
+        "clips/press-h0187a.jpg",
+        "clips/press-h0187b.jpg"
+      ],
+      "public_note": "The December 10 date in the headline concerns James Edward James. The lower column names Linwood Bunch and reports a preliminary hearing scheduled for October 17. Daily Press, page 33, Newspapers.com image 231356614."
+    },
+    "H0188": {
+      "date": "1958-10-11",
+      "status": "complete",
+      "images": [
+        "clips/press-h0188.jpg"
+      ],
+      "public_note": "The police chief distinguished the June investigation from an earlier incident at the same house."
+    },
+    "H0189": {
+      "date": "1958-10-10",
+      "status": "complete",
+      "images": [
+        "clips/press-h0189a.jpg",
+        "clips/press-h0189b.jpg",
+        "clips/press-h0189c.jpg",
+        "clips/press-h0189d.jpg"
+      ],
+      "public_note": "Pages 3 and 12. The newspaper reports that the watch was pawned under Bunch’s name. Chief Nicholson said the print from the Derby house was illegible."
+    },
+    "H0195": {
+      "date": "1960-10-27",
+      "status": "complete",
+      "images": [
+        "clips/press-h0195.jpg"
+      ],
+      "public_note": "Newspapers.com image 40979097, page 12. The AP account gives October 1958 and Judge Moscoe Huntley. The July 1959 Daily Press reports name Judge M. Ray Doubles and the November 20 account dates the jury verdict to December 10."
+    },
+    "H0198": {
+      "date": "1960-08-28",
+      "status": "complete",
+      "images": [
+        "clips/press-h0198.jpg"
+      ],
+      "public_note": "This report anticipates a decision and lists the number of errors alleged in the state’s brief."
+    },
+    "H0199": {
+      "date": "1960-08-28",
+      "status": "complete",
+      "images": [
+        "clips/press-h0199a.jpg",
+        "clips/press-h0199b.jpg",
+        "clips/press-h0199c.jpg",
+        "clips/press-h0199d.jpg"
+      ],
+      "public_note": "The Staunton News-Leader names Bunch in its final paragraph. The NAACP litigation and the two capital cases were separate matters on the court calendar."
+    },
+    "H0202": {
+      "date": "1959-11-20",
+      "status": "complete",
+      "images": [
+        "clips/press-h0202a.jpg",
+        "clips/press-h0202b.jpg"
+      ],
+      "public_note": "Pages 3 and 22. The paper quotes the jury’s verdict and lists five reasons the state gave for challenging the habeas ruling."
+    },
+    "H0204": {
+      "date": "1959-07-23",
+      "status": "complete",
+      "images": [
+        "clips/press-h0204a.jpg",
+        "clips/press-h0204b.jpg",
+        "clips/press-h0204c.jpg",
+        "clips/press-h0204d.jpg",
+        "clips/press-h0204e.jpg",
+        "clips/press-h0204f.jpg"
+      ],
+      "public_note": "Pages 3 and 11. The continuation records the prosecution’s argument about “recommend” and “fix” and traces the earlier reprieves."
+    },
+    "H0205": {
+      "date": "1959-07-22",
+      "status": "complete",
+      "images": [
+        "clips/press-h0205a.jpg",
+        "clips/press-h0205b.jpg",
+        "clips/press-h0205c.jpg"
+      ],
+      "public_note": "The report quotes Judge M. Ray Doubles on the jury’s duty to fix the sentence and describes the 60-day suspension of his order."
+    },
+    "A0039": {
+      "date": "1895-05-14",
+      "status": "complete",
+      "images": [
+        "clips/press-a0039.jpg"
+      ],
+      "public_note": "The State quotes the Danville Register on Sheriff Boisseau’s refusal to send the bodies of Jim Lyles and Margaret Lashley to Charlottesville. The State then describes Sheriff Solomon’s initial refusal in Henrico."
+    },
+    "A0063": {
+      "date": "1897-02-12",
+      "status": "complete",
+      "images": [
+        "clips/press-a0063.jpg"
+      ],
+      "public_note": "The Richmond dispatch reports that Weatherholtz died in prison and that the Board received his body. The separately headed Petersburg dispatch follows."
+    },
+    "A0094": {
+      "date": "1900-03-24",
+      "status": "partial",
+      "images": [
+        "clips/press-a0094.jpg"
+      ],
+      "public_note": "Only the continuation survives in the two digitized copies checked. Virginia Chronicle image 6 is printed page 8. Both Virginia Chronicle and Newspapers.com (image 907246398) begin with printed page 3. Sheriff Lee named county burial or transfer to the State Anatomical Board as possibilities. The report does not establish the disposition of Cotton’s body.",
+      "partial": "Printed page 8 only. The opening on page 1 is missing from both digitized copies."
+    },
+    "A0102": {
+      "date": "1901-12-21",
+      "status": "complete",
+      "images": [
+        "clips/press-a0102.jpg"
+      ],
+      "public_note": "The Bristol dispatch reports an order for shipment to Charlottesville. It does not confirm receipt at the University of Virginia."
+    },
+    "A0103": {
+      "date": "1901-12-24",
+      "status": "complete",
+      "images": [
+        "clips/press-a0103.jpg"
+      ],
+      "public_note": "The Bristol dispatch reports an order for shipment to Charlottesville. It does not confirm receipt at the University of Virginia."
+    },
+    "A0125": {
+      "date": "1904-02-11",
+      "status": "complete",
+      "images": [
+        "clips/press-a0125.jpg"
+      ],
+      "public_note": "Mary S. Kennedy’s letter appears in full. The paper reports a conditional agreement before the execution. Damage obscures letters in the paragraph introducing her appeal. See also A0696–A0698."
+    },
+    "A0126": {
+      "date": "1904-03-23",
+      "status": "complete",
+      "images": [
+        "clips/press-a0126.jpg"
+      ],
+      "public_note": "The dispatch identifies Laura Williams as the mother who sought to prevent the transfer. The court calendar follows the report in the same column."
+    },
+    "A0144": {
+      "date": "1905-09-13",
+      "status": "complete",
+      "images": [
+        "clips/press-a0144.jpg"
+      ],
+      "public_note": "The paper reports transfer to the Board and prospective shipment to the University of Virginia. The final digit of the earlier execution year is unclear."
+    },
+    "A0158": {
+      "date": "1907-07-23",
+      "status": "complete",
+      "images": [
+        "clips/press-a0158a.jpg",
+        "clips/press-a0158b.jpg",
+        "clips/press-a0158c.jpg"
+      ],
+      "public_note": "Pages 1 and 4. The paper reports the transfer of Edward Davis’s body to the board after the pursuit in Louisa County. The final paragraphs describe the search for Roy Seals."
+    },
+    "A0175": {
+      "date": "1908-04-29",
+      "status": "complete",
+      "images": [
+        "clips/press-a0175a.jpg",
+        "clips/press-a0175b.jpg"
+      ],
+      "public_note": "The paper names Wilson Bryant and reports that his body would go to the Board after he was killed during an attempted escape. His original death sentence had been commuted."
+    },
+    "A0183": {
+      "date": "1910-02-18",
+      "status": "complete",
+      "images": [
+        "clips/press-a0186.jpg"
+      ],
+      "public_note": "The Courier reported plans to return Little’s body home and to send Blake’s to the State Anatomical Board. The subheading says seven men. The article lists six victims."
+    },
+    "A0186": {
+      "date": "1910-02-18",
+      "status": "complete",
+      "images": [
+        "clips/press-a0186.jpg"
+      ],
+      "public_note": "The Courier reported plans to return Little’s body home and to send Blake’s to the State Anatomical Board. The subheading says seven men. The article lists six victims."
+    },
+    "A0199": {
+      "date": "1912-01-31",
+      "status": "complete",
+      "images": [
+        "clips/press-a0199a.jpg",
+        "clips/press-a0199b.jpg",
+        "clips/press-a0199c.jpg"
+      ],
+      "public_note": "Pages 1 and 6. The Senate adopted Gravatt’s amendment and advanced the bill. The February 1 report (A0200) says the Senate did not take up the bill the following day."
+    },
+    "A0209": {
+      "date": "1914-05-23",
+      "status": "complete",
+      "images": [
+        "clips/press-a0209.jpg"
+      ],
+      "public_note": "A0209 and A0210 refer to the same report. The final paragraph describes a planned transfer to the board."
+    },
+    "A0210": {
+      "date": "1914-05-23",
+      "status": "complete",
+      "images": [
+        "clips/press-a0209.jpg"
+      ],
+      "public_note": "A0209 and A0210 refer to the same report. The final paragraph describes a planned transfer to the board."
+    },
+    "A0244": {
+      "date": "1938-11-25",
+      "status": "complete",
+      "images": [
+        "clips/press-a0244a.jpg",
+        "clips/press-a0244b.jpg",
+        "clips/press-a0244c.jpg"
+      ],
+      "public_note": "The paper describes the board holding Pingley’s body and letter for his family. A November 29 report (A0248) describes his burial in Shenandoah County."
+    },
+    "A0248": {
+      "date": "1938-11-29",
+      "status": "complete",
+      "images": [
+        "clips/press-a0248.jpg"
+      ],
+      "public_note": "The dispatch is dated November 25. The November 29 edition adds that Pingley was buried Sunday at his home in Shenandoah County."
+    },
+    "A0249": {
+      "date": "1938-12-01",
+      "status": "complete",
+      "images": [
+        "clips/press-a0249.jpg"
+      ],
+      "public_note": "The paper describes the board holding Pingley’s body and letter for his family. A November 29 report (A0248) describes his burial in Shenandoah County. This edition spells the surname Spratlye."
+    },
+    "A0252": {
+      "date": "1943-07-24",
+      "status": "complete",
+      "images": [
+        "clips/press-a0252a.jpg",
+        "clips/press-a0252b.jpg"
+      ],
+      "public_note": "Augusta County supervisors rejected the State Anatomical Board’s request for unclaimed bodies at the District home. The decision appears near the foot of the first column."
+    },
+    "A0256": {
+      "date": "1948-02-04",
+      "status": "complete",
+      "images": [
+        "clips/press-a0256a.jpg",
+        "clips/press-a0256b.jpg"
+      ],
+      "public_note": "Pages 1 and 17. The continuation reports introduction of the Bird, Caudill and Hagood notification measure. It does not establish passage."
+    },
+    "A0259": {
+      "date": "1948-03-10",
+      "status": "complete",
+      "images": [
+        "clips/press-a0259a.jpg",
+        "clips/press-a0259b.jpg",
+        "clips/press-a0259c.jpg",
+        "clips/press-a0259d.jpg"
+      ],
+      "public_note": "Printed pages 1 and 12, archive images 1 and 16. Amendment 6 covers the Anatomical Board, 9 the Commission on Post Mortem Examinations and 18 welfare and pardons. The first year in 19 appears as 1943 in the scan, followed by 1948 in the same paragraph."
+    },
+    "A0396": {
+      "date": "1903-04-24",
+      "status": "complete",
+      "images": [
+        "clips/press-a0396a.jpg",
+        "clips/press-a0396b.jpg"
+      ],
+      "public_note": "The report names the University College of Medicine in Richmond as the intended destination. It was published on the day of execution."
+    }
+  },
+  "other_records": [],
+  "questions": []
+}
