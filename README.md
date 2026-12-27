@@ -44,6 +44,7 @@ The pardon cases have a page of their own, `pardon.html`: the candidates, everyo
 | `fonts/` | Libre Caslon Display, Source Serif 4, IBM Plex Mono (SIL Open Font License). |
 | `tools/build_data.py` | Rebuilds every data file from the comprehensive master workbook. |
 | `tools/reviewed-clippings.json` | The scans that belong to each checked article, in reading order. |
+| `tools/retired-clips.json` | Earlier captures removed from `clips/`, each with the article whose better scan replaced it. |
 | `tools/check_handoff.py` | Checks a batch of new research before it is added. |
 | `research/handoffs/` | One note and one list for each batch of research. |
 | `AGENTS.md` | The working agreement for every AI assistant on the project. `CLAUDE.md` adds the maintainer’s procedures. |
@@ -68,6 +69,7 @@ original research sheet. The build combines workbook entries with the editorial 
 | Executions | One row per execution, 1880-1962, with Kevin's original finding beside the current one | yes |
 | Articles | One row per newspaper article, with transcription and who found it | yes |
 | Full texts - index clippings | Full transcriptions of clippings from Kevin’s newspaper index that the Articles tab does not list | yes |
+| Full texts - website | Transcriptions of the other articles that have no row in the Articles tab. They were first saved in the files in `tools/` | yes |
 | Research Handoffs | One row per batch of research, from handoff to publication | no |
 | Certificates | One row per death certificate image, with the reading of the burial lines | yes |
 | Family relationships | One row per relative: the executed person, the relationship, the relative’s name, whether the site may show it, and the sources. Only `Yes` under "Show name on the site" publishes a name. Any other value publishes the relationship with an opaque identifier from `Withheld reference ID` instead of the name. Keep that ID permanent and unique. Optional `Historical record citations` and `Historical record URLs` contain paired, newline-separated citations and direct links to original historical record images; these are emitted only for rows marked `Yes` | yes |

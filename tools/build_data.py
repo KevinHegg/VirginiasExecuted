@@ -622,6 +622,15 @@ def build_report(old, executions, articles):
     return '\n'.join(out) + '\n'
 
 
+def retired_clips():
+    """Older captures removed from clips/ after a better scan of the same article was added.
+
+    The older reading files still name them. The build accepts those names and never puts one on the site.
+    """
+    with open(os.path.join(ROOT, 'tools', 'retired-clips.json'), encoding='utf-8') as f:
+        return json.load(f)
+
+
 def reviewed_manifest():
     """Articles whose text comes from the master and whose scans are listed in reading order.
     These readings are final. The older reading files describe earlier captures, so where one of
@@ -631,12 +640,24 @@ def reviewed_manifest():
 
 
 def full_text_rows(wb):
-    """Full transcriptions of clippings from Kevin Hegg's index that have no row in the Articles tab."""
-    if 'Full texts - index clippings' not in wb.sheetnames:
-        return []
-    return [{'Article ID': r['Site ID'], 'Transcription': r['Full transcription'], 'Issue date': r['Date'],
-             'Reading': 'Transcribed from clipping', 'Read by': 'Claude'}
-            for r in read_tab(wb['Full texts - index clippings']) if r.get('Site ID')]
+    """Transcriptions kept in the master for articles that have no row in the Articles tab."""
+    rows = []
+    for tab, reader in (('Full texts - index clippings', 'Claude'), ('Full texts - website', '')):
+        if tab in wb.sheetnames:
+            rows += [{'Article ID': r['Site ID'], 'Transcription': r['Full transcription'], 'Issue date': r['Date'],
+                      'Reading': 'Transcribed from clipping', 'Read by': reader}
+                     for r in read_tab(wb[tab]) if r.get('Site ID') and r['Full transcription']]
+    return rows
+
+
+def master_texts(articles, rows):
+    """The master has the last word on a transcription, including those first saved in the website's own files."""
+    by_id = {a['id']: a for a in articles}
+    for r in rows:
+        a = by_id.get(r['Article ID'])
+        if not a or a['date'] != r['Issue date']:
+            raise ValueError('Full texts: no article on the site matches ' + str(r['Article ID']))
+        a['text'] = r['Transcription']
 
 
 def reviewed_clips(articles, rows):
@@ -794,6 +815,8 @@ def attach_index_readings(articles):
         for path in d['images']:
             if not re.fullmatch(r'clips/[a-z0-9_-]+\.(jpg|png)', path):
                 raise ValueError('Check local image ' + path)
+            if path in retired_clips():
+                continue
             with open(os.path.join(ROOT, path), 'rb') as f:
                 if not f.read(8).startswith((b'\xff\xd8\xff', b'\x89PNG\r\n\x1a\n')):
                     raise ValueError('Invalid clipping ' + path)
@@ -910,6 +933,8 @@ def attach_lead_readings(articles):
         for i, path in enumerate(images, 1):
             if not re.fullmatch(r'clips/press-' + key.lower() + '-' + str(i) + r'\.(jpg|png)', path):
                 raise ValueError('Unexpected clipping path ' + path)
+            if path in retired_clips():
+                continue
             with Image.open(os.path.join(ROOT, path)) as image:
                 image.verify()
         a.update(topic=r['topic'], reading_note=r['note'], page=r['page'],
@@ -955,6 +980,8 @@ def attach_press_recovery(articles, filename='press-recovery.json'):
         for path in images:
             if not re.fullmatch(r'clips/[a-z0-9_-]+\.(jpg|png)', path):
                 raise ValueError('Invalid clipping path ' + path)
+            if path in retired_clips():
+                continue
             with Image.open(os.path.join(ROOT, path)) as im:
                 im.verify()
         if a['chk'] == 'index':
@@ -1003,6 +1030,7 @@ def attach_case_review(articles, executions):
     """Preserve record IDs and register categories while auditing the basis for each decision."""
     with open(os.path.join(ROOT, 'tools', 'case-review.json'), encoding='utf-8') as f:
         review = json.load(f)
+    retired = retired_clips()
     final = reviewed_manifest()
     by_id = {a['id']: a for a in articles}
     people = {e['id']: e for e in executions}
@@ -1018,7 +1046,7 @@ def attach_case_review(articles, executions):
                 a['clip'] != item['previous'] and aid not in final):
             raise ValueError('Reconcile newspaper citation: ' + aid)
         for path in item['images']:
-            if not path.startswith('clips/') or not os.path.isfile(os.path.join(ROOT, path)):
+            if not path.startswith('clips/') or path not in retired and not os.path.isfile(os.path.join(ROOT, path)):
                 raise ValueError('Missing scan: ' + path)
         later = {key: a[key] for key in ('topic', 'notes') if aid in final and a[key] and not a[key].startswith('Unresolved')}
         a.update({key:item[key] for key in ('paper','date','page','eid','related_eids','archive','by',
@@ -1200,6 +1228,8 @@ def main(path):
     ar_rows = read_tab(wb['Articles'])
     clips_dir = os.path.join(ROOT, 'clips')
     have_clips = set(os.listdir(clips_dir)) if os.path.isdir(clips_dir) else set()
+    retired = retired_clips()
+    have_clips.update(name[6:] for name in retired)
     if os.environ.get('GTD_CERT_MANIFEST'):
         # Includes superseded captures checked against the lead register.
         with open(os.path.join(ROOT,'data','source-assets.csv'), encoding='utf-8-sig') as inventory:
@@ -1566,7 +1596,9 @@ def main(path):
     attach_source_scans(articles, executions)
     case_review = attach_case_review(articles, executions)
     attach_press_recovery(articles, 'complete-columns.json')
-    reviewed_clips(articles, ar_rows + full_text_rows(wb))
+    full_texts = full_text_rows(wb)
+    reviewed_clips(articles, ar_rows + full_texts)
+    master_texts(articles, full_texts)
     apply_disposition_review(executions, case_review)
     # Kevin asked on December 24, 2026 to keep parents and other kin named in public records.
     # The "Family research" tab stays private: it holds unproved leads and people who may be living.
@@ -1634,6 +1666,8 @@ def main(path):
                   appeals)
         print('appeals', len(appeals), '| people', len({a['eid'] for a in appeals}))
     used = {p[6:] for a in articles for p in (a['clip'] + ' ' + a['clip_more']).split()}
+    if any('clips/' + name in retired for name in used):
+        raise ValueError('A retired capture is back in use: ' + ', '.join(n for n in used if 'clips/' + n in retired))
     print('executions', len(executions), '| articles', len(articles), '| clips attached', len(used),
           '| unused clip files', len(have_clips - used))
     nofips = [e for e in executions if not e['fips']]

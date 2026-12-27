@@ -20,6 +20,6 @@ Full transcriptions, with clippings of the whole article, from Library of Congre
 * A machine reading was compared with the text, and 90 doubtful words were checked by eye. The machine often mixed the columns of these
   pages, so this test is weaker than the one for batch A. A second reader should compare a sample with the scans.
 
-## Misprint to restore
+## Misprints restored
 
-A0096: the paper prints “remoed”. The transcription has “removed”.
+A0096: the paper prints “remoed” and “occaions”.

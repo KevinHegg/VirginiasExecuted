@@ -19,29 +19,26 @@ reordered or renamed the scans of twelve articles from an earlier batch.
 * A machine reading of every scan was compared with the text, and about 140 doubtful words were checked by eye.
 * No finding about any executed person changed.
 
-## Misprints that the transcriptions corrected
+## Misprints restored
 
-AGENTS.md asks for the paper’s own spelling. These words differ from the scan. Please restore them in the master and look for others.
+The transcriptions had corrected these words. Kevin decided on December 27 that they keep the paper’s spelling. The master now has the
+printed forms. Look for others.
 
-| Article | The paper prints | The transcription has |
-|---|---|---|
-| A0090 | bural | burial |
-| A0125 | ilfe | life |
-| A0133 | proceedure | procedure |
-| A0155 | thir friend | their friend |
-| A0191 | presed | pressed |
-| A0220 | lynchd | lynched |
-| A0250 | Newcombe (first use only) | Newcome |
-| A0259 | Department of Welfore | Department of Welfare |
-| A0585 | frrom | from |
-| H0111 | Blacksagburg, grandfarther, Clairborne, “He in naturally jubilant”, corporation Court | corrected forms |
+| Article | The paper prints |
+|---|---|
+| A0090 | bural |
+| A0125 | ilfe |
+| A0133 | proceedure |
+| A0155 | thir friend |
+| A0191 | presed |
+| A0220 | lynchd |
+| A0244 | superintenent |
+| A0250 | Newcombe (first use only) |
+| A0259 | Welfore (twice) |
+| A0585 | frrom |
+| H0111 | Blacksgburg, grandfarther, Clairborne, “He in naturally jubilant”, corporation Court |
 
 ## Scans to replace if a larger copy can be had
 
 These are 170 to 231 pixels wide. They can be read when enlarged. A0459, A0655, H0170, H0185, H0186, H0187, H0188, H0189, H0195, H0198,
 H0199, H0202, H0204, H0205.
-
-## Kept outside the master
-
-The transcriptions of A0840 and thirteen H-numbered articles in this batch are in `tools/case-review.json` and
-`tools/index-readings.json`. The master does not have them yet.

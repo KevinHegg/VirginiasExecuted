@@ -34,11 +34,11 @@ The maintainer may also transcribe or research when Kevin asks. The same evidenc
 |---|---|
 | People, articles, transcriptions, certificates, appeals, relatives | The **comprehensive master**, a private Google Sheet |
 | Which scans belong to an article, and in what order | `tools/reviewed-clippings.json` |
-| Older readings of Kevin’s newspaper index and other hand-kept research | The JSON and CSV files in `tools/` that [README.md](README.md) lists |
+| Notes, page numbers and other hand-kept research | The JSON and CSV files in `tools/` that [README.md](README.md) lists |
 | `data/`, the counts and the downloads | Generated. Never edit them by hand, and never let one be the only copy of a correction. |
 
-A transcription goes in the master. For an article in `tools/reviewed-clippings.json` the build takes the text from the master, and
-that text replaces every older reading. New research should always arrive this way.
+A transcription goes in the master: in the Articles tab, or in one of the two “Full texts” tabs for an article that has no row there. The
+build takes the text from the master, and that text replaces every older reading. Correct a transcription there and nowhere else.
 
 Never commit the master, an export of it, a restricted lookup, a private link or sheet ID, or a password or key.
 
@@ -62,7 +62,7 @@ The project’s earlier repository is retired and private. Never push from it, m
 
 * Do not give a person’s fate without a source in the master. “Unknown” is an honest value.
 * **Copy what the paper printed.** Keep its spelling, misprints, punctuation, capitals and wording, including offensive words. Do
-  not correct a misprint silently. Put anything you add or guess in [brackets].
+  not correct a misprint (Kevin, December 27, 2026). Put anything you add or guess in [brackets].
 * Transcribe from the page image, not from the archive’s machine text.
 * Do not show a summary, a search result, a headline or a clipping title as a transcription. Such rows carry a value in the
   **Reading** column, and their words go under **Finder’s summary**.
@@ -85,7 +85,8 @@ The project’s earlier repository is retired and private. Never push from it, m
 * Save as grayscale JPEG at about quality 70, or as PNG with a small palette.
 * Leave out viewer controls and other screen parts. Screenshots of a viewer are not clippings.
 * Open every new file to check that it decodes and shows the first and last lines.
-* Keep earlier captures unless Kevin agrees to remove them.
+* When a better scan replaces an earlier capture, the maintainer may remove the earlier one from `clips/` and list it in
+  `tools/retired-clips.json` (Kevin, December 27, 2026). Keep any capture that has no replacement.
 * The published site must stay well under 1 GB.
 
 ## 7. Privacy and publication

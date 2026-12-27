@@ -45,7 +45,8 @@ def main():
         from openpyxl import load_workbook
         book = load_workbook(args.master, read_only=True, data_only=True)
         for tab, cols in (('Articles', ('Article ID', 'Transcription', 'Reading', 'Issue date')),
-                          ('Full texts - index clippings', ('Site ID', 'Full transcription', None, 'Date'))):
+                          ('Full texts - index clippings', ('Site ID', 'Full transcription', None, 'Date')),
+                          ('Full texts - website', ('Site ID', 'Full transcription', None, 'Date'))):
             if tab not in book.sheetnames:
                 continue
             lines = book[tab].iter_rows(values_only=True)
