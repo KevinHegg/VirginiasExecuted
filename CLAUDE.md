@@ -20,6 +20,7 @@ The files in `data/` are generated. Never edit them by hand. The source is a pri
 
        python3 tools/pardon_review.py MASTER.xlsx
        python3 tools/build_data.py MASTER.xlsx
+       python3 tools/build_due.py MASTER.xlsx
        python3 tools/export_research.py
        node tools/audit_evidence.cjs
        node tools/audit_evidence.cjs --check

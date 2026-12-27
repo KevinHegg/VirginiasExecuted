@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="css/revision.css?v=2027a">
 <link rel="stylesheet" href="css/rows.css?v=2027a">
 <link rel="stylesheet" href="css/mob.css?v=2027a">
+<link rel="stylesheet" href="css/due.css?v=2027c">
 <script>
 /* A case file opened from pardon.html: show only the file, and go back there when it closes. */
 (function () {
@@ -51,7 +52,7 @@
     <a href="#pattern" data-group="Life">The life</a>
     <a href="#executions-by-year" data-group="Life" data-menu-only>Execution map</a>
     <a href="#card-units" data-group="Life" data-menu-only>Race and offense</a>
-    <a href="#mob" data-group="Life" data-label="Mob threats and due process">Due process</a>
+    <a href="#mob" data-group="Life" data-label="Due process">Due process</a>
     <a href="#records" data-group="Life">Case files</a>
     <a href="#evidence" data-group="Life">Evidence</a>
     <a href="#numbers" data-group="Body">The body</a>
@@ -270,8 +271,10 @@
 
 <section class="prose wide" id="mob" aria-labelledby="mob-heading">
   <p class="eyebrow">The life · 1880–1962</p>
-  <h2 id="mob-heading">Mob threats and due process</h2>
-  <p>At least <span data-mob="n">122</span> of the <span data-mob="all">425</span> people Virginia executed from 1880 to 1962 had first faced a lynch mob or a threat of one. The Constitution promised them due process: jurors free to decide, a lawyer with time to prepare, and a real chance to appeal. We read the reports on each case to see what the mob did to that promise.</p>
+  <h2 id="mob-heading">Due process</h2>
+  <p>The Constitution promised every person on trial for his life due process: jurors free to decide, a lawyer with time to prepare, and a real chance to appeal. We read the reports on each case to see what became of that promise.</p>
+  <h3 class="due-part">The threat of a mob</h3>
+  <p>At least <span data-mob="n">122</span> of the <span data-mob="all">425</span> people Virginia executed from 1880 to 1962 had first faced a lynch mob or a threat of one.</p>
   <figure class="source-figure">
     <h3>How the mob reached the case</h3>
     <div id="mob-kinds"></div>
@@ -284,7 +287,22 @@
     <figcaption>Counts for each five years, all on one scale.</figcaption>
   </figure>
   <p>Lynchings were most frequent in the early 1890s, threats in the early 1900s, and executions in the five years after that. Of <span data-mob="rapeall">80</span> Black men executed for rape or attempted rape from 1880 through 1932, <span data-mob="rapeyes">58</span> had been threatened with lynching first. These patterns suggest a link. They do not prove one, and further research may help.</p>
-  <p><a href="mob.html">Read the examples, see each person, and see what we do not know yet →</a></p>
+  <p><a href="mob.html">More on mob threats: the examples, each person, and what we do not know yet →</a></p>
+  <h3 class="due-part">Juries, lawyers and time</h3>
+  <p>Some trials left little room for a defense even where no mob was reported. These counts cover only the cases where a newspaper or court record gives the fact.</p>
+  <ul class="due-find">
+    <li><b><span data-due="minmed">15</span> minutes</b>The middle time a jury was out before it chose death, in <span data-due="mine">39</span> cases before 1933.</li>
+    <li><b><span data-due="trimed">10</span> days</b>The middle wait from the alleged crime to the trial, in <span data-due="trie">55</span> cases before 1933.</li>
+    <li><b><span data-due="lawnone">7</span> people</b>Had no lawyer at their trial. Another <span data-due="lawday">16</span> got one that day or were still without one the night before.</li>
+    <li><b><span data-due="jur">19</span> cases</b>In which we know the race of the jurors. Black men served on some juries before 1901, and on very few that we know of after that.</li>
+    <li><b><span data-due="apb">11%</span> and <span data-due="apw">27%</span></b>The share of Black people and of white people executed for murder before 1933 for whom we found an opinion of Virginia’s high court.</li>
+  </ul>
+  <figure class="source-figure">
+    <h3>How long the jury was out before a death sentence</h3>
+    <div id="due-minutes" class="due-bars"></div>
+    <figcaption><span data-due="min">47</span> cases, 1889–1961. Papers were more likely to print a time when it was short. Select a bar to see the people and the sources.</figcaption>
+  </figure>
+  <p><a href="due-process.html">More on juries, lawyers and time: the examples, each person, and what we do not know yet →</a></p>
 </section>
 
 <section class="prose wide" id="records">
@@ -1236,7 +1254,7 @@
   <p class="eyebrow">Methods</p>
   <h2>How AI was used</h2>
   <p><strong>Where the 484 executions come from.</strong> The register covers 1865 to 1962. Of the first 481 records, 361 came from Hegg’s study of the State Anatomical Board, which began in 1889. Another 62 were already in his other files, mostly the Espy file. The other 58 appear on a <a href="https://en.wikipedia.org/wiki/List_of_people_executed_in_Virginia_(pre-1972)">public list of Virginia executions</a>. The assistants helped find the newspaper reports, and one Freedmen’s Bureau letter, that confirm them. Three other names on that list <a href="execution-checks.html">remain unconfirmed</a> and are not counted here.</p>
-  <p><strong>What the research added.</strong> The site shows 1,342 distinct newspaper clippings. Of these, 363 come from Hegg’s earlier collections. He clipped about 200 more by hand from pages the assistants had listed. The assistants helped find or copy the rest, about 780. They also helped gather 177 death certificates and related forms, 51 death register entries, 66 CourtListener entries and 236 descriptions of prison files. Nine court matches remain provisional. The descriptions tell researchers where to request the files.</p>
+  <p><strong>What the research added.</strong> The site shows 1,342 distinct newspaper clippings. Of these, 363 come from Hegg’s earlier collections. He clipped about 200 more by hand from pages the assistants had listed. The assistants helped find or copy the rest, about 780. They also helped gather 177 death certificates and related forms, 51 death register entries, 68 CourtListener entries and 236 descriptions of prison files. Nine court matches remain provisional. The descriptions tell researchers where to request the files.</p>
   <p class="chart-note">These are estimates. Some clippings have no clear record of who found them first. Hegg supplied 21 of the 249 death records. See the <a href="ai.html#counts">counting method</a>.</p>
   <p class="more-link"><a href="ai.html">How the assistants worked and how the counts were calculated →</a></p>
 </section>
@@ -1371,8 +1389,10 @@
 <script src="js/records.js?v=2027a"></script>
 <script src="data/mob.js?v=2027a"></script>
 <script src="js/mob.js?v=2027a"></script>
+<script src="data/due.js?v=2027c"></script>
+<script src="js/due.js?v=2027c"></script>
 <script src="data/pardon.js?v=2027a"></script>
-<script src="js/app.js?v=2027a"></script>
+<script src="js/app.js?v=2027c"></script>
 <script src="js/map.js?v=2027a"></script>
 <script src="js/exhibit.js?v=2027a"></script>
 <script src="js/life-map.js?v=2027a"></script>

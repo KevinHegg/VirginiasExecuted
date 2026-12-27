@@ -1,0 +1,42 @@
+/* due-process.html, and the short part on index.html */
+.due-bars{margin:1rem 0 1.4rem;max-width:46rem}
+.due-bar{border-bottom:1px solid var(--rule)}
+.due-bar summary{cursor:pointer;list-style:none;padding:.7rem 0 .8rem;min-height:44px}
+.due-bar summary::-webkit-details-marker{display:none}
+.due-bar summary p{display:flex;justify-content:space-between;gap:1rem;margin:0 0 .35rem;line-height:1.35}
+.due-bar summary p span::before{content:'+';display:inline-block;width:1.1rem;font:400 1.1rem/1 var(--mono);color:var(--red)}
+.due-bar[open] summary p span::before{content:'\2212'}
+.due-bar summary b{font-weight:600;white-space:nowrap}
+.due-bar summary div{height:1.15rem;background:#cfd3cb}
+.due-bar summary i{display:block;height:100%;background:var(--red)}
+.due-bar summary:hover span{text-decoration:underline;text-underline-offset:.2em}
+.due-bar summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.due-bar .mob-names{padding:0 0 1rem}
+.due-jury{list-style:none;margin:1rem 0 1.4rem;padding:0;max-width:46rem}
+.due-jury li{border-left:5px solid #a9afa8;padding:.1rem 0 .1rem .9rem;margin:0 0 .9rem;line-height:1.45;overflow-wrap:anywhere}
+.due-jury li.is-yes{border-color:var(--slate)}
+.due-jury p{margin:0}
+.due-jury b{font:500 .9rem var(--mono);margin-right:.4rem}
+.due-jury small{display:block;font-size:.95rem;color:var(--ink-2)}
+.due-key{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font:400 .82rem var(--mono);margin:0}
+.due-key span{display:flex;align-items:center;gap:.5rem}
+.due-key i{width:.35rem;height:1.1rem;background:#a9afa8;flex:none}
+.due-key .is-yes{background:var(--slate)}
+.due-scroll{overflow-x:auto;max-width:100%}
+.due-page .due-scroll table{max-width:none;min-width:46rem}
+.due-page .due-scroll td,.due-page .due-scroll th{text-align:left;white-space:nowrap;font-weight:400}
+.due-page .due-scroll thead th{font-weight:600}
+.due-find{list-style:none;margin:1rem 0 1.2rem;padding:0;display:grid;gap:1.1rem 2rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.due-find li{border-top:2px solid var(--ink);padding-top:.6rem;line-height:1.5}
+.due-find b{display:block;font:400 1.7rem/1.15 var(--display);margin:0 0 .3rem}
+#mob .due-part{font:400 1.75rem/1.2 var(--display);margin:2.4rem 0 .6rem}
+.due-pace{margin:1rem 0 1.4rem;max-width:46rem}
+.due-pace>div{margin:0 0 .9rem}
+.due-pace p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;margin:0 0 .3rem;line-height:1.35}
+.due-pace b{font-weight:600}
+.due-pace div div{height:1.15rem;background:#cfd3cb}
+.due-pace i{display:block;height:100%;background:var(--slate)}
+.due-page .due-two{width:100%;max-width:46rem;border-collapse:collapse;margin:1rem 0;font-size:1rem}
+.due-page .due-two th,.due-page .due-two td{text-align:left;vertical-align:top;padding:.5rem .7rem .5rem 0;border-bottom:1px solid var(--rule);line-height:1.4;font-weight:400}
+.due-page .due-two thead th{font-weight:600}
+.due-page .due-two tbody th{width:26%;color:var(--ink-2)}

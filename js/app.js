@@ -988,7 +988,7 @@
       nav.appendChild(button);
     }
     var deathLabel = certs.length && /death register/i.test(certs[0].form) ? 'Death register' : 'Death certificate';
-    if (e.trial || e.pardoned) jump('#rec-trial', e.pardoned?'Pardon':'Trial');
+    if (e.trial || e.pardoned || window.GTD_DUE?.cases.some(c=>c.id===e.id)) jump('#rec-trial', e.pardoned?'Pardon':'Trial');
     if (story) jump('#rec-story','The story');
     if (records.hasKin(e)) jump('#rec-kin','Family');
     jump('#rec-custody','The body');
@@ -1113,8 +1113,38 @@
     if(parts[3])date.append(el('span',{text:parts[3]}));
     return el('span',{},[parts[1].slice(0,-2),el('span',{class:'vh',text:', '}),date]);
   }
+  /* Facts about the trial for people without a longer trial review. Data: data/due.js. */
+  function dueSection(e) {
+    const c=window.GTD_DUE?.cases.find(x=>x.id===e.id);
+    if(!c) return null;
+    const facts=el('dl',{class:'trial-facts'}), sources=el('div',{class:'trial-links'},[el('strong',{text:'Sources'})]), used=new Set();
+    const say=(k,label,words)=>{
+      if(!c[k])return;
+      const said=typeof words==='function'?words(c[k]):words[c[k].v];
+      dlRow(facts,label,[said,c[k].n].filter(Boolean).join(' '));
+      c[k].s.forEach(s=>used.add(s));
+    };
+    say('began','Alleged crime',q=>fmtDate(q.v)+', '+q.total+' days before the execution.');
+    say('trial','Trial',q=>fmtDate(q.trial)+(q.wait===1?', one day':', '+q.wait+' days')+' after the alleged crime and '+q.left+' days before the execution.');
+    say('plea','Plea',{guilty:'Guilty.','not guilty':'Not guilty.',changed:''});
+    say('lawyer','When the lawyer came',{none:'No lawyer.',day:'',days:'',week:''});
+    say('counsel','Lawyer',{appointed:'Appointed by the court.',retained:'',had:''});
+    say('jury','Black jurors',{yes:'Yes.',no:'No.'});
+    say('hung','Earlier juries',q=>q.v==='1'?'One jury could not agree.':q.v+' juries could not agree.');
+    say('minutes','Deliberation',q=>/minutes|hours/i.test(q.n)?'':q.v+' minutes.');
+    say('testified','Did the accused testify?',{yes:'Yes.',no:'No.'});
+    say('bench','Jury',{yes:'None.'});
+    say('delay','Asked for more time',{granted:'Granted.',refused:'Refused.'});
+    say('venue','Asked to move the trial or bring in outside jurors',{granted:'Granted.',refused:'Refused.'});
+    say('newtrial','New trial',{yes:'Granted.'});
+    for(const id of used) {
+      const [label,href]=window.GTD_DUE.sources[id];
+      sources.append(/^http/.test(href)?el('a',{href,rel:'noopener',target:'_blank'},[trialCitation(label)]):el('button',{type:'button',class:'link-btn','data-newspaper':id},[trialCitation(label)]));
+    }
+    return el('section',{class:'case-info',id:'rec-trial'},[el('h3',{text:'The trial'}),facts,sources]);
+  }
   function trialSection(e) {
-    if (!e.trial && !e.pardoned) return null;
+    if (!e.trial && !e.pardoned) return dueSection(e);
     const node=el('section',{class:'case-info',id:'rec-trial'},[
       el('h3',{text:e.pardoned?'Posthumous pardon · 2021':'Trial and review'})]);
     if(e.pardoned) {

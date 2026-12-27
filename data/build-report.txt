@@ -79,7 +79,7 @@ FULL REGISTER AND EVIDENCE
   Board or school 177, other 188, unresolved 119
   Distinct clippings 1342, catalog rows without a reading 0
   Death records 249, pages 251
-  Court entries 66, people 62
+  Court entries 68, people 63
   Family relationships 310 people, 702 relatives, 25 names withheld
   Prison catalog descriptions 236
   Next steps 81 records to request, 236 execution files with a box and folder

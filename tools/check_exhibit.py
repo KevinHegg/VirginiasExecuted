@@ -315,7 +315,7 @@ def check(browser, width):
     assert '310 case files match' in page.inner_text('#result-count')
     page.click('#source-matrix tbody tr:nth-child(2) td:first-of-type button')
     assert page.input_value('#f-era')=='1865-1907'
-    assert '25 case files match' in page.inner_text('#result-count')
+    assert '26 case files match' in page.inner_text('#result-count')
     page.click('#f-reset')
     page.evaluate("GTD.openRecord('anat-18950419-51069-01')")
     assert page.locator('#rec-kin .kin-person').count()==0

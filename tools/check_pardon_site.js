@@ -23,7 +23,8 @@
       GTD.openRecord(e.id,GTD.ALL,{direct:true});
       const reader=by('rec-body'),trial=by('rec-trial');
       totals.files++;
-      check(!!trial===!!(e.trial||e.pardoned),e.id+' trial mismatch');
+      const due=!e.trial&&!e.pardoned&&window.GTD_DUE.cases.some(c=>c.id===e.id);
+      check(!!trial===!!(e.trial||e.pardoned||due),e.id+' trial mismatch');
       measure(e.id,reader);
       if(trial) {
         check(trial.compareDocumentPosition(by('rec-custody'))&4,e.id+' section order');
@@ -33,7 +34,7 @@
           check(e.pardon_review && e.trial && trial.querySelectorAll('.trial-links a').length>=5,e.id+' trial facts');
           totals.pardons++;
         } else {
-          if(e.pardon_review) totals.trial++; else {check((e.id==="anat-18680724-51131-01" && e.trial.execution_source) || (/^anat-18650421-51680-0[12]$/.test(e.id) && e.trial.burial_ledger),"unexpected supplemental case");totals.supplemental++;}
+          if(due) totals.due=(totals.due||0)+1; else if(e.pardon_review) totals.trial++; else {check((e.id==="anat-18680724-51131-01" && e.trial.execution_source) || (/^anat-18650421-51680-0[12]$/.test(e.id) && e.trial.burial_ledger),"unexpected supplemental case");totals.supplemental++;}
           check(trial.querySelector('.trial-links button,.trial-links a'),e.id+' source');
           for(const button of trial.querySelectorAll('[data-newspaper]')){
             check(articles.has(button.dataset.newspaper),e.id+' article');
