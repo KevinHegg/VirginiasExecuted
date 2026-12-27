@@ -46,7 +46,7 @@
   }
   const ran = c => `Executed ${day(c.date)}.`, note = q => q.n ? ' ' + q.n : '';
   bars('due-minutes', M, 'minutes', [['10 minutes or less', 0, 10], ['11 to 20 minutes', 10.01, 20], ['21 to 30 minutes', 20.01, 30], ['31 to 60 minutes', 30.01, 60], ['More than an hour', 60.01, 1e9]], c => c.minutes.v,
-    c => (c.minutes.v >= 900 ? '' : c.minutes.v === 4.5 || c.minutes.v === 5 && c.minutes.n ? '' : c.minutes.v + ' minutes. ') + (c.minutes.n ? c.minutes.n + ' ' : '') + ran(c));
+    c => (/^(About|Less|Four|Fifteen|Locked)/.test(c.minutes.n) ? '' : c.minutes.v + ' minutes. ') + (c.minutes.n ? c.minutes.n + ' ' : '') + ran(c));
   bars('due-wait', T, 'trial', [['1 to 3 days', 0, 3], ['4 to 7 days', 4, 7], ['8 to 14 days', 8, 14], ['15 to 30 days', 15, 30], ['More than 30 days', 31, 1e9]], c => c.trial.wait,
     c => `${plural(c.trial.wait, 'day')}. Tried ${day(c.trial.trial)}.${note(c.trial)}`);
   bars('due-left', T, 'trial', [['30 to 40 days', 0, 40], ['41 to 60 days', 41, 60], ['61 to 100 days', 61, 100], ['More than 100 days', 101, 1e9]], c => c.trial.left,

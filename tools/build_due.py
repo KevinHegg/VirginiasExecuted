@@ -37,7 +37,7 @@ def main():
                 sources[s] = [p['label'], p['url']]
             elif a and a['text']:
                 y, m, d = map(int, a['date'].split('-'))
-                sources[s] = [f"{re.sub(r' *[(].*', '', a['paper'])}, {MONTHS[m - 1]} {d}, {y}" + (f", p. {a['page']}" if a['page'] else ''), 'index.html#news-' + s]
+                sources[s] = [f"{re.sub(r' *[(].*', '', a['paper'])}, {MONTHS[m - 1]} {d}, {y}" + (f", {'pp' if re.search('[,-]', a['page']) else 'p'}. {a['page']}" if a['page'] else ''), 'index.html#news-' + s]
             else:
                 sys.exit(f'due-process.csv: no text or page for {s}')
         e = people[x]
