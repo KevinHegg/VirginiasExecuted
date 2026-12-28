@@ -4,7 +4,7 @@
     python3 tools/build_wall.py --images   the small pictures again
 
 Run it after build_data.py and wall_marks.py. It reads data/articles.csv, data/executions.csv and data/va-map.js.
-Everything a reader can follow comes from three files in tools/wall/: things.json (words and moments), names.json (people, places and
+Everything a reader can follow comes from four files in tools/wall/: things.json (words and moments), curios.json (the moving line), names.json (people, places and
 institutions) and stories.json (short trails, and the ropes). Every quotation in stories.json must match its transcript or the build stops.
 Needs opencv-python and numpy.
 """
@@ -17,7 +17,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 OUT, TH, SW, SHH, SN = 'img/wall/', 72, 1000, 330, 16
 rows = [a for a in csv.DictReader(open('data/articles.csv', encoding='utf-8-sig')) if a['clip']]
 E = {e['id']: e for e in csv.DictReader(open('data/executions.csv', encoding='utf-8-sig'))}
-plan, known, things = (json.load(open(f'tools/wall/{f}.json', encoding='utf8')) for f in ('stories', 'names', 'things'))
+plan, known, things, odd = (json.load(open(f'tools/wall/{f}.json', encoding='utf8')) for f in ('stories', 'names', 'things', 'curios'))
 flat = lambda t: re.sub(r'\s+', ' ', t)
 
 # one entry for each clipping, in date order
@@ -71,7 +71,7 @@ def top(n):
     im = im[:max(1, int(SHH / s) + 1)]
     z = cv2.resize(im, (SW, max(1, round(im.shape[0] * s))), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_LANCZOS4)
     if s > 1.15:
-        z = cv2.addWeighted(z, 1.6, cv2.GaussianBlur(z, (0, 0), 1.1 * s), -.6, 0)
+        z = cv2.addWeighted(z, 1.25, cv2.GaussianBlur(z, (0, 0), 1.1 * s), -.25, 0)
     return z[:SHH], own, small, h / w
 stamp_file = OUT + 'made.json'
 stamp = [[n['clip'], os.path.getsize(n['clip'])] for n in N]
@@ -86,7 +86,7 @@ if not made or made['clips'] != stamp:
         sheet = np.full((SHH * len(g), SW), 40, np.uint8)
         for j, z in enumerate(g):
             sheet[j * SHH:j * SHH + z[0].shape[0]] = z[0]
-        cv2.imwrite(f'{OUT}r/{k // SN}.webp', sheet, [cv2.IMWRITE_WEBP_QUALITY, 56])
+        cv2.imwrite(f'{OUT}r/{k // SN}.webp', sheet, [cv2.IMWRITE_WEBP_QUALITY, 66])
     place, tiles, x, y = [], [], 0, 0
     for z in Z:
         m = z[2]
@@ -209,6 +209,15 @@ for s in plan['stories']:
         hits[at[a]] = [(k, k + len(words))]
     add(s['title'], 's', s['intro'], hits)
 
+# the moving line under the wall: [thing, line, clipping, start, length]
+curios = []
+for c in odd['curios']:
+    k = next(j for j, x in enumerate(K) if x[0] == c['name'] and x[1] == 't')
+    i, start = at[c['article']], N[at[c['article']]]['text'].find(c['words'])
+    assert start >= 0, f"{c['article']} does not say: {c['words']}"
+    assert i in K[k][3], f"{c['article']} is not among the clippings for {c['name']}"
+    curios.append([k, c['line'], i, start, len(c['words'])])
+
 # the ropes
 land = json.loads(re.search(r'window\.GTD_MAP = (\{.*\});', open('data/va-map.js', encoding='utf8').read(), re.S)[1])
 center = {}
@@ -231,7 +240,7 @@ missing = [n['ids'][0] for n in N if not os.path.exists(f"data/wall-pos/{n['ids'
 if missing:
     sys.exit('Run python3 tools/wall_marks.py first. No word positions for ' + ', '.join(missing[:20]))
 clips = [[n['ids'][0], n['date'], n['paper'], str(n['page']), sorted(num[x] for x in n['people']), *made['place'][i], [n['clip'], *n['more']], group_of.get(i, -1), len(n['text'].split()), next((E[x]['fips'] for x in sorted(n['people'], key=num.get)), '')] for i, n in enumerate(N)]
-D = dict(clips=clips, k=K, th=TH, box=land['viewBox'], land=' '.join(q['d'] for q in land['counties']), cen={f: center[f] for f in stops if f in center}, ropes=ropes, strip=made['strip'], sr=[SHH, SN])
+D = dict(clips=clips, k=K, th=TH, box=land['viewBox'], land=' '.join(q['d'] for q in land['counties']), cen={f: center[f] for f in stops if f in center}, ropes=ropes, curios=curios, strip=made['strip'], sr=[SHH, SN])
 small = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 open('data/wall.js', 'w', encoding='utf8').write('window.WALL=' + small(D) + ';\n')
 # each transcript, and where the things it mentions stand in it: start, length, which thing

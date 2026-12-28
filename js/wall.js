@@ -29,7 +29,7 @@ const personOf = c => c[4].map(p => K[p]); // the first things are the people ex
 /* files */
 const SRC = window.WALL_SRC || { scan: (i, f) => Promise.resolve(f), marks: i => fetch('data/wall-pos/' + C[i][0] + '.json').then(r => { if (!r.ok) throw r.status; return r.json(); }) };
 let TX = null, MK = null, loading = null;
-const text = () => loading || (loading = new Promise((yes, no) => { const s = el('script'); s.src = 'data/wall-text.js?v=2028a'; s.onload = () => { TX = window.WALL_TEXT.text; MK = window.WALL_TEXT.marks; yes(); }; s.onerror = () => { loading = null; no(); }; document.head.append(s); }));
+const text = () => loading || (loading = new Promise((yes, no) => { const s = el('script'); s.src = 'data/wall-text.js?v=2028d'; s.onload = () => { TX = window.WALL_TEXT.text; MK = window.WALL_TEXT.marks; yes(); }; s.onerror = () => { loading = null; no(); }; document.head.append(s); }));
 const places = new Map();
 const where = i => { if (!places.has(i)) places.set(i, SRC.marks(i).then(p => { const at = new Map(); for (const [part, y, h, l] of p.at) for (let q = 0; q < l.length; q += 3) at.set(l[q], [part, l[q + 1], y, l[q + 2], h]); p.word = at; return p; }).catch(() => null)); return places.get(i); };
 
@@ -59,46 +59,50 @@ function go(s, swap) {
 const scroller = () => wide() || innerHeight < 500 ? $('list') : document.querySelector('main');
 function keep() { if (S.v === 'web') { S.y = scroller().scrollTop; S.shown = shown; try { if (own) history.replaceState(S, '', hash(S)); } catch (_) {} } }
 function back() { if (!S.d) return go({ v: 'home' }, true); if (own) history.back(); else { const was = S; S = stack.pop() || { v: 'home' }; render(was); } }
+$('shade').onclick = () => close();
 addEventListener('popstate', e => { if (e.state && e.state.v) { const was = S; stack.pop(); S = e.state; ready(S).then(() => render(was)); } else arrive(); });
 const ready = s => s.k == null && s.v !== 'clip' ? Promise.resolve() : text();
 const follow = (k, from) => text().then(() => { keep(); go({ v: 'web', k, path: from ? [...(S.path || []), from.k].filter((x, q, a) => x != null && x !== k && a.lastIndexOf(x) === q).slice(-6) : [] }); });
-const open = (i, k = null, j = null) => text().then(() => { keep(); go({ v: 'clip', i, k, j, path: S.path || [] }); });
+const open = (i, k = null, j = null) => text().then(() => { keep(); go({ v: 'clip', i, k, j, path: S.path || [], base: under_(S) === 'web' ? 'web' : 'home' }); });
+const close = () => S.d ? back() : go({ v: under_(S), k: S.k, j: S.j, path: S.path }, true);
 
 function arrive() {
   const h = new URLSearchParams(location.hash.slice(1)), f = h.get('light') || h.get('follow') || h.get('person') || h.get('story'), k = f in bySlug ? bySlug[f] : h.get('find') ? 'q:' + h.get('find') : null;
   const i = h.get('clip') ? C.findIndex(c => c[0] === h.get('clip')) : -1, w = h.get('with');
-  const s = i >= 0 ? { v: 'clip', i, k, j: null, path: [] } : h.has('search') ? { v: 'find' } : k != null && (h.has('light') || h.has('story')) ? { v: 'home', k } : k != null ? { v: 'web', k, j: w in bySlug ? bySlug[w] : null, path: [] } : { v: 'home' };
+  const s = i >= 0 ? { v: 'clip', i, k, j: null, path: [], base: 'home' } : h.has('search') ? { v: 'find' } : k != null && (h.has('light') || h.has('story')) ? { v: 'home', k } : k != null ? { v: 'web', k, j: w in bySlug ? bySlug[w] : null, path: [] } : { v: 'home' };
   ready(s).then(() => { if (typeof s.k === 'string' && !thing(s.k)[IDS].length) { s.v = 'home'; s.k = null; } go(s, true); });
 }
 
+const under_ = s => s.v === 'clip' ? s.base || 'home' : s.v; // a clipping opens on top of the wall or the web, which stays as it was
 function render(was = {}) {
-  hideHints(); body.dataset.v = S.v; $('home').hidden = S.v !== 'home'; $('find').hidden = S.v !== 'find'; $('web').hidden = S.v !== 'web' && (S.v !== 'clip' || S.k == null || !wide()); $('list').hidden = S.v !== 'web'; $('paper').hidden = S.v !== 'clip';
-  bar(); shut();
-  if (S.v === 'home') home(); else if (S.v === 'find') { if (!$('more').firstChild) below(); if (!TOUCH) Q.focus(); }
-  else { if (!$('web').hidden) web(was); if (S.v === 'web') { list(); const y = S.y || (was.v === 'web' && was.k === S.k ? scroller().scrollTop : 0); while (shown < (S.shown || 0)) list(true); scroller().scrollTop = y; } else paper(was); }
-  if (S.v !== 'web') lastWeb = S.v === 'clip' && S.k != null ? lastWeb : null;
+  const v = under_(S), pop = S.v === 'clip', same = under_(was) === v && was.k === S.k && was.j === S.j; hideHints(); shut(); body.dataset.v = v;
+  for (const x of ['home', 'find', 'web']) $(x).hidden = v !== x; $('list').hidden = v !== 'web'; $('paper').hidden = $('shade').hidden = !pop; for (const x of ['bar', 'home', 'find', 'web', 'list']) $(x).inert = pop; bar();
+  if (pop && v === 'home') at = S.i;
+  if (v === 'home') home(); else if (v === 'find') { if (!$('more').firstChild) below(); if (!TOUCH) Q.focus(); }
+  else if (!same) { web(was); list(); const y = S.y || (was.v === 'web' && was.k === S.k ? scroller().scrollTop : 0); while (shown < (S.shown || 0)) list(true); scroller().scrollTop = y; }
+  if (pop) paper(was); else if (was.v === 'clip') { turn++; $('paper').replaceChildren(); if (v === 'home') cv.focus({ preventScroll: true }); } if (v !== 'web') lastWeb = null;
 }
 let lastWeb = null;
 function bar() {
   const b = $('bar'); b.replaceChildren();
-  if (S.v === 'home') {
+  if (under_(S) === 'home') {
     const a = el('a', '←', 'home'), sg = el('div', null, 'seg two'); a.href = 'index.html'; a.setAttribute('aria-label', 'Back to Virginia’s Executed'); a.append(el('span', 'Virginia’s Executed'));
     [['By date', 'date'], ['By place', 'place']].forEach(([t, m]) => { const x = btn(t, () => arrange(m)); x.setAttribute('aria-pressed', mode === m); sg.append(x); }); b.append(a, el('span', 'Wall of clippings', 'here'), sg, btn('Search', () => go({ v: 'find' }), 'b go_')); return;
   }
   b.append(btn('‹', back, 'bk', 'Back'));
-  const p = el('nav', null, 'trail'); p.setAttribute('aria-label', 'Your trail'); p.append(btn('The wall', () => go({ v: 'home', k: S.v === 'web' ? S.k : null }))); if (S.v === 'find') p.append(el('span', 'Search', 'now'));
+  const p = el('nav', null, 'trail'); p.setAttribute('aria-label', 'Your trail'); p.append(btn('The wall', () => go({ v: 'home', k: S.k ?? null }))); if (S.v === 'find') p.append(el('span', 'Search', 'now'));
   (S.path || []).forEach((k, q) => p.append(btn(thing(k)[NAME], () => go({ v: 'web', k, path: S.path.slice(0, q) }))));
-  if (S.k != null) { const c = btn(thing(S.k)[NAME], () => S.v === 'clip' ? go({ v: 'web', k: S.k, path: S.path }) : 0); if (S.v === 'web') c.setAttribute('aria-current', 'true'); c.classList.add('now'); p.append(c); }
+  if (S.k != null) { const c = btn(thing(S.k)[NAME], () => 0); c.setAttribute('aria-current', 'true'); c.classList.add('now'); p.append(c); }
   b.append(p); p.scrollLeft = 9999;
 }
 
 /* the wall and the glass */
 const cv = $('wall'), over = $('over'), g = cv.getContext('2d'), o = over.getContext('2d'), stage = $('stage'), read = $('read'), grip = $('grip'), tip = $('tip');
 const TOUCH = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
-const sheet = new Image(); sheet.onload = () => { if (S.v === 'home') size(true); }; sheet.src = 'img/wall/thumbs.webp';
+const sheet = new Image(); sheet.onload = () => { if (under_(S) === 'home') size(true); }; sheet.src = 'img/wall/thumbs.webp';
 const land = new Path2D(D.land), sheets = {}, recent = [];
-function top(i) { const k = i / D.sr[1] | 0; let m = sheets[k]; if (!m) { m = sheets[k] = new Image(); m.onload = () => { m.ok = 1; if (S.v === 'home' && at >= 0 && (at / D.sr[1] | 0) === k) crop(); }; m.src = 'img/wall/r/' + k + '.webp'; recent.push(k); if (recent.length > 6) delete sheets[recent.shift()]; } return m; }
-let W = 0, H = 0, mode = 'date', cur = [], to = [], anim = 0, marks = [], lit = null, at = -1, eye = null, mouse = null, held = false, drag = null, mapT = [1, 0, 0], touched = false;
+function top(i) { const k = i / D.sr[1] | 0; let m = sheets[k]; if (!m) { m = sheets[k] = new Image(); m.onload = () => { m.ok = 1; if (under_(S) === 'home' && at >= 0 && (at / D.sr[1] | 0) === k) crop(); }; m.src = 'img/wall/r/' + k + '.webp'; recent.push(k); if (recent.length > 6) delete sheets[recent.shift()]; } return m; }
+let W = 0, H = 0, mode = 'date', cur = [], to = [], anim = 0, marks = [], lit = null, at = -1, eye = null, mouse = null, held = false, drag = null, mapT = [1, 0, 0], touched = false, halo = null;
 const off = [el('canvas'), el('canvas')];
 function layout() {
   marks = []; const r = Array(n);
@@ -133,12 +137,12 @@ function under(x, y) { let b = -1, d = 1e9; for (const i of lit || C.keys()) { c
 const AX = 40, O1 = 100, O2 = 70, R = TOUCH ? 44 : 56; let Z = 3;
 const toEye = (x, y) => ({ x: Math.max(0, Math.min(W, (x - AX) / (1 - 2 * AX / W))), y: Math.max(0, Math.min(H - 3, (y - O1) / (1 - (O1 - O2) / H))) }), toGrip = e => ({ x: e.x + AX * (1 - 2 * e.x / W), y: e.y + O1 - (O1 - O2) * e.y / H });
 function glass() {
-  o.setTransform(DPR, 0, 0, DPR, 0, 0); o.clearRect(0, 0, W, H); if (anim || !cur.length) return; const p = eye; grip.hidden = !TOUCH || !p; if (!p) return; Z = mode === 'place' ? (W < 700 ? 6 : 4.5) : TOUCH ? 3.2 : 2.5; const a = at >= 0 ? cur[at] : null;
+  o.setTransform(DPR, 0, 0, DPR, 0, 0); o.clearRect(0, 0, W, H); if (anim || !cur.length) return; const p = eye; if (halo && !lit) { const b = mode === 'date' ? 1.5 : 1; o.fillStyle = '#f2c14e'; halo.forEach(i => { const q = cur[i]; o.fillRect(q[0] - b, q[1] - b, q[2] + b * 2, q[3] + b * 2); }); halo.forEach(i => tile(o, i, 1)); } grip.hidden = !TOUCH || !p; if (!p) return; Z = mode === 'place' ? (W < 700 ? 6 : 4.5) : TOUCH ? 3.2 : 2.5; const a = at >= 0 ? cur[at] : null;
   let fx = p.x, fy = p.y; if (a && !drag && !mouse) { fx = a[0] + a[2] / 2; fy = a[1] + a[3] / 2; } const cx = Math.max(R + 4, Math.min(W - R - 4, fx)), cy = Math.max(R + 4, Math.min(H - R - 4, fy));
   if (mode === 'date' && a) { const y = C[at][1].slice(0, 4), w = W < 600 ? 34 : 46, ty = a[1] + a[3] / 2; o.fillStyle = '#151b1f'; o.fillRect(0, ty - 20, w - 1, 40); o.fillStyle = '#f2eee3'; o.fillRect(0, ty - 10, w, 20); o.fillStyle = '#151b1f'; o.font = '600 ' + (W < 600 ? 13 : 16) + 'px Ser,Georgia,serif'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText(y, w / 2, ty + 1); o.textBaseline = 'alphabetic'; }
   if (TOUCH) { let q = drag ? drag.q : toGrip(p); if (!drag && q.y + 30 > H) q = { x: q.x, y: p.y - O1 }; grip.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px)'; for (const [c, w] of [['#0b0f11', 11], ['#f2eee3', 6]]) { o.strokeStyle = c; o.lineWidth = w; o.lineCap = 'round'; o.beginPath(); o.moveTo(cx, cy); o.lineTo(q.x, q.y); o.stroke(); } }
   o.save(); o.beginPath(); o.arc(cx, cy, R, 0, 7); o.fillStyle = '#10161a'; o.fill(); o.clip(); o.imageSmoothingQuality = 'high'; const r = R / Z + 2;
-  for (let i = 0; i < n; i++) { const q = cur[i]; if (q[0] > fx + r || q[0] + q[2] < fx - r || q[1] > fy + r || q[1] + q[3] < fy - r) continue; const c = C[i], sw = Math.min(c[7], D.th * q[2] / q[3]), sh = Math.min(D.th, sw * q[3] / q[2]), x = cx + (q[0] - fx) * Z, y = cy + (q[1] - fy) * Z, on = !lit || lit.has(i); if (lit && on) { o.fillStyle = '#f2c14e'; o.fillRect(x - 3, y - 3, q[2] * Z + 6, q[3] * Z + 6); } o.globalAlpha = on ? 1 : .3; o.drawImage(sheet, c[5], c[6], sw, sh, x, y, q[2] * Z, q[3] * Z); o.globalAlpha = 1; }
+  for (let i = 0; i < n; i++) { const q = cur[i]; if (q[0] > fx + r || q[0] + q[2] < fx - r || q[1] > fy + r || q[1] + q[3] < fy - r) continue; const c = C[i], sw = Math.min(c[7], D.th * q[2] / q[3]), sh = Math.min(D.th, sw * q[3] / q[2]), x = cx + (q[0] - fx) * Z, y = cy + (q[1] - fy) * Z, on = !lit || lit.has(i); if ((lit || halo && halo.has(i)) && on) { o.fillStyle = '#f2c14e'; o.fillRect(x - 3, y - 3, q[2] * Z + 6, q[3] * Z + 6); } o.globalAlpha = on ? 1 : .3; o.drawImage(sheet, c[5], c[6], sw, sh, x, y, q[2] * Z, q[3] * Z); o.globalAlpha = 1; }
   if (a) for (const [c, w] of [['#0b0f11', 7], ['#fff', 3]]) { o.strokeStyle = c; o.lineWidth = w; o.strokeRect(cx + (a[0] - fx) * Z - 1, cy + (a[1] - fy) * Z - 1, a[2] * Z + 2, a[3] * Z + 2); }
   o.restore(); for (const [c, w] of [['#0b0f11', 9], ['#f2eee3', held ? 6 : 4]]) { o.strokeStyle = c; o.lineWidth = w; o.beginPath(); o.arc(cx, cy, R + 2, 0, 7); o.stroke(); }
 }
@@ -147,29 +151,35 @@ function glass() {
 let rest = 0;
 function show(moving) {
   clearTimeout(rest); if (at < 0) return; const c = C[at], w = who(c), p = personOf(c); let v = read.querySelector('#top');
-  if (!v) { read.replaceChildren(); const t = el('button', null, 'tt'); t.id = 'name'; t.type = 'button'; t.onclick = () => into(); v = btn(null, () => into(), '', 'Read this clipping'); v.id = 'top'; v.append(el('canvas')); const q = el('p', null, 'tale'); q.id = 'tale'; const gr = btn(null, () => into(), 'pull', 'Read the whole clipping'); read.append(t, v, q, gr); for (const e of [v, gr]) pulls(e); }
-  const t = $('name'); t.replaceChildren(el('b', w || c[2]), el('span', (mode === 'place' && p.length ? (p[0][ABOUT].split(', ')[1] || '') + '. ' : '') + (w ? c[2] + ', ' : '') + (innerWidth < 700 ? date(c[1]).replace(/^(\w{3})\w{2,}/, '$1') : date(c[1]))), el('em', 'Read it')); if (wide() && p.length === 1) t.children[1].append(el('br'), p[0][ABOUT][0].toUpperCase() + p[0][ABOUT].slice(1)); crop();
-  const q = $('tale'); q.classList.add('wait'); if (moving) rest = setTimeout(tale, 170); else tale();
+  if (!v) { read.replaceChildren(); const t = el('button', null, 'tt'); t.id = 'name'; t.type = 'button'; t.onclick = () => into(); v = btn(null, () => into(), '', 'Read this clipping'); v.id = 'top'; v.append(el('canvas')); const q = el('p', null, 'tale'); q.id = 'tale'; const w_ = el('div', null, 'with'); w_.id = 'with'; read.append(t, v, q, w_); pulls(v); }
+  const t = $('name'); t.replaceChildren(el('b', w || c[2]), el('span', (innerWidth < 700 ? date(c[1]).replace(/^(\w{3})\w{2,}/, '$1') : date(c[1])) + (mode === 'place' && p.length && p[0][ABOUT].includes(', ') ? ', ' + p[0][ABOUT].split(', ')[1] : '') + (w ? ', ' + c[2] : '')), el('em', 'Read it')); if (wide() && p.length === 1) t.children[1].append(el('br'), p[0][ABOUT][0].toUpperCase() + p[0][ABOUT].slice(1)); crop();
+  const q = $('tale'); q.classList.add('wait'); $('with').classList.add('wait'); halo = null; if (moving) rest = setTimeout(tale, 130); else tale();
 }
 function crop() {
   const v = $('top') && $('top').querySelector('canvas'); if (!v) return; const m = top(at), [w, h, own] = D.strip[at], c = C[at]; if (v.of !== at) { v.of = at; v.hidden = false; $('top').querySelectorAll('img').forEach(x => x.remove()); } v.width = w; v.height = h; const x = v.getContext('2d'); if (m.ok) x.drawImage(m, 0, at % D.sr[1] * D.sr[0], w, h, 0, 0, w, h); else x.drawImage(sheet, c[5], c[6], c[7], D.th, 0, 0, w, w * D.th / c[7]); v.style.width = Math.min(v.parentNode.clientWidth, Math.max(240, own / 1.5)) + 'px'; top(Math.min(n - 1, at + D.sr[1]));
 }
 const RARE = k => (K[k][KIND] === 't' ? (K[k][FRONT] ? 1.7 : 1) : .12) / Math.pow(spread[k], .55);
+const CUR = D.curios, curio = k => CUR.find(c => c[0] === k);
 function best(i) { // where to begin reading: the words of a story if one uses this clipping, or else the sentence with the least usual things in it
-  if (S.k != null) { const l = inBody(i, S.k); if (l.length) return l[0]; } const m = MK[i], l = []; for (let q = 0; q < m.length; q += 3) { if (K[m[q + 2]][KIND] === 's') return [m[q], m[q + 1]]; l.push([m[q], m[q + 1], m[q + 2]]); }
+  if (S.k != null) { const o_ = curio(S.k); if (o_ && o_[2] === i) return [o_[3], o_[4]]; const l = inBody(i, S.k); if (l.length) return l[0]; } const m = MK[i], l = []; for (let q = 0; q < m.length; q += 3) { if (K[m[q + 2]][KIND] === 's') return [m[q], m[q + 1]]; l.push([m[q], m[q + 1], m[q + 2]]); }
   const t = TX[i], plain = ([a, z]) => { const w = t.slice(Math.max(0, a - 50), a + z + 50); return (w.match(/\p{Lu}/gu) || []).length < (w.match(/\p{Ll}/gu) || []).length * .2; }; let b = null, v = 0; for (const x of l) { const s = l.reduce((a, y) => a + (Math.abs(y[0] - x[0]) < 70 ? RARE(y[2]) : 0), 0) * (plain(x) ? 1 : .35); if (s > v) { v = s; b = x; } } return b;
 }
 const word_ = (t, k) => { const a = el('a', t, 'w'); a.href = '#light=' + K[k].slug; a.title = 'Light up ' + K[k][NAME]; a.onclick = e => { e.preventDefault(); light(k); }; return a; };
 function tale() {
-  const q = $('tale'), i = at; if (!q || i < 0) return; if (!TX) { text().then(() => { if (at === i && S.v === 'home') tale(); }); return; } const t = TX[i], m = best(i), room = wide() ? 330 : innerHeight < 620 ? 82 : 118, before = S.k != null && !wide() ? 34 : Math.min(90, room * .5 | 0); let a = 0, z;
+  const q = $('tale'), i = at; if (!q || i < 0) return; if (!TX) { text().then(() => { if (at === i && under_(S) === 'home') tale(); }); return; } const t = TX[i], m = best(i), room = wide() ? 330 : innerHeight < 620 ? 78 : 118, before = S.k != null && !wide() ? 34 : Math.min(90, room * .5 | 0); let a = 0, z;
   if (m) { const lo = Math.max(0, m[0] - before), s = stops(t.slice(lo, m[0]) + 'A').pop(); a = s ? lo + s[1] : lo ? t.indexOf(' ', lo) + 1 : 0; if (a > m[0]) a = m[0]; }
   z = Math.min(t.length, a + room); if (z < t.length) { const s = stops(t.slice(a, z + 12)).pop(), e = s ? a + s[0] : 0; z = e > a + room * .5 && (!m || e >= m[0] + Math.min(m[1], 40)) ? e : t.lastIndexOf(' ', z); }
-  q.replaceChildren(); q.classList.remove('wait'); let c = a; if (a && !/[.?!”"] $/.test(t.slice(a - 2, a))) q.append('…'); const L = S.k != null && K[S.k] && K[S.k][KIND] === 's' ? mentions(i, S.k).map(x => [...x, S.k]) : links(i).filter(x => S.k != null ? x[2] === S.k : true); const odd = L.filter(x => x[0] >= a && x[0] < z), few = odd.filter(x => x[2] === S.k || 'tc'.includes(K[x[2]][KIND])).sort((x, y) => RARE(y[2]) - RARE(x[2])).slice(0, wide() ? 4 : 2), some = new Set(few.length ? few : odd.slice(0, 1));
-  for (const x of L) { const [p, len, k] = x; if (!some.has(x) && k !== S.k || p < c || p >= z) continue; const e = Math.min(p + len, z); q.append(t.slice(c, p)); q.append(k === S.k ? el('mark', t.slice(p, e)) : word_(t.slice(p, e), k)); c = e; } q.append(t.slice(c, z)); if (z < t.length && !/[.?!]["”]?$/.test(t.slice(0, z))) q.append('…');
+  q.replaceChildren(); q.classList.remove('wait'); let c = a; if (a && !/[.?!”"] $/.test(t.slice(a - 2, a))) q.append('…'); const L = S.k != null && K[S.k] && K[S.k][KIND] === 's' ? mentions(i, S.k).map(x => [...x, S.k]) : links(i); const odd = L.filter(x => x[0] >= a && x[0] < z), few = odd.filter(x => x[2] === S.k || 'tc'.includes(K[x[2]][KIND])).sort((x, y) => RARE(y[2]) - RARE(x[2])).slice(0, wide() ? 4 : 2), some = new Set(few.length ? few : odd.slice(0, 1));
+  linked(i, [...some].map(x => x[2])); for (const x of L) { const [p, len, k] = x; if (!some.has(x) && k !== S.k || p < c || p >= z) continue; const e = Math.min(p + len, z); q.append(t.slice(c, p)); q.append(k === S.k ? el('mark', t.slice(p, e)) : word_(t.slice(p, e), k)); c = e; } q.append(t.slice(c, z)); if (z < t.length && !/[.?!]["”]?$/.test(t.slice(0, z))) q.append('…');
   if (wide()) whole(i);
 }
 async function whole(i) { // a wide screen has room for the clipping itself, in place of the strip
   if (D.strip[i][2] > 1500) return; const m = await SRC.scan(i, C[i][8][0]).then(load).catch(() => null), v = $('top'); if (!m || at !== i || !v) return; m.alt = ''; v.querySelectorAll('img').forEach(x => x.remove()); v.firstChild.hidden = true; v.append(m);
+}
+function linked(i, said) { // the words in this clipping that would gather round it, and on the wall every other clipping they lead to
+  const w = $('with'), l = [...new Set([...said, ...links(i).map(x => x[2]), ...of[i]])].filter(k => typeof k === 'number' && k !== S.k && spread[k] > 1 && K[k][KIND] !== 's' && !personOf(C[i]).slice(0, 2).includes(K[k])).sort((a, b) => worth(a) - worth(b)), more = l.filter(k => !said.includes(k)).slice(0, 7);
+  w.replaceChildren(...more.map(k => word_(K[k][NAME], k))); w.scrollLeft = 0; w.classList.remove('wait'); halo = null;
+  if (!lit) { halo = new Set(); for (const k of l.slice(0, 6)) if (K[k][IDS].length < 45) K[k][IDS].forEach(q => halo.add(q)); halo.delete(i); } glass();
 }
 function readAt(i, moving) { if (i < 0 || i === at) return; at = i; show(moving); }
 const into = () => { if (at >= 0) open(at, S.k); };
@@ -178,27 +188,38 @@ function pulls(e) { // drag the strip down to open the clipping
 const tell = () => { if (at < 0) return; const c = C[at]; $('live').textContent = (who(c) || c[2]) + '. ' + c[2] + ', ' + date(c[1]) + '. ' + (TX ? $('tale').textContent : ''); };
 
 /* light a word up without leaving the wall */
-const light = k => text().then(() => go({ v: 'home', k }));
+const light = (k, i) => text().then(() => { const o_ = curio(k); at = i ?? (S.v === 'clip' || at >= 0 && thing(k)[IDS].includes(at) ? at : o_ ? o_[2] : at); go({ v: 'home', k }); });
 const row = () => [...lit].sort((a, b) => a - b);
 function step(d) { const l = row(), k = l.indexOf(at); at = l[(k + d + l.length) % l.length]; eye = mid(at); mouse = null; held = true; hint(''); show(); glass(); foot(); tell(); }
-const words_ = K.map((k, j) => j).filter(j => K[j][FRONT] || K[j][KIND] === 's'); let bag = [];
-function handful() { const mix = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), t = mix(words_.filter(j => K[j][KIND] === 't')), s = mix(words_.filter(j => K[j][KIND] === 's')); bag = []; for (let q = 0; q < 14; q++) bag.push(q % 5 === 2 ? s.pop() : t.pop()); }
+/* Under the wall, a line of odd things goes slowly by. Each leads to one clipping. A finger stops it. */
+let line_ = null, x0 = 0, idle = 0;
+const web_ = () => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); e.setAttribute('viewBox', '0 0 26 26'); e.setAttribute('aria-hidden', 'true'); e.innerHTML = '<g stroke="currentColor" stroke-width="1.8"><path d="M13 13 4 5M13 13 22 6M13 13 24 17M13 13 11 24M13 13 2 16"/></g><g fill="currentColor"><circle cx="13" cy="13" r="4.6"/><circle cx="4" cy="5" r="2.4"/><circle cx="22" cy="6" r="2.4"/><circle cx="23.4" cy="17" r="2.4"/><circle cx="11" cy="23.4" r="2.4"/><circle cx="2.6" cy="16" r="2.4"/></g>'; return e; };
 function foot() {
-  const f = $('foot'); if (S.k == null) { if (!bag.length) handful(); f.className = ''; f.replaceChildren(el('span', 'Look for', 'lb')); bag.forEach(j => { const b = btn(K[j][NAME], () => light(j), 'chip'); if (K[j][KIND] === 's') b.append(el('small', 'story')); f.append(b); }); f.append(btn('Other words', () => { handful(); foot(); f.scrollLeft = 0; }, 'chip more')); return; }
-  const l = row(), k = l.indexOf(at), t = el('div', null, 'nm'); f.className = 'on'; t.append(el('b', thing(S.k)[NAME]), el('span', num(k + 1) + ' of ' + num(l.length))); const x = btn('×', () => go({ v: 'home' }), 'b sq', 'Show every clipping'); f.replaceChildren(x, t); if (l.length > 1) f.append(btn('‹', () => step(-1), 'b sq', 'Previous one'), btn('›', () => step(1), 'b sq', 'Next one')); f.append(btn('Follow', () => follow(S.k), 'b y'));
+  const f = $('foot'); cancelAnimationFrame(raf_);
+  if (S.k == null) { f.className = 'line'; if (!line_) { const l = CUR.map(c => [Math.random(), c]).sort((a, b) => a[0] - b[0]).map(x => x[1]), p = l.findIndex(c => K[c[0]][NAME] === 'Potatoes'); l.unshift(...l.splice(p, 1)); line_ = [...l, ...l].map((c, q) => { const b = btn(null, () => light(c[0], c[2]), 'cu'); b.append(el('b', K[c[0]][NAME]), el('span', c[1])); if (q >= l.length) { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); } return b; }); } f.replaceChildren(...line_); f.scrollLeft = x0; if (!calm) raf_ = requestAnimationFrame(roll); return; }
+  const l = row(), k = l.indexOf(at), t = el('div', null, 'nm'), one = el('div', null, 'r1'); f.className = 'on'; t.append(el('b', thing(S.k)[NAME]), el('span', num(k + 1) + ' of ' + num(l.length))); one.append(btn('×', () => go({ v: 'home' }), 'b sq', 'Show every clipping'), t); if (l.length > 1) one.append(btn('‹', () => step(-1), 'b sq', 'Previous one'), btn('›', () => step(1), 'b sq', 'Next one'));
+  const y = btn(null, gather, 'b y'); y.append(web_(), el('span', 'See the connections')); f.replaceChildren(one, y);
 }
-function hint(t) { tip.textContent = t || ''; tip.hidden = !t; }
+let raf_ = 0, last_ = 0;
+function roll(t) { const f = $('foot'); if (!f.classList.contains('line') || S.v !== 'home') return; const dt = Math.min(60, t - (last_ || t)); last_ = t; if (t > idle) { x0 += dt * .021; const half = f.scrollWidth / 2; if (x0 >= half) x0 -= half; f.scrollLeft = x0; } else x0 = f.scrollLeft; raf_ = requestAnimationFrame(roll); }
+for (const e of ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'focusin', 'pointerenter']) $('foot').addEventListener(e, () => { idle = performance.now() + (e === 'pointerenter' ? 4000 : 9000); }, { passive: true });
+function gather() { // the lit clippings draw together, and the web opens where they meet
+  const k = S.k; if (anim || k == null) return; if (calm) return void follow(k); const l = row().map(i => [i, cur[i].slice()]), cx = W / 2, cy = H * .3, t0 = performance.now(); hint(''); anim = 1; grip.hidden = true; o.clearRect(0, 0, over.width, over.height); const keep_ = lit;
+  const f = t => { const q = Math.min(1, (t - t0) / 520), e = q * q * (3 - 2 * q); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(off[1], 0, 0); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.fillStyle = 'rgba(16,22,26,' + e * .9 + ')'; g.fillRect(0, 0, W, H); l.forEach(([i, a]) => { cur[i] = [a[0] + (cx - a[2] / 2 - a[0]) * e, a[1] + (cy - a[3] / 2 - a[1]) * e, a[2], a[3]]; }); lit = keep_; shine(g); if (q < 1) requestAnimationFrame(f); else { l.forEach(([i, a]) => { cur[i] = a; }); anim = 0; follow(k); } }; requestAnimationFrame(f);
+}
+function hint(t) { tip.textContent = t || ''; tip.hidden = !t; tip.classList.toggle('up', !!eye && eye.y > H * .4); } // never under the handle
 function home() {
-  clearTimeout(rest); const t = thing(S.k); lit = t ? new Set(t[IDS]) : null; held = !!lit; mouse = null; if (lit && !lit.has(at)) at = row()[0]; size(); if (at >= 0) eye = cur.length ? mid(at) : null; foot(); show(); glass();
-  if (t) hint(t[KIND] === 's' ? t[ABOUT] : ''); else if (touched) hint('');
+  clearTimeout(rest); const t = thing(S.k); lit = t ? new Set(t[IDS]) : null; held = !!lit; mouse = null; if (lit && !lit.has(at)) at = (curio(S.k) || [])[2] ?? row()[0]; halo = null; foot(); size(); if (at >= 0) eye = cur.length ? mid(at) : null; show(); glass();
+  if (t) { const o_ = curio(S.k); hint(S.v === 'clip' ? '' : t[KIND] === 's' ? t[ABOUT] : o_ && o_[2] === at ? o_[1] : ''); } else if (touched) hint('');
   if (at < 0) begin();
 }
 /* On arrival the glass moves by itself for a while, so nobody has to be told what it does. Any touch stops it. */
 let tour = 0;
 function begin() {
-  if (!cur.length) size(true); if (!cur.length) return void setTimeout(() => { if (S.v === 'home' && at < 0) begin(); }, 150);
+  if (!cur.length) size(true); if (!cur.length) return void setTimeout(() => { if (under_(S) === 'home' && at < 0) begin(); }, 150);
+  const l = []; K.forEach(k => { if (k[KIND] === 's') l.push(...k[IDS]); }); const next = () => l[Math.random() * l.length | 0]; at = next(); eye = mid(at); show(); glass();
   hint((TOUCH ? 'Slide the handle. Stop anywhere to read.' : 'Move over the wall to read. Click to hold, click again to open.') + ' The papers use racist language and describe violence.');
-  const l = []; K.forEach(k => { if (k[KIND] === 's') l.push(...k[IDS]); }); const next = () => l[Math.random() * l.length | 0]; at = next(); eye = mid(at); show(); glass(); if (calm) return; let hops = 0;
+  if (calm) return; let hops = 0;
   const hop = () => { if (touched || S.v !== 'home' || S.k != null || anim || hops++ > 7) return; const a = { ...eye }, i = next(), b = mid(i), t0 = performance.now(); drag = null;
     const go_ = t => { if (touched || S.v !== 'home' || S.k != null) return; const q = Math.min(1, (t - t0) / 1700), e = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2; eye = { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e }; if (q < 1) { const j = under(eye.x, eye.y); if (j >= 0) readAt(j, true); drift(); tour = requestAnimationFrame(go_); } else { at = i; show(); glass(); tour = setTimeout(hop, 5200); } }; tour = requestAnimationFrame(go_); }; tour = setTimeout(hop, 4200);
 }
@@ -217,8 +238,10 @@ cv.onkeydown = e => { awake(); const d = { ArrowRight: 1, ArrowDown: 1, ArrowLef
 /* the search page: the stories, and everything there is to follow. Choosing one lights it up on the wall. */
 let index = 't';
 function below() {
-  const m = $('more'); m.replaceChildren(el('h2', 'Stories'), el('p', 'Short trails through the clippings, in date order.'));
+  const m = $('more'); m.replaceChildren(el('h2', 'Stories'), el('p', 'Short trails through the clippings.'));
   const g = el('div', null, 'cards'); K.forEach((k, j) => { if (k[KIND] !== 's') return; const b = btn(null, () => light(j)); b.append(el('b', k[NAME]), el('span', k[ABOUT]), el('small', many(k[IDS].length, 'clipping'))); g.append(b); }); m.append(g);
+  const cl = el('div', null, 'cloud'), odd = K.map((k, j) => j).filter(j => K[j][KIND] === 't' && (K[j][FRONT] || curio(j))).map(j => [Math.random(), j]).sort((a, b) => a[0] - b[0]).map(x => x[1]); odd.forEach(j => { const b = btn(K[j][NAME], () => light(j)); b.style.fontSize = (17 + Math.min(24, Math.sqrt(spread[j]) * 3.4)).toFixed(1) + 'px'; if (curio(j)) b.className = 'c'; b.setAttribute('aria-label', K[j][NAME] + ', ' + many(K[j][IDS].length, 'clipping')); cl.append(b); });
+  m.prepend(el('h2', 'Odd things'), el('p', 'Ordinary words that turn up in terrible places. The bigger the word, the more clippings.'), cl);
   m.append(el('h2', 'Everything you can follow')); const seg = el('div', null, 'seg'), box = el('div'); m.append(seg, box);
   const put = () => {
     [...seg.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.k === index)); box.replaceChildren(); const L = K.map((k, j) => j).filter(j => K[j][KIND] === index || index === 'p' && K[j][KIND] === 'i');
@@ -261,10 +284,10 @@ const net = $('net'), svg = net.querySelector('svg');
 function web(was) {
   const k = S.k, same = lastWeb === k; if (!same) page = 0; lastWeb = k; say();
   const W = net.clientWidth, H_ = net.clientHeight; if (same && W === NW && H_ === NH && nodes.length && !web.again) return mark(); web.again = false; NW = W; NH = H_;
-  const want = NW < 520 ? (NH < 150 ? 2 : NH < 200 ? 4 : NH < 250 ? 5 : NH < 300 ? 7 : 8) : NH < 190 ? 5 : NH < 260 ? 7 : NH < 420 ? 10 : NH < 640 ? 13 : 15; let [l, left] = choice(k, want, page); if (S.j != null && !l.some(x => x.j === S.j)) { const x = around(k).find(x => x.j === S.j); if (x) l[l.length - 1] = x; }
+  const want = NW < 520 ? (NH < 150 ? 2 : NH < 200 ? 4 : NH < 230 ? 4 : NH < 275 ? 6 : 8) : NH < 190 ? 5 : NH < 260 ? 7 : NH < 420 ? 10 : NH < 640 ? 13 : 15; let [l, left] = choice(k, want, page); if (S.j != null && !l.some(x => x.j === S.j)) { const x = around(k).find(x => x.j === S.j); if (x) l[l.length - 1] = x; }
   const old = new Map(nodes.filter(q => !q.out).map(q => [q.k, q])), t = thing(k), start = old.get(k) || { x: NW / 2, y: NH / 2 }, next = [];
   const add = (k_, x, mid) => { let q = old.get(k_); if (q) old.delete(k_); else { q = { k: k_, x: start.x, y: start.y, a: 0, e: btn(null, null, 'node'), l: document.createElementNS('http://www.w3.org/2000/svg', 'line') }; svg.append(q.l); net.append(q.e); }
-    const z = thing(k_); q.mid = mid; q.gone = false; q.e.style.display = ''; q.n = x ? x.n : 0; q.out = false; q.e.className = 'node' + (mid ? ' mid' : '') + (q.a ? '' : ' new'); q.e.replaceChildren(el('b', z[NAME])); const sub = mid ? '' : { t: '', s: 'story', q: '', i: z[ABOUT] }[z[KIND]] ?? z[ABOUT].split(',')[0]; if (sub) q.e.append(el('small', sub)); q.e.onclick = () => mid ? (S.v === 'clip' ? go({ v: 'web', k: S.k, path: S.path }) : S.j != null ? go({ v: 'web', k: S.k, j: null, path: S.path }, true) : 0) : S.v === 'web' && S.j === k_ ? follow(k_, S) : go({ v: 'web', k: S.k, j: k_, path: S.path }, S.v === 'web'); q.e.setAttribute('aria-label', z[NAME] + (sub ? ', ' + sub : '') + (mid ? ', in the middle' : ', ' + many(q.n, 'clipping') + ' in common')); next.push(q); return q; };
+    const z = thing(k_); q.mid = mid; q.gone = false; q.e.style.display = ''; q.n = x ? x.n : 0; q.out = false; q.e.className = 'node' + (mid ? ' mid' : '') + (q.a ? '' : ' new'); q.e.replaceChildren(el('b', z[NAME])); const sub = mid ? '' : { t: '', s: 'story', q: '', i: z[ABOUT] }[z[KIND]] ?? z[ABOUT].split(',')[0]; if (sub) q.e.append(el('small', sub)); q.e.onclick = () => mid ? (S.j != null ? go({ v: 'web', k: S.k, j: null, path: S.path }, true) : 0) : S.j === k_ ? follow(k_, S) : go({ v: 'web', k: S.k, j: k_, path: S.path }, true); q.e.setAttribute('aria-label', z[NAME] + (sub ? ', ' + sub : '') + (mid ? ', in the middle' : ', ' + many(q.n, 'clipping') + ' in common')); next.push(q); return q; };
   const mid = add(k, null, true); l.forEach(x => add(x.j, x));
   old.forEach(q => { q.out = true; const dx = q.x - NW / 2, dy = q.y - NH / 2, m = Math.hypot(dx, dy) || 1; q.tx = q.x + dx / m * 120; q.ty = q.y + dy / m * 120; }); nodes = [...next, ...[...old.values()]];
   const more = $('turn') || net.appendChild(btn('', () => { page = left_ > 0 ? page + 1 : 0; web.again = true; if (S.j != null) go({ v: 'web', k: S.k, j: null, path: S.path }, true); else web({}); }, 'turn')); more.id = 'turn'; left_ = left; more.hidden = !left && !page; if (!$('onwall')) { const w_ = btn('Show on the wall', () => go({ v: 'home', k: S.k }), 'turn left'); w_.id = 'onwall'; net.append(w_); } more.textContent = left ? 'Show others' : 'Back to the first';
@@ -292,8 +315,8 @@ function settle(mid, nb) { // on an oval, then nudged apart until none touch
 function mark() { nodes.forEach(q => { const on = !q.mid && q.k === S.j && !q.out; q.e.classList.toggle('on', on); q.e.classList.toggle('dim', S.j != null && !on && !q.mid); q.l.setAttribute('class', on ? 'on' : S.j != null ? 'dim' : ''); q.l.style.strokeWidth = 1 + Math.min(7, q.n * .8); if (!q.mid) q.e.setAttribute('aria-pressed', on); }); }
 const both = () => { const k = thing(S.k)[IDS]; if (S.j == null) return k; const o = new Set(thing(S.j)[IDS]); return k.filter(i => o.has(i)); };
 function say() {
-  const s = $('say'), t = thing(S.k), ids = t[IDS]; s.replaceChildren(); if (S.v === 'clip') { s.append(el('p', 'Select anything here to see which clippings it shares with ' + t[NAME] + '.')); return; } const p = el('p');
-  if (S.j != null) { const o = thing(S.j), c = both().length; p.append(el('mark', t[NAME]), ' and ', el('mark', o[NAME], 'two'), c === 1 ? ' are both in this clipping.' : ' are both in these ' + num(c) + ' clippings.'); const d = el('div', null, 'act'); d.append(btn('Follow ' + o[NAME], () => follow(S.j, S), 'b f'), btn('All ' + num(ids.length), () => go({ v: 'web', k: S.k, j: null, path: S.path }, true), 'b')); s.append(p, d); return; }
+  const s = $('say'), t = thing(S.k), ids = t[IDS]; s.replaceChildren(); const p = el('p');
+  if (S.j != null) { const o = thing(S.j), c = both().length; p.append(el('mark', t[NAME]), ' and ', el('mark', o[NAME], 'two'), c === 1 ? ' are both in this clipping.' : ' are both in these ' + num(c) + ' clippings.'); const d = el('div', null, 'act'); d.append(btn('Go to ' + o[NAME], () => follow(S.j, S), 'b f'), btn('All ' + num(ids.length), () => go({ v: 'web', k: S.k, j: null, path: S.path }, true), 'b')); s.append(p, d); return; }
   const y0 = C[ids[0]][1].slice(0, 4), y1 = C[ids[ids.length - 1]][1].slice(0, 4), cases = new Set(ids.flatMap(i => C[i][4])).size;
   p.append(el('mark', t[NAME]), t[KIND] === 's' ? '. ' + t[ABOUT] + ' ' : t[KIND] === 'c' ? ', ' + t[ABOUT] + '. ' : ': ', many(ids.length, 'clipping') + (t[KIND] !== 'c' && t[KIND] !== 's' && cases > 1 ? ' about ' + num(cases) + ' people executed' : '') + (ids.length === 1 && t[KIND] === 'c' ? '' : y0 === y1 ? ', ' + y0 : ', ' + y0 + ' to ' + y1) + '.'); s.append(p);
   if (t[NAME] === 'The traveling rope') { const d = el('div', null, 'act'); d.append(btn('Map of the ropes', ropes, 'b')); s.append(d); } else s.append(el('p', 'A line means they share a clipping. A thicker line, more clippings. Select one to see them.', 'how'));
@@ -348,23 +371,26 @@ function list(more) {
 
 /* one clipping. The thing you are following is marked on the scan. Everything else you could follow is underlined. */
 const worth = k => spread[k] * ({ t: .3, s: .2, c: .6 }[K[k][KIND]] || 3);
+function lower(e) { // drag the heading down to put the clipping away
+  let y0 = null, d = 0; const box = $('paper'); e.addEventListener('pointerdown', x => { if (x.target.closest('button')) return; y0 = x.clientY; d = 0; try { e.setPointerCapture(x.pointerId); } catch (_) {} }); e.addEventListener('pointermove', x => { if (y0 == null) return; d = Math.max(0, x.clientY - y0); box.style.transform = 'translateY(' + d + 'px)'; });
+  for (const u of ['pointerup', 'pointercancel']) e.addEventListener(u, () => { if (y0 == null) return; y0 = null; box.style.transform = ''; if (d > 80) close(); });
+}
 let asType = false, turn = 0;
 function links(i) { // every mention in the clipping, none overlapping, the ones being followed first
   const m = MK[i], l = []; for (let q = 0; q < m.length; q += 3) if (K[m[q + 2]][KIND] !== 's' || m[q + 2] === S.k) l.push([m[q], m[q + 1], m[q + 2]]); if (typeof S.k === 'string') mentions(i, S.k).forEach(x => l.push([...x, S.k])); const rank = x => x[2] === S.k ? 0 : x[2] === S.j ? 1 : 2;
   const out = []; l.sort((a, b) => rank(a) - rank(b) || b[1] - a[1] || spread[a[2]] - spread[b[2]]).forEach(x => { if (!out.some(o => x[0] < o[0] + o[1] && o[0] < x[0] + x[1])) out.push(x); }); return out.sort((a, b) => a[0] - b[0]);
 }
 function paper(was) {
-  $('paper').classList.toggle('fall', !!was && was.v === 'home');
-  const i = S.i, c = C[i], box = $('paper'), my = ++turn, ids = S.k != null ? both() : null, at = ids ? ids.indexOf(i) : -1; box.replaceChildren();
-  const hd = el('div', null, 'ph'), tx = el('div'), w = personOf(c); tx.append(el('h2', w.length ? who(c) : c[2]), el('p', (w.length ? c[2] + ', ' : '') + date(c[1]) + (c[3] ? ', page\u00a0' + c[3] : ''))); if (w.length === 1) tx.lastChild.append(el('span', w[0][ABOUT][0].toUpperCase() + w[0][ABOUT].slice(1))); hd.append(tx);
-  const sg = el('div', null, 'seg two'); [['Newspaper', false], ['Plain text', true]].forEach(([t, v]) => { const b = btn(t, () => { asType = v; paper(); }); b.setAttribute('aria-pressed', asType === v); sg.append(b); });
-  const nv = el('div', null, 'nv'); if (ids && ids.length > 1 && at >= 0) { const to = d => () => go({ ...S, i: ids[(at + d + ids.length) % ids.length] }, true); nv.append(btn('‹', to(-1), 'b', 'Previous clipping'), el('span', num(at + 1) + ' of ' + num(ids.length)), btn('›', to(1), 'b', 'Next clipping')); }
-  const tools = el('div', null, 'pt'); tools.append(sg, nv); const sc = el('div', null, 'sc'); box.append(hd, tools, sc);
-  const L = links(i), main = L.find(x => x[2] === S.k) || L.find(x => x[2] === S.j), next = k => k === S.k ? 0 : follow(k, S.k != null ? S : null);
+  const i = S.i, c = C[i], box = $('paper'), my = ++turn, ids = S.k != null ? both() : null, k_ = ids ? ids.indexOf(i) : -1, fresh = was && was.v !== 'clip'; box.replaceChildren(); box.classList.toggle('rise', !!fresh); box.scrollTop = 0;
+  const hd = el('div', null, 'ph'), tx = el('div'), w = personOf(c); tx.append(el('h2', w.length ? who(c) : c[2]), el('p', (w.length ? c[2] + ', ' : '') + date(c[1]) + (c[3] ? ', page\u00a0' + c[3] : ''))); if (w.length === 1) tx.lastChild.append(el('span', w[0][ABOUT][0].toUpperCase() + w[0][ABOUT].slice(1))); hd.append(tx, btn('×', close, 'x', 'Close')); lower(hd);
+  const sg = el('div', null, 'tabs'); sg.setAttribute('role', 'tablist'); [['Newspaper', false], ['Transcription', true]].forEach(([t, v]) => { const b = btn(t, () => { asType = v; paper(); }); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', asType === v); sg.append(b); });
+  const sc = el('div', null, 'sc'), nv = el('div', null, 'nv'), shutter = btn('Close', close, 'pill'); if (ids && ids.length > 1 && k_ >= 0) { const to = d => () => go({ ...S, i: ids[(k_ + d + ids.length) % ids.length] }, true); nv.append(btn('‹', to(-1), 'b sq', 'Previous clipping'), el('span', num(k_ + 1) + ' of ' + num(ids.length)), btn('›', to(1), 'b sq', 'Next clipping')); } nv.append(shutter);
+  box.append(hd, sg, sc); if (fresh) shutter.focus({ preventScroll: true });
+  const L = links(i), main = L.find(x => x[2] === S.k) || L.find(x => x[2] === S.j), next = k => k === S.k ? 0 : S.base === 'web' ? follow(k, S) : light(k); // on the wall a word lights up, in the web it goes to the middle
   if (asType) { const p = el('p', null, 'type'), t = TX[i]; let q = 0; for (const [a, len, k] of L) { p.append(t.slice(q, a)); const s = t.slice(a, a + len); if (k === S.k || k === S.j) p.append(el('mark', s, k === S.j ? 'two' : '')); else { const b = el('a', s); b.href = '#follow=' + K[k].slug; b.onclick = e => { e.preventDefault(); next(k); }; b.title = K[k][NAME]; p.append(b); } q = a + len; } p.append(t.slice(q)); sc.append(p); const m = p.querySelector('mark'); if (m) requestAnimationFrame(() => sc.scrollTop = Math.max(0, m.offsetTop - sc.clientHeight * .35)); }
   else scan(i, sc, L, main, next, my);
-  const ft = el('div', null, 'ft'), have = [...new Set(L.map(x => x[2]).concat(of[i]))].filter(k => k !== S.k && k !== S.j && typeof k === 'number' && spread[k] > 1).sort((a, b) => worth(a) - worth(b)); const row = el('div', null, 'row'); if (have.length) { row.append(el('span', 'Follow next')); have.slice(0, 14).forEach(k => row.append(btn(K[k][NAME], () => next(k), 'chip'))); ft.append(row); } box.append(ft);
-  const end = el('div', null, 'end'), same = c[9] >= 0 ? C.map((x, q) => q).filter(q => q !== i && C[q][9] === c[9]) : []; if (same.length) { const p = el('p', 'The same report also ran in '); same.slice(0, 8).forEach((q, z) => { if (z) p.append(z === same.length - 1 ? ' and ' : ', '); p.append(btn('the ' + C[q][2].replace(/^The /, '') + ', ' + date(C[q][1]), () => go({ ...S, i: q }), 'in')); }); p.append('.'); end.append(p); } const a = el('a', 'See the source and the case file'); a.href = 'index.html#news-' + c[0]; end.append(a); sc.append(end);
+  const ft = el('div', null, 'ft'), have = [...new Set(L.map(x => x[2]).concat(of[i]))].filter(k => k !== S.k && k !== S.j && typeof k === 'number' && spread[k] > 1).sort((a, b) => worth(a) - worth(b)); const row = el('div', null, 'row'); if (have.length) { row.append(el('span', 'Also here')); have.slice(0, 14).forEach(k => row.append(btn(K[k][NAME], () => next(k), 'chip'))); ft.append(row); } ft.append(nv); box.append(ft);
+  const end = el('div', null, 'end'), same = c[9] >= 0 ? C.map((x, q) => q).filter(q => q !== i && C[q][9] === c[9]) : []; if (same.length) { const p = el('p', 'The same report also ran in '); same.slice(0, 8).forEach((q, z) => { if (z) p.append(z === same.length - 1 ? ' and ' : ', '); p.append(btn('the ' + C[q][2].replace(/^The /, '') + ', ' + date(C[q][1]), () => go({ ...S, i: q, k: S.k != null && thing(S.k)[IDS].includes(q) ? S.k : null, j: null }, true), 'in')); }); p.append('.'); end.append(p); } const a = el('a', 'See the source and the case file'); a.href = 'index.html#news-' + c[0]; end.append(a); sc.append(end);
 }
 async function scan(i, sc, L, main, next, my) {
   const c = C[i], hold = el('div', null, 'scan'), wait = el('p', 'Loading the scan…', 'wait'); sc.prepend(hold); hold.append(wait); const p = await where(i); if (my !== turn) return; const W = sc.clientWidth - 24;
@@ -372,12 +398,12 @@ async function scan(i, sc, L, main, next, my) {
   const small = p ? Math.max(1, Math.min(20, (wide() ? 13 : 11.5) / (Math.max(p.line, 1.5) / 1000 * W))) : 1, cap = p ? Math.max(p.size[0] / 1.1, 360) : 9e9, wpx = Math.min(W * small, Math.max(cap, Math.min(W, cap))); hold.style.width = wpx + 'px'; wait.remove(); const parts = [];
   c[8].forEach((f, q) => { const d = el('div', null, 'part'), m = el('img'); m.alt = q ? 'The clipping, continued' : 'Scan of the clipping'; if (p) d.style.aspectRatio = '1/' + p.tall[q]; m.onload = () => d.classList.add('ok'); SRC.scan(i, f).then(s => { m.src = s; }); d.append(m); hold.append(d); parts.push(d); }); if (!p) return; let aim = null;
   for (const [a, len, k] of L) { const f = token(TX[i], a), z = token(TX[i], a + len - 1); let R = null; const rs = []; for (let w = f; w <= z; w++) { const b = p.word.get(w); if (!b) continue; if (R && R[0] === b[0] && R[2] === b[2] && b[1] > R[1]) R[3] = b[1] + b[3] - R[1]; else { R = b.slice(); rs.push(R); } }
-    for (const [q, x, y, w, h] of rs) { const on = k === S.k || k === S.j, T = p.tall[q] * 1000, e = on ? el('i', null, 'hl' + (k === S.j ? ' two' : '')) : btn(null, () => next(k), 'ln', 'Follow ' + K[k][NAME]); if (!on) { e.title = K[k][NAME]; e.tabIndex = -1; } e.style.cssText = 'left:' + (x - 3) / 10 + '%;top:' + (y - h * .14) / T * 100 + '%;width:' + (w + 6) / 10 + '%;height:' + h * 1.28 / T * 100 + '%'; parts[q].append(e); if (on && (!aim || k === S.k && aim.classList.contains('two'))) aim = e; } }
+    for (const [q, x, y, w, h] of rs) { const on = k === S.k || k === S.j, T = p.tall[q] * 1000, e = on ? el('i', null, 'hl' + (k === S.j ? ' two' : '')) : btn(null, () => next(k), 'ln', K[k][NAME]); if (!on) { e.title = K[k][NAME]; e.tabIndex = -1; } e.style.cssText = 'left:' + (x - 3) / 10 + '%;top:' + (y - h * .14) / T * 100 + '%;width:' + (w + 6) / 10 + '%;height:' + h * 1.28 / T * 100 + '%'; parts[q].append(e); if (on && (!aim || k === S.k && aim.classList.contains('two'))) aim = e; } }
   if (aim) { const z = () => { const r = aim.getBoundingClientRect(), s = sc.getBoundingClientRect(); sc.scrollTop += r.top - s.top - sc.clientHeight * .38; sc.scrollLeft += r.left + r.width / 2 - s.left - sc.clientWidth / 2; }; requestAnimationFrame(z); aim.classList.add('ping'); } else if (S.k != null && main == null) hold.before(el('p', 'This clipping is about ' + thing(S.k)[NAME] + ', but the name is missing or spelled another way.', 'nb'));
   else if (main && !aim) { // too faint to mark: go to the nearest word that could be read
     const f = token(TX[i], main[0]); let b = null; for (let d = 1; d < 60 && !b; d++) b = p.word.get(f - d) || p.word.get(f + d);
     if (b) { const T = p.tall[b[0]] * 1000, e = el('i', null, 'by'); e.style.cssText = 'left:' + Math.max(0, b[1] + b[3] / 2 - p.line * 10) / 10 + '%;top:' + (b[2] - b[4] * 2.5) / T * 100 + '%;width:' + Math.min(100, p.line * 2) + '%;height:' + b[4] * 6 / T * 100 + '%'; parts[b[0]].append(e); requestAnimationFrame(() => { const r = e.getBoundingClientRect(), s = sc.getBoundingClientRect(); sc.scrollTop += r.top - s.top - sc.clientHeight * .3; sc.scrollLeft += r.left + r.width / 2 - s.left - sc.clientWidth / 2; }); }
-    hold.before(el('p', (b ? 'The print is hard to read here. The words are close to the dashed box.' : 'The print is too faint to mark.') + ' “Plain text” shows them clearly.', 'nb stay'));
+    hold.before(el('p', (b ? 'The print is hard to read here. The words are close to the dashed box.' : 'The print is too faint to mark.') + ' “Transcription” shows them clearly.', 'nb stay'));
   }
 }
 
@@ -394,8 +420,8 @@ function ropes() {
   }; map(null);
   D.ropes.forEach(([t, l, note], ri) => { const b = el('div', null, 'rp'), h = el('h3'), tb = btn(t, () => { panel.querySelectorAll('h3 button').forEach(z => z.setAttribute('aria-pressed', z === tb)); map(ri); }), row = el('div'); h.append(tb); b.append(h); l.forEach(([k, y, q]) => { const z = btn(K[k][NAME], () => follow(k, S)); z.append(el('small', y + (q ? ', probably' : ''))); row.append(z); }); b.append(row); if (note) b.append(el('p', note)); panel.append(b); }); panel.hidden = false; panel.scrollTop = 0; x.focus({ preventScroll: true });
 }
-addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) panel.querySelector('.x').click(); else if (e.key === 'Escape' && S.v === 'clip') back(); else if (S.v === 'clip' && !/INPUT/.test(e.target.tagName) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const b = $('paper').querySelectorAll('.nv button'); if (b.length) b[e.key === 'ArrowLeft' ? 0 : 1].click(); } });
-let rz, lw = innerWidth; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const w = lw !== innerWidth; lw = innerWidth; if (S.v === 'home') { size(true); foot(); show(); } else if (w) { nodes.forEach(q => { q.e.remove(); q.l.remove(); }); nodes = []; render({}); } else if (!$('web').hidden) { web.again = true; web({}); } }, 160); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) panel.querySelector('.x').click(); else if (e.key === 'Escape' && S.v === 'clip') close(); else if (S.v === 'clip' && !/INPUT/.test(e.target.tagName) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const b = $('paper').querySelectorAll('.nv button'); if (b.length) b[e.key === 'ArrowLeft' ? 0 : 1].click(); } });
+let rz, lw = innerWidth; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const w = lw !== innerWidth; lw = innerWidth; if (under_(S) === 'home') { foot(); size(true); show(); } else if (w) { nodes.forEach(q => { q.e.remove(); q.l.remove(); }); nodes = []; lastWeb = null; render({}); } else if (!$('web').hidden) { web.again = true; web({}); } }, 160); });
 document.fonts.ready.then(arrive);
 text().catch(() => 0);
 })();

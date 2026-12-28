@@ -106,6 +106,12 @@
    "front": true
   },
   {
+   "name": "A mirror",
+   "group": "What they wore",
+   "find": "mirrors?|looking[- ]glass",
+   "front": true
+  },
+  {
    "name": "Neckties",
    "group": "What they wore",
    "find": "neckties?|cravats?|(?:bow|black|white) tie",
@@ -631,7 +637,7 @@
   {
    "name": "The wagon home",
    "group": "The body",
-   "find": "(?:in|with) (?:a|his|an|the) (?:\\w+ )?wagon",
+   "find": "(?:in|with) (?:a|his|an|the) (?:\\w+ )?wagon|empty wagon",
    "front": true
   },
   {
