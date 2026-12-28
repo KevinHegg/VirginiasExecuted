@@ -759,6 +759,14 @@
    854
   ]
  },
+ "clips/audit-13-1.jpg": {
+  "article": "A0833",
+  "page": "Library of Congress sn86053573/1882-08-05/ed-1/?sp=1",
+  "width": [
+   355,
+   656
+  ]
+ },
  "clips/audit-45-1.jpg": {
   "article": "A0106",
   "page": "Library of Congress sn85038614/1902-02-25/ed-1/?sp=5",
@@ -903,6 +911,14 @@
    580
   ]
  },
+ "clips/press-a0858-827377836.jpg": {
+  "article": "A0858",
+  "page": "Library of Congress sn83045389/1915-07-17/ed-1/?sp=10",
+  "width": [
+   366,
+   908
+  ]
+ },
  "clips/press-h0213-46172919.jpg": {
   "article": "H0213",
   "page": "Library of Congress sn85025007/1895-08-24/ed-1/?sp=2",
@@ -933,6 +949,22 @@
   "width": [
    483,
    924
+  ]
+ },
+ "clips/press-h0336-347396563.jpg": {
+  "article": "H0336",
+  "page": "Library of Congress sn85025007/1915-08-20/ed-1/?sp=3",
+  "width": [
+   437,
+   875
+  ]
+ },
+ "clips/press-h0338-347391957.jpg": {
+  "article": "H0338",
+  "page": "Library of Congress sn85025007/1915-07-17/ed-1/?sp=3",
+  "width": [
+   438,
+   877
   ]
  },
  "clips/press-k002a.jpg": {
@@ -1437,6 +1469,14 @@
   "width": [
    275,
    748
+  ]
+ },
+ "clips/recovered-h0292-1.jpg": {
+  "article": "H0292",
+  "page": "Library of Congress sn85038615/1909-01-29/ed-1/?sp=3",
+  "width": [
+   276,
+   749
   ]
  },
  "clips/recovered-h0294-1.jpg": {
