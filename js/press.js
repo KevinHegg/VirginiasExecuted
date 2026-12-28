@@ -252,6 +252,7 @@ window.GTDPress = (function () {
     else if (unchecked(a)) { m.appendChild(el('span', { class: 'badge', text: 'AI transcription, unchecked' })); }
     card.appendChild(m);
     if (fullScan && a.locator) card.appendChild(el('p',{class:'art-meta',text:a.locator.split(' | ').join(' · ')}));
+    if (a.picture) card.appendChild(el('p',{class:'art-meta',text:a.picture}));
     if (a.index_note) card.appendChild(el('p', {class:'art-note',text:a.index_note}));
     if (/Kevin Hegg/.test(a.by) && a.chk!=='kevin') {
       var sourceCredit = /Newspapers\.com clipping/.test(a.by) ? 'Clipping saved by Kevin Hegg.' :

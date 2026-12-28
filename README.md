@@ -602,6 +602,12 @@ the expected linked material. It leaves the original register unchanged.
 
 ### Newspaper scans and transcripts
 
+On December 28, 2026, 192 small pictures (162 articles) were cut again from Library of Congress scans of the same newspaper pages.
+`tools/sharper-scans.json` names the page for each one, and the build adds that page to the article’s sources. File names did not change,
+so some still carry a Newspapers.com number. The transcriptions were not changed. A picture was replaced only when every row of print
+matched the old one and the words read at least as well. Do not replace a clipping with a blacked-out name (A0779, A0915, H0038) from an outside scan.
+Delete the saved word readings (`WALL_OCR_CACHE`) for a picture before running `wall_marks.py` on its replacement.
+
 The 32 text-only passages represented 31 printings. The two passages on Walter
 Harris and Robert Williams come from one Greensville report. The 29 Newspapers.com
 pages and two Virginia Chronicle pages are transcribed through the visible end of

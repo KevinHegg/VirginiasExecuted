@@ -905,6 +905,30 @@ def cite(a, archive, where, scan):
         a[field] = ' | '.join(dict.fromkeys(v for s in [a[field]] + extra for v in s.split(' | ') if v))
 
 
+def sharper_scans(articles):
+    """Name the page each clearer picture was cut from (tools/sharper-scans.json).
+
+    The words were read from the earlier picture of the same article, so its source stays as well."""
+    with open(os.path.join(ROOT, 'tools', 'sharper-scans.json'), encoding='utf-8') as src:
+        scans = json.load(src)
+    used = set()
+    for a in articles:
+        pages = []
+        for path in [a['clip']] + a['clip_more'].split():
+            if path in scans:
+                used.add(path)
+                if scans[path]['page'] not in pages:
+                    pages.append(scans[path]['page'])
+        a['picture'] = ''
+        if pages:
+            for page in pages:
+                cite(a, 'Library of Congress', page, None)
+            whole = all(path in scans for path in [a['clip']] + a['clip_more'].split())
+            a['picture'] = ('Picture' if whole else 'Part of the picture') + ' from the Library of Congress scan of the same page.'
+    if set(scans) - used:
+        raise ValueError('Clearer scans that no article shows: ' + ', '.join(sorted(set(scans) - used)))
+
+
 def attach_lead_readings(articles):
     """Apply the newspaper review only to the original page captures."""
     with open(os.path.join(ROOT, 'tools', 'lead-readings.json'), encoding='utf-8') as f:
@@ -1600,6 +1624,7 @@ def main(path):
     reviewed_clips(articles, ar_rows + full_texts)
     master_texts(articles, full_texts)
     apply_disposition_review(executions, case_review)
+    sharper_scans(articles)
     # Kevin asked on December 24, 2026 to keep parents and other kin named in public records.
     # The "Family research" tab stays private: it holds unproved leads and people who may be living.
     for person in executions:
