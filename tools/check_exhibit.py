@@ -218,8 +218,11 @@ def check(browser, width):
     })""")
     assert page.locator('.chapters small').all_text_contents() == ['Part 1', 'Part 2', 'Part 3']
     assert page.locator('#pattern #life-svg path[data-area]').count() == 133
-    assert page.locator('.nav a[href="#map"]').get_attribute('data-group') == 'Body'
-    assert page.locator('.nav a[href="#executions-by-year"]').get_attribute('data-group') == 'Life'
+    # One menu, made by js/menu.js. Every link in it must lead somewhere.
+    assert page.locator('.m-set', has=page.locator('a[href="#map"]')).locator('h2').text_content() == 'Body'
+    assert page.locator('.m-set', has=page.locator('a[href="#executions-by-year"]')).locator('h2').text_content() == 'Life'
+    assert page.evaluate('''() => [...document.querySelectorAll('.topbar a[href^="#"]')].every(a => document.getElementById(a.hash.slice(1)))''')
+    assert all((ROOT / h.split('#')[0]).exists() for h in page.evaluate('''() => [...document.querySelectorAll('.topbar a')].map(a => a.getAttribute('href'))''') if h[0] != '#')
     assert page.locator('#years i').count() == page.evaluate('GTD.ALL.length')
     slider = page.get_by_role('slider', name='Execution year', exact=True)
     previous_year = page.get_by_role('button', name='Previous year', exact=True)
@@ -415,10 +418,10 @@ def check(browser, width):
       }
       dlg.close();return true;
     }""")
-    assert page.evaluate("""()=>Array.from(new Set(Array.from(document.querySelectorAll('.nav a'),a=>a.dataset.group))).slice(0,4).join()""")=='Life,Body,Dignity,Law'
     if width<500:
         page.click('#here')
-        assert page.locator('.menu-groups button').all_text_contents()[:4]==['Life','Body','Dignity','Law']
+        assert page.locator('.menu-groups button').all_text_contents()==['Life','Body','Dignity','Records','About']
+        assert page.locator('#menu .m-top a').count()==3
         page.keyboard.press('Escape')
     def person(d):
         page.evaluate("d=>GTD.openRecord(GTD.ALL.find(e=>e.id.includes(d)).id)",d)

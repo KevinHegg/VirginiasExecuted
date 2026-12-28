@@ -44,6 +44,7 @@ The pardon cases have a page of their own, `pardon.html`: the candidates, everyo
 | `img/certs/` | Full returns, facing pages and burial details. |
 | `fonts/` | Libre Caslon Display, Source Serif 4, IBM Plex Mono (SIL Open Font License). |
 | `tools/build_data.py` | Rebuilds every data file from the comprehensive master workbook. |
+| `js/menu.js`, `css/menu.css` | The bar and menu on every page. The list of pages and sections is in `js/menu.js` only. Pages keep their old links for readers without JavaScript. |
 | `wall.html`, `js/wall.js`, `css/wall.css` | The wall of clippings. `tools/build_wall.py` makes `data/wall.js`, `data/wall-text.js` and `img/wall/`. Its stories, topics and rope links are in `tools/wall/stories.json`, and the build stops if a quotation does not match its transcript. The names in `tools/wall/names.json` were found by a language model and may be wrong. Link to a story, a clipping or a person with `wall.html#story=hanged-twice`, `#clip=A1221` or `#person=joseph-fife`. |
 | `tools/reviewed-clippings.json` | The scans that belong to each checked article, in reading order. |
 | `tools/retired-clips.json` | Earlier captures removed from `clips/`, each with the article whose better scan replaced it. |
