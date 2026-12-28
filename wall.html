@@ -6,18 +6,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Every newspaper clipping behind Virginia’s Executed. Pick a word, a person or a place and follow it from one clipping to the next.">
+<meta name="description" content="Every newspaper clipping behind Virginia’s Executed. Slide a glass over them, stop to read, and follow a word, a person or a place from one to the next.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/wall.css?v=2028a">
+<link rel="stylesheet" href="css/wall.css?v=2028c">
 </head>
 <body data-v="home">
 <header id="bar"></header>
 <main>
+<p id="live" class="sr" aria-live="polite"></p>
 <section id="home" aria-label="The wall">
-  <div class="lead"><h1>Pick a word. See every clipping that has it.</h1>
-  <form id="find" role="search"><input id="q" type="search" placeholder="Or type a name, a place, a word" aria-label="Find a name, a place or a word" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="hints"><div id="hints" role="listbox" aria-label="Matches" hidden></div></form></div>
-  <div id="stage"><canvas id="wall" role="img" aria-label="All the newspaper clippings, side by side, in date order"></canvas><div id="pins"></div></div>
-  <div class="under"><button id="again" class="b">Other words</button><p>Each small picture is a newspaper clipping, 1866 to 1962. Tap one to read it. The papers use racist language and describe violence.</p></div>
+  <h1 class="sr">Wall of clippings</h1>
+  <div id="read"></div>
+  <div id="stage"><canvas id="wall" tabindex="0" role="application" aria-label="All the newspaper clippings. Arrow keys move the glass, Enter opens the clipping, Escape lets go."></canvas><canvas id="over"></canvas><div id="grip" aria-hidden="true" hidden></div><p id="tip"></p></div>
+  <div id="foot"></div>
+</section>
+<section id="find" aria-label="Search and stories" hidden>
+  <div class="lead"><h1>Look for something</h1>
+  <form id="seek" role="search"><input id="q" type="search" placeholder="A name, a place, a word" aria-label="Find a name, a place or a word" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="hints"><div id="hints" role="listbox" aria-label="Matches" hidden></div></form></div>
   <div id="more"></div>
 </section>
 <section id="web" aria-label="What it connects to" hidden><div id="net"><svg aria-hidden="true"></svg></div><div id="say" aria-live="polite"></div></section>
@@ -26,7 +31,7 @@
 </main>
 <aside id="panel" role="dialog" aria-modal="true" aria-label="The ropes" hidden></aside>
 <noscript><p style="padding:0 16px">The wall needs JavaScript. You can read every article in the <a style="color:inherit" href="index.html#press">newspaper section</a>.</p></noscript>
-<script src="data/wall.js?v=2028a"></script>
-<script src="js/wall.js?v=2028a"></script>
+<script src="data/wall.js?v=2028c"></script>
+<script src="js/wall.js?v=2028c"></script>
 </body>
 </html>
