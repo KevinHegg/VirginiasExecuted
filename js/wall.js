@@ -203,7 +203,7 @@ function say() {
 }
 
 /* the clippings, each as a strip of the newspaper with the word marked, and the sentence in type */
-const token = (t, at) => { let c = 0; for (let q = t.indexOf(' '); q >= 0 && q < at; q = t.indexOf(' ', q + 1)) c++; return c; };
+const token = (t, at) => { let c = 0; for (let q = 0; q < at; q++) if (t[q] === ' ' || t[q] === '—') c++; return c; }; // the same count as split_words in tools/wall_marks.py
 function boxes(i, p, k) { // where a thing is on the scan: [part, left, top, width, height], one for each line it runs over
   const t = TX[i], out = []; if (!p) return out;
   for (const [a, len] of mentions(i, k)) { const f = token(t, a), z = token(t, a + len - 1); let L = null; const one = []; for (let w = f; w <= z; w++) { const b = p.word.get(w); if (!b) continue; if (L && L[0] === b[0] && L[2] === b[2] && b[1] > L[1] && b[1] - L[1] - L[3] < 60) L[3] = b[1] + b[3] - L[1]; else { L = b.slice(); one.push(L); } } if (one.length) { one.at = a; out.push(one); } }

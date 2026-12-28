@@ -11,8 +11,18 @@ from concurrent.futures import ThreadPoolExecutor
 import cv2
 
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-OUT, CACHE = 'data/wall-pos/', os.environ.get('WALL_OCR_CACHE')
+OUT, CACHE, AUDIT = 'data/wall-pos/', os.environ.get('WALL_OCR_CACHE'), None
 bare = lambda w: re.sub(r'[^a-z0-9]', '', w.lower())
+split_words = lambda t: re.split('[ —]', t)       # a dash joins two words in print, as in “Lee—Evidence”
+
+def apart(rows):
+    """The same for words read from a scan, sharing the box between the two by length."""
+    for x, y, w, h, t in rows:
+        at = 0
+        for m in re.finditer(r'[^—–]*?(?:[—–]+|--+|-(?=[A-Z][a-z])|$)', t):
+            if m[0]:
+                yield [round(x + w * at / len(t)), y, max(1, round(w * len(m[0]) / len(t))), h, m[0]]
+            at = m.end()
 
 def look(im, again):
     w = im.shape[1]
@@ -45,12 +55,16 @@ def columns(im):
 
 def ocr(f, again=0):
     """again: 1 to 3 for other settings, on scans that read badly the first time"""
-    saved = not again and CACHE and os.path.join(CACHE, f[6:] + '.tsv')
+    saved = CACHE and os.path.join(CACHE, f[6:] + (f'.{again}' if again else '') + '.tsv')
     if not saved or not os.path.exists(saved):
         im = cv2.imread(f, cv2.IMREAD_GRAYSCALE)
         if im.shape[1] > 2600 and again in (0, 2):
-            return [[x + a, y, w, h, t] for a, b in columns(im) for x, y, w, h, t in look(im[:, a:b], 1 if again else 0)]
-        return look(im, again)
+            rows = [[x + a, y, w, h, t] for a, b in columns(im) for x, y, w, h, t in look(im[:, a:b], 1 if again else 0)]
+        else:
+            rows = look(im, again)
+        if saved:
+            open(saved, 'w').write('\n'.join('\t'.join(map(str, q)) for q in rows))
+        return rows
     return [[*map(int, q[:4]), q[4]] for l in open(saved) if len(q := l.rstrip('\n').split('\t')) == 5]
 
 def line_up(a, b):
@@ -85,9 +99,9 @@ def one(job):
     for k, f in enumerate(files):
         h, w = cv2.imread(f, cv2.IMREAD_GRAYSCALE).shape
         tall.append(round(h / w, 4)); wide.append(w)
-    words = [bare(w) for w in text.split()]
+    words = [bare(w) for w in split_words(text)]
     def read(again=0):
-        W = [(k, *(round(v * 1000 / wide[k]) for v in q[:4]), q[4]) for k, f in enumerate(files) for q in ocr(f, again) if bare(q[4])]
+        W = [(k, *(round(v * 1000 / wide[k]) for v in q[:4]), q[4]) for k, f in enumerate(files) for q in apart(ocr(f, again)) if bare(q[4])]
         return line_up(words, [bare(q[5]) for q in W]), W
     at, W = read()
     for again in (1, 2, 3):
@@ -110,7 +124,10 @@ def one(job):
         if L[2] > usual * 2.6 and len(L[3]) == 3 and L[3][2] < L[2] * 2:       # a box drawn round several lines of print: keep its middle
             L[1] += (L[2] - usual) // 2; L[2] = usual
     json.dump(dict(of=stamp, size=wide, tall=tall, line=usual, at=lines), open(f'{OUT}{name}.json', 'w'), separators=(',', ':'))
-    return len(at), len(text.split())
+    if AUDIT is not None:
+        for i, j in at.items():
+            AUDIT.append((name, i, words[i], bare(W[j][5])))
+    return len(at), sum(map(bool, words))
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
