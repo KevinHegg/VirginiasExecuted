@@ -26,9 +26,10 @@ The files in `data/` are generated. Never edit them by hand. The source is a pri
        node tools/audit_evidence.cjs --check
        python3 tools/build_mob.py INVENTORY.xlsx LYNCHINGS.xlsx
        python3 tools/build_pardon.py
+       python3 tools/wall_marks.py
        python3 tools/build_wall.py
 
-   `build_wall.py` makes the data and pictures for `wall.html`. It needs opencv-python and numpy.
+   The last two make the data for `wall.html`. They need tesseract, opencv-python and numpy. `wall_marks.py` reads only new or changed scans.
    `build_mob.py` needs two private lists (README). Skip it if they have not changed and no executed person was added.
 3. Read the report (`data/build-report.txt`). Tell Kevin what changed in the numbers and list everything new under “To look at”. Fix
    what can be fixed in the sheet, not in `data/`. If the build made up an ID, write it into the sheet.

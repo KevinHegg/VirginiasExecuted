@@ -1,0 +1,718 @@
+{
+ "note": "Things a reader can follow through the clippings. find is a regular expression, matched without regard to case unless it says (?-i:...). front puts it on the opening picture.",
+ "things": [
+  {
+   "name": "Potatoes",
+   "group": "At the table",
+   "find": "potato(?:es)?",
+   "front": true
+  },
+  {
+   "name": "Oysters",
+   "group": "At the table",
+   "find": "oysters?(?! grounds| packers?)(?! schooner)",
+   "front": true
+  },
+  {
+   "name": "Eggs",
+   "group": "At the table",
+   "find": "eggs?"
+  },
+  {
+   "name": "Coffee",
+   "group": "At the table",
+   "find": "(?-i:coffee)",
+   "front": true
+  },
+  {
+   "name": "Chicken",
+   "group": "At the table",
+   "find": "chickens?(?! stealing)"
+  },
+  {
+   "name": "Ham",
+   "group": "At the table",
+   "find": "(?-i:ham)(?! sandwich)|ham sandwich"
+  },
+  {
+   "name": "Cake",
+   "group": "At the table",
+   "find": "cakes?"
+  },
+  {
+   "name": "Pie",
+   "group": "At the table",
+   "find": "(?-i:pies?)(?! joint)"
+  },
+  {
+   "name": "Celery",
+   "group": "At the table",
+   "find": "celery",
+   "front": true
+  },
+  {
+   "name": "An orange",
+   "group": "At the table",
+   "find": "(?:sliced |an )(?-i:orange)|(?-i:orange)(?=, glass)",
+   "front": true
+  },
+  {
+   "name": "Pickles",
+   "group": "At the table",
+   "find": "(?-i:pickles)",
+   "front": true
+  },
+  {
+   "name": "Apples",
+   "group": "At the table",
+   "find": "apples?(?! commission)"
+  },
+  {
+   "name": "Whiskey",
+   "group": "At the table",
+   "find": "whiske?y"
+  },
+  {
+   "name": "Fish",
+   "group": "At the table",
+   "find": "(?:some|fresh|fried|consisting of|eggs,|chicken,) fish"
+  },
+  {
+   "name": "Bread",
+   "group": "At the table",
+   "find": "(?-i:bread)"
+  },
+  {
+   "name": "Last breakfast",
+   "group": "At the table",
+   "find": "(?:hearty|good|last|his|big|substantial|their) breakfast"
+  },
+  {
+   "name": "New shoes",
+   "group": "What they wore",
+   "find": "shoes?(?!shop|maker)(?! leather)",
+   "front": true
+  },
+  {
+   "name": "Slippers",
+   "group": "What they wore",
+   "find": "(?-i:slippers)|SLIPPERS",
+   "front": true
+  },
+  {
+   "name": "White gloves",
+   "group": "What they wore",
+   "find": "gloves?",
+   "front": true
+  },
+  {
+   "name": "Neckties",
+   "group": "What they wore",
+   "find": "neckties?|cravats?|(?:bow|black|white) tie",
+   "front": true
+  },
+  {
+   "name": "An overcoat",
+   "group": "What they wore",
+   "find": "overcoats?"
+  },
+  {
+   "name": "A hat",
+   "group": "What they wore",
+   "find": "(?-i:hats?)"
+  },
+  {
+   "name": "A black suit",
+   "group": "What they wore",
+   "find": "(?:suit of black|black suit|new suit|suit of clothes)[^.,;]{0,12}"
+  },
+  {
+   "name": "Stocking feet",
+   "group": "What they wore",
+   "find": "stocking feet|bare-?foot(?:ed)?|barefeet",
+   "front": true
+  },
+  {
+   "name": "The black cap",
+   "group": "What they wore",
+   "find": "black cap"
+  },
+  {
+   "name": "A handkerchief",
+   "group": "What they wore",
+   "find": "handkerchiefs?",
+   "front": true
+  },
+  {
+   "name": "Hymns",
+   "group": "The last hours",
+   "find": "(?-i:hymns?)|Nearer,? My God"
+  },
+  {
+   "name": "“Jesus, Lover of My Soul”",
+   "group": "The last hours",
+   "find": "Jesus,? lover of my soul",
+   "front": true
+  },
+  {
+   "name": "Songs",
+   "group": "The last hours",
+   "find": "(?-i:songs?)"
+  },
+  {
+   "name": "Baptism",
+   "group": "The last hours",
+   "find": "baptiz(?:ed|ing)|baptism|baptised"
+  },
+  {
+   "name": "A priest",
+   "group": "The last hours",
+   "find": "(?-i:priests?)"
+  },
+  {
+   "name": "A rabbi",
+   "group": "The last hours",
+   "find": "rabbis?"
+  },
+  {
+   "name": "A crucifix",
+   "group": "The last hours",
+   "find": "crucifix",
+   "front": true
+  },
+  {
+   "name": "The Bible",
+   "group": "The last hours",
+   "find": "Bibles?|Testament"
+  },
+  {
+   "name": "Cigars and cigarettes",
+   "group": "The last hours",
+   "find": "cigars?|cigarettes?",
+   "front": true
+  },
+  {
+   "name": "Tobacco",
+   "group": "The last hours",
+   "find": "(?:chew|chewing|twist|plug|load) (?:of )?tobacco"
+  },
+  {
+   "name": "Dreams",
+   "group": "The last hours",
+   "find": "(?-i:dreams?)",
+   "front": true
+  },
+  {
+   "name": "Sleep",
+   "group": "The last hours",
+   "find": "(?:slept|sleep|asleep) (?:soundly|well|until|like|all night|peacefully|as)|(?:sound|soundly) (?:a)?sleep"
+  },
+  {
+   "name": "Letters home",
+   "group": "The last hours",
+   "find": "letters? (?:to|from) (?:his|her) (?:\\w+ )?(?:mother|wife|father|sister|brother|sweetheart|family|parents)",
+   "front": true
+  },
+  {
+   "name": "A poem",
+   "group": "The last hours",
+   "find": "(?:poem|poetry|verses)(?! of scripture)"
+  },
+  {
+   "name": "Tears",
+   "group": "The last hours",
+   "find": "(?:into|in|shed|no|his|with|her) tears|wept|weeping"
+  },
+  {
+   "name": "A smile",
+   "group": "The last hours",
+   "find": "(?-i:smil(?:e|es|ed|ing))"
+  },
+  {
+   "name": "A kiss",
+   "group": "The last hours",
+   "find": "kiss(?:ed|es|ing)?",
+   "front": true
+  },
+  {
+   "name": "Farewell",
+   "group": "The last hours",
+   "find": "(?-i:farewell)"
+  },
+  {
+   "name": "Sunrise",
+   "group": "The last hours",
+   "find": "sunrise",
+   "front": true
+  },
+  {
+   "name": "Sunset",
+   "group": "The last hours",
+   "find": "sunset"
+  },
+  {
+   "name": "Telegrams",
+   "group": "The last hours",
+   "find": "(?-i:telegrams?)",
+   "front": true
+  },
+  {
+   "name": "“I am innocent”",
+   "group": "The last hours",
+   "find": "(?:I am|I’m|he was|was|die|dying|dies|hanging) (?:an )?(?:entirely |perfectly )?innocent\\b|his innocence to the last|protest\\w* (?:of )?(?:his|their) innocence|(?:his|their) innocence|wrong man"
+  },
+  {
+   "name": "Mothers",
+   "group": "Families",
+   "find": "(?:his|her|the|aged|old|poor|heart-?broken) mother(?!-in-law)",
+   "front": true
+  },
+  {
+   "name": "Fathers",
+   "group": "Families",
+   "find": "(?:his|aged|old) father(?!-in-law)"
+  },
+  {
+   "name": "A twin brother",
+   "group": "Families",
+   "find": "twin brothers?|twins",
+   "front": true
+  },
+  {
+   "name": "Sweethearts",
+   "group": "Families",
+   "find": "sweethearts?",
+   "front": true
+  },
+  {
+   "name": "Grandparents",
+   "group": "Families",
+   "find": "grandmothers?|(?-i:grandfathers?)"
+  },
+  {
+   "name": "Babies",
+   "group": "Families",
+   "find": "(?-i:bab(?:y|ies))"
+  },
+  {
+   "name": "Too poor to claim the body",
+   "group": "Families",
+   "find": "(?:unable|not able|no(?:t have)? (?:the )?(?:money|means|funds)|too poor|poverty|raise (?:the )?(?:money|funds)|beg(?:ged|ging) (?:for )?(?:money|funds))[^.]{0,100}(?:bur(?:y|ial)|bod(?:y|ies)|remains)"
+  },
+  {
+   "name": "Born in slavery",
+   "group": "Families",
+   "find": "slaves?\\b(?! code)|slavery|enslaved",
+   "front": true
+  },
+  {
+   "name": "Old Confederates",
+   "group": "Families",
+   "find": "Confederate (?:soldier|veteran|army)s?|old soldier|civil war|veterans?"
+  },
+  {
+   "name": "The rope broke",
+   "group": "At the gallows",
+   "find": "rope (?:broke|parted|snapped|slipped)|noose (?:slipped|broke)|rope[^.]{0,20}(?:broke|snapped)|twice hanged|hanged twice|again hung",
+   "front": true
+  },
+  {
+   "name": "A borrowed rope",
+   "group": "At the gallows",
+   "find": "same rope|rope (?:used )?was (?:borrowed|loaned)|rope[^.]{0,40}(?:borrowed|loaned)|borrowed[^.]{0,20}rope",
+   "front": true
+  },
+  {
+   "name": "The hangman’s knot",
+   "group": "At the gallows",
+   "find": "(?:hangman’s|fatal) (?:\\w+ )?knot|the knot"
+  },
+  {
+   "name": "Tickets",
+   "group": "At the gallows",
+   "find": "tickets?\\b[^.]{0,80}(?:execution|hanging|admi|yard|gallows|witness|sheriff|issued)|(?:execution|hanging|admi\\w+|witness)[^.]{0,60}\\btickets?",
+   "front": true
+  },
+  {
+   "name": "Souvenirs",
+   "group": "At the gallows",
+   "find": "souven\\w+|(?:bits|pieces?) of (?:the )?(?:rope|cord)|relics?",
+   "front": true
+  },
+  {
+   "name": "Photographs",
+   "group": "At the gallows",
+   "find": "photograph(?:s|ed|er|ers|ic)?|camera",
+   "front": true
+  },
+  {
+   "name": "A circus",
+   "group": "At the gallows",
+   "find": "(?-i:circus(?:es)?)|Circus Side Show",
+   "front": true
+  },
+  {
+   "name": "Like a picnic",
+   "group": "At the gallows",
+   "find": "picnic",
+   "front": true
+  },
+  {
+   "name": "A brass band",
+   "group": "At the gallows",
+   "find": "brass band|circus band|steam organ|martial music",
+   "front": true
+  },
+  {
+   "name": "Drums",
+   "group": "At the gallows",
+   "find": "drums?\\b(?! corps)"
+  },
+  {
+   "name": "Bells",
+   "group": "At the gallows",
+   "find": "(?:church|town|city|street-car|fire|jail|clanging|market|the) bells?"
+  },
+  {
+   "name": "Flowers",
+   "group": "At the gallows",
+   "find": "(?-i:flowers?)|FLOWERS",
+   "front": true
+  },
+  {
+   "name": "Silk",
+   "group": "At the gallows",
+   "find": "(?-i:silk)",
+   "front": true
+  },
+  {
+   "name": "Candles",
+   "group": "At the gallows",
+   "find": "candles?|lanterns?",
+   "front": true
+  },
+  {
+   "name": "A tent",
+   "group": "At the gallows",
+   "find": "(?-i:tent)|Side Show Tent"
+  },
+  {
+   "name": "On the rooftops",
+   "group": "At the gallows",
+   "find": "roofs? of|on the roof|house-?tops?|(?:up|in) (?:the )?trees|telegraph poles",
+   "front": true
+  },
+  {
+   "name": "Handcuffs",
+   "group": "At the gallows",
+   "find": "hand-?cuff(?:s|ed)?|shackles?"
+  },
+  {
+   "name": "A crutch",
+   "group": "At the gallows",
+   "find": "crutch(?:es)?",
+   "front": true
+  },
+  {
+   "name": "A stethoscope",
+   "group": "At the gallows",
+   "find": "stethoscope",
+   "front": true
+  },
+  {
+   "name": "Rain",
+   "group": "Weather and light",
+   "find": "(?-i:rain(?:y|ing)?)",
+   "front": true
+  },
+  {
+   "name": "Snow",
+   "group": "Weather and light",
+   "find": "(?-i:snow(?:s|y|ing)?)|snow storm",
+   "front": true
+  },
+  {
+   "name": "Moonlight",
+   "group": "Weather and light",
+   "find": "(?-i:moon(?:light)?)",
+   "front": true
+  },
+  {
+   "name": "Sunshine",
+   "group": "Weather and light",
+   "find": "sunshine"
+  },
+  {
+   "name": "Midnight",
+   "group": "Weather and light",
+   "find": "midnight"
+  },
+  {
+   "name": "Dawn",
+   "group": "Weather and light",
+   "find": "(?-i:dawn)|daybreak"
+  },
+  {
+   "name": "Bloodhounds",
+   "group": "The hunt",
+   "find": "blood-?hounds?|with dogs",
+   "front": true
+  },
+  {
+   "name": "A special train",
+   "group": "The hunt",
+   "find": "special train|spirited away(?! the witnesses)|secretly (?:taken|removed)|under cover of (?:darkness|the military)",
+   "front": true
+  },
+  {
+   "name": "A buggy",
+   "group": "The hunt",
+   "find": "bugg(?:y|ies)",
+   "front": true
+  },
+  {
+   "name": "An automobile",
+   "group": "The hunt",
+   "find": "(?-i:automobiles?)|Automobile"
+  },
+  {
+   "name": "A schooner",
+   "group": "The hunt",
+   "find": "schooners?",
+   "front": true
+  },
+  {
+   "name": "The swamp",
+   "group": "The hunt",
+   "find": "swamps?"
+  },
+  {
+   "name": "A coal mine",
+   "group": "The hunt",
+   "find": "coal (?:mines?|fields?)|the mines"
+  },
+  {
+   "name": "The telephone",
+   "group": "The hunt",
+   "find": "(?-i:telephone(?:d|s)?)"
+  },
+  {
+   "name": "Bayonets",
+   "group": "The hunt",
+   "find": "bayonets?"
+  },
+  {
+   "name": "Soldiers at the jail",
+   "group": "The hunt",
+   "find": "(?:\\b(?:troops|militia|soldiers)\\b|(?:military|artillery|infantry) compan(?:y|ies)|Light Infantry|Monticello Guard|Petersburg Gr[ae]ys|Richmond Blues)[^.]{0,90}\\b(?:jail|prisoner|mob|lynch\\w*|protect)"
+  },
+  {
+   "name": "A squirrel gun",
+   "group": "The hunt",
+   "find": "squirrel gun",
+   "front": true
+  },
+  {
+   "name": "A reward",
+   "group": "The hunt",
+   "find": "(?:\\$[\\d,]+|dollars?|a|the) rewards?|rewards? of"
+  },
+  {
+   "name": "Bloody clothes",
+   "group": "The hunt",
+   "find": "blood[- ]?(?:stained|spattered|y)[^.]{0,14}(?:clothes|clothing|shirt|trousers|coat|pants|hat)|blood on his"
+  },
+  {
+   "name": "An axe",
+   "group": "In evidence",
+   "find": "(?-i:axe?)"
+  },
+  {
+   "name": "A hatchet",
+   "group": "In evidence",
+   "find": "(?-i:hatchet)(?! face)"
+  },
+  {
+   "name": "A razor",
+   "group": "In evidence",
+   "find": "razors?"
+  },
+  {
+   "name": "A red-hot stove",
+   "group": "In evidence",
+   "find": "(?-i:stove)|poker"
+  },
+  {
+   "name": "Poison",
+   "group": "In evidence",
+   "find": "poison(?:ed|ing)?|arsenic|strychnine"
+  },
+  {
+   "name": "A watch",
+   "group": "In evidence",
+   "find": "(?:gold|silver|his|her|the) watch(?= and| was|,| from|\\.)|watch and chain"
+  },
+  {
+   "name": "Gambling",
+   "group": "In evidence",
+   "find": "gambl(?:e|ed|er|ers|ing)|crap game|(?:game of|playing) (?:cards|craps)"
+  },
+  {
+   "name": "A dance",
+   "group": "In evidence",
+   "find": "(?-i:dances?)(?: hall)?|ghost dances"
+  },
+  {
+   "name": "Jealousy",
+   "group": "In evidence",
+   "find": "jealousy|jealous"
+  },
+  {
+   "name": "Barrels",
+   "group": "The body",
+   "find": "(?-i:barrels?)(?! of flour| staves| of full| of beer)|BARREL",
+   "front": true
+  },
+  {
+   "name": "A trunk",
+   "group": "The body",
+   "find": "(?-i:trunks?)(?= |,)",
+   "front": true
+  },
+  {
+   "name": "A pine box",
+   "group": "The body",
+   "find": "pine (?:box|coffin)|rough box|plain (?:pine )?(?:box|coffin)"
+  },
+  {
+   "name": "The pickling vat",
+   "group": "The body",
+   "find": "pickl(?:e|ing)[ -]?(?:vat|tank)|\\bvats?\\b|brine",
+   "front": true
+  },
+  {
+   "name": "Grave robbers",
+   "group": "The body",
+   "find": "body.?snatch\\w*|resurrection(?:ist|er)s?|grave.?robb\\w+|rob(?:bed|bing)? (?:the )?graves?|(?:stealing|stole|stolen)[^.]{0,20}(?:bodies|body|corpses?)|ghouls?",
+   "front": true
+  },
+  {
+   "name": "Sold his own body",
+   "group": "The body",
+   "find": "\\b(?:sold|sell|selling|sale of|bargained)\\b[^.]{0,30}\\b(?:his|their|her|own|my|him her)(?: own)?(?: dead)? (?:bod(?:y|ies)|remains|corpse|carcass)|(?:body|bodies)[^.]{0,30}\\b(?:had )?(?:been )?sold",
+   "front": true
+  },
+  {
+   "name": "Medical students",
+   "group": "The body",
+   "find": "medical students?|(?:the|his) students"
+  },
+  {
+   "name": "Skulls and skeletons",
+   "group": "The body",
+   "find": "skeletons?|skulls?"
+  },
+  {
+   "name": "Tanned skin",
+   "group": "The body",
+   "find": "tann(?:ed|ing|er)[^.]{0,40}(?:skin|hide)|(?:skin|hide)[^.]{0,40}tann(?:ed|ing|er)|human skin",
+   "front": true
+  },
+  {
+   "name": "His brain",
+   "group": "The body",
+   "find": "his brains?|brain of the"
+  },
+  {
+   "name": "Embalming",
+   "group": "The body",
+   "find": "embalm\\w*"
+  },
+  {
+   "name": "The wagon home",
+   "group": "The body",
+   "find": "(?:in|with) (?:a|his|an|the) (?:\\w+ )?wagon",
+   "front": true
+  },
+  {
+   "name": "Potter’s field",
+   "group": "The body",
+   "find": "potter[’']?s[’']? field"
+  },
+  {
+   "name": "An express package",
+   "group": "The body",
+   "find": "by express|express (?:car|company|office|package)"
+  },
+  {
+   "name": "A janitor",
+   "group": "The body",
+   "find": "(?-i:janitors?)"
+  },
+  {
+   "name": "A handsome casket",
+   "group": "The body",
+   "find": "(?:gray|silver|silk|new|handsome|metallic) (?:\\w+ )?casket"
+  },
+  {
+   "name": "“Fiend” and “brute”",
+   "group": "Odd company",
+   "find": "\\b(?:fiend(?:s|ish)?|brutes?|beasts?|burly|ravisher|imp|demon|monster)\\b"
+  },
+  {
+   "name": "A joke",
+   "group": "Odd company",
+   "find": "(?-i:jok(?:e|es|ed|ing))|laughed",
+   "front": true
+  },
+  {
+   "name": "“Remarkable coolness”",
+   "group": "Odd company",
+   "find": "(?:perfectly |very |remarkably )cool\\b|coolness"
+  },
+  {
+   "name": "Leapfrog and baseball",
+   "group": "Odd company",
+   "find": "leap-?frog|game of base-?ball|checkers",
+   "front": true
+  },
+  {
+   "name": "A dog",
+   "group": "Odd company",
+   "find": "(?-i:dogs?)(?= |,|\\.)"
+  },
+  {
+   "name": "A cat",
+   "group": "Odd company",
+   "find": "(?-i:cats?)\\b(?! burglar)",
+   "front": true
+  },
+  {
+   "name": "A mule",
+   "group": "Odd company",
+   "find": "mules?",
+   "front": true
+  },
+  {
+   "name": "A cow",
+   "group": "Odd company",
+   "find": "(?-i:cows?)"
+  },
+  {
+   "name": "Birds",
+   "group": "Odd company",
+   "find": "(?-i:birds?)"
+  },
+  {
+   "name": "The devil",
+   "group": "Odd company",
+   "find": "(?-i:devil)"
+  },
+  {
+   "name": "A fortune teller",
+   "group": "Odd company",
+   "find": "fortune teller|a spell|conjur\\w+|hoodoo",
+   "front": true
+  }
+ ]
+}
