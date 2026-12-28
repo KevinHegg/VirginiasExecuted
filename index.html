@@ -39,15 +39,14 @@
 })();
 </script>
 <link rel="stylesheet" href="css/pardon.css?v=2027a">
+<link rel="stylesheet" href="css/menu.css?v=2027a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the story</a>
 
 <div class="topbar" id="topbar">
   <a class="wordmark" href="#top">Virginia’s Executed</a>
-  <!-- One list drives both menus. Wide screens show it as a row. Narrow screens show a button with the name of the
-       section being read, which opens two rows: the parts (data-group), then the sections of the part chosen.
-       data-label is the longer name used in the two-row menu. data-menu-only links appear only there. -->
+  <!-- js/menu.js draws the bar and the menu on every page. These links are for readers without JavaScript. -->
   <nav class="nav" aria-label="Sections">
     <a href="#pardon" data-group="Life">Case for pardon</a>
     <a href="#pattern" data-group="Life">The life</a>
@@ -75,9 +74,6 @@
     <a href="#sources" data-group="About">Sources</a>
     <a href="next-steps.html" data-group="About">Next steps</a>
   </nav>
-  <button type="button" class="here" id="here" aria-expanded="false" aria-controls="menu"><span class="here-clip"><span class="here-label">Contents</span></span><span class="here-icon" aria-hidden="true"></span></button>
-  <nav class="menu" id="menu" aria-label="Contents" hidden></nav>
-  <span class="progress" aria-hidden="true"></span>
 </div>
 
 <header class="masthead" id="top">
@@ -1381,6 +1377,7 @@
   </nav>
 </dialog>
 
+<script src="js/menu.js?v=2027a"></script>
 <script src="data/va-map.js"></script>
 <script src="data/site-data.js?v=2027d"></script>
 <script src="data/certificates.js?v=2027b"></script>
@@ -1396,7 +1393,7 @@
 <script src="data/due.js?v=2027c"></script>
 <script src="js/due.js?v=2027c"></script>
 <script src="data/pardon.js?v=2027a"></script>
-<script src="js/app.js?v=2027c"></script>
+<script src="js/app.js?v=2027e"></script>
 <script src="js/map.js?v=2027a"></script>
 <script src="js/exhibit.js?v=2027a"></script>
 <script src="js/life-map.js?v=2027a"></script>
