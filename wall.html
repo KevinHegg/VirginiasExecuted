@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wall of clippings · Virginia’s Executed</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Every newspaper clipping behind Virginia’s Executed, on one wall. Follow a name, a place or a story from one paper to the next.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/wall.css?v=2027a">
+</head>
+<body>
+<nav aria-label="Views of the wall"><a class="home" href="index.html" aria-label="Back to Virginia’s Executed">←<span>Virginia’s Executed</span></a><h1>Wall of clippings</h1><div role="tablist" class="tabs"><button role="tab" id="t-wall" aria-controls="wall" data-t="wall" aria-selected="true">The wall</button><button role="tab" id="t-words" aria-controls="words" data-t="words" aria-selected="false" tabindex="-1">Start here</button><button role="tab" id="t-same" aria-controls="same" data-t="same" aria-selected="false" tabindex="-1">One story</button><button role="tab" id="t-names" aria-controls="names" data-t="names" aria-selected="false" tabindex="-1">Names</button></div></nav>
+<section id="wall" role="tabpanel" aria-labelledby="t-wall"><div id="read"></div><p id="live" class="sr" aria-live="polite"></p><div id="stage"><p id="load">Loading the clippings…</p><canvas id="hit" tabindex="0" role="application" aria-label="Wall of newspaper clippings. Arrow keys move, Enter holds a clipping’s connections, Escape clears."></canvas><canvas id="over"></canvas><div id="grip" aria-hidden="true" hidden></div></div>
+<div class="tools"><div class="seg" id="arr" role="group" aria-label="Arrange the clippings"><button data-a="rows" aria-pressed="true">Rows</button><button data-a="years" aria-pressed="false">Years</button><button data-a="map" aria-pressed="false">Map</button><button data-a="cases" aria-pressed="false">Cases</button></div><label class="vw"><span class="sr">Arrange the clippings</span><select id="vw"><option value="rows">In rows</option><option value="years">By year</option><option value="map">On a map</option><option value="cases">By case</option></select></label><form id="find" role="search"><input id="q" type="search" placeholder="Find a word" aria-label="Find a word in the clippings" autocomplete="off" enterkeyhint="search"></form><p id="how"></p><div id="acts"></div></div>
+<div id="net" hidden role="dialog" aria-modal="true" aria-label="Network of these clippings"><div class="nt"><button class="bk" aria-label="Back" hidden>‹</button><b></b><button class="x" aria-label="Close the network">×</button></div><div class="nb"><canvas tabindex="0" aria-label="Network. Arrow keys step through what is linked, Enter moves it to the middle."></canvas></div><div class="nc"></div></div><aside id="panel" hidden role="dialog" aria-modal="true" aria-label="Clipping"></aside></section>
+<section id="words" class="pad" role="tabpanel" aria-labelledby="t-words" hidden></section>
+<section id="same" class="pad" role="tabpanel" aria-labelledby="t-same" hidden><p>One report often ran in several papers. Here the copies are lined up word by word, the way a biologist lines up strands of DNA. Move across the bars to read that spot in every paper.</p><div id="pick"></div><div class="key"><span><i style="background:#d9d3c0"></i>Same word</span><span><i style="background:#e0654e"></i>Different word</span><span><i style="background:#232c31"></i>Left out</span></div><div id="gen"><canvas></canvas></div><div id="lines"></div></section>
+<section id="names" class="pad" role="tabpanel" aria-labelledby="t-names" hidden><p>Each line is one clipping, placed by its date. Select a name to light it up on the wall. A computer picked these out of the transcripts, so some will be wrong.</p><div id="gels"></div></section>
+<noscript><p style="padding:0 16px">The wall needs JavaScript. You can read every article in the <a style="color:inherit" href="index.html#press">newspaper section</a>.</p></noscript>
+<script src="data/wall.js?v=2027a"></script>
+<script src="js/d3-force.min.js"></script>
+<script src="js/wall.js?v=2027a"></script>
+</body>
+</html>

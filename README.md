@@ -8,7 +8,7 @@ are still being checked.
 
 ## December 26 review
 
-The [counts and checks](research/review.md) cover 484 execution records, 177 Board or school classifications, 188 other outcomes and 119 unresolved. For 1880–1948 the corresponding counts are 396, 175, 153 and 68. There are 1,413 newspaper entries, 1,342 distinct readable clippings, 249 death records, 68 CourtListener entries and 236 prison catalog descriptions. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
+The [counts and checks](research/review.md) cover 484 execution records, 177 Board or school classifications, 188 other outcomes and 119 unresolved. For 1880–1948 the corresponding counts are 396, 175, 153 and 68. There are 1,417 newspaper entries, 1,346 distinct readable clippings, 249 death records, 68 CourtListener entries and 236 prison catalog descriptions. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
 
 Run `python tools/build_data.py export.xlsx`, then `python tools/build_due.py export.xlsx`, `node tools/audit_evidence.cjs` and `node tools/audit_evidence.cjs --check`. Work on a draft branch. Push to `main` only when Kevin approves that version. Use a full checkout for new scans. For unchanged scans in a sparse checkout, GTD_CERT_MANIFEST may point to the prior certificates.js from the same revision. This reuses only scan layout metadata and checks paths against source-assets.csv. Superseded newspaper captures are inventoried from that CSV. Check new scans directly.
 
@@ -44,6 +44,7 @@ The pardon cases have a page of their own, `pardon.html`: the candidates, everyo
 | `img/certs/` | Full returns, facing pages and burial details. |
 | `fonts/` | Libre Caslon Display, Source Serif 4, IBM Plex Mono (SIL Open Font License). |
 | `tools/build_data.py` | Rebuilds every data file from the comprehensive master workbook. |
+| `wall.html`, `js/wall.js`, `css/wall.css` | The wall of clippings. `tools/build_wall.py` makes `data/wall.js`, `data/wall-text.js` and `img/wall/`. Its stories, topics and rope links are in `tools/wall/stories.json`, and the build stops if a quotation does not match its transcript. The names in `tools/wall/names.json` were found by a language model and may be wrong. Link to a story, a clipping or a person with `wall.html#story=hanged-twice`, `#clip=A1221` or `#person=joseph-fife`. |
 | `tools/reviewed-clippings.json` | The scans that belong to each checked article, in reading order. |
 | `tools/retired-clips.json` | Earlier captures removed from `clips/`, each with the article whose better scan replaced it. |
 | `tools/check_handoff.py` | Checks a batch of new research before it is added. |

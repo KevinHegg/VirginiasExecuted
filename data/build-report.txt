@@ -6,10 +6,10 @@ THE NUMBERS ON THE SITE
   other disposition                 153
   unknown                            68
   all records, every year           484
-  newspaper catalog rows           1413
+  newspaper catalog rows           1417   (was 1413)
 
 WHAT CHANGED SINCE THE LAST BUILD
-  Nothing that changes a number.
+  new articles: 4 (Claude: 4)
 
 TO LOOK AT
   excluded by master:
@@ -77,7 +77,7 @@ TO LOOK AT
 
 FULL REGISTER AND EVIDENCE
   Board or school 177, other 188, unresolved 119
-  Distinct clippings 1342, catalog rows without a reading 0
+  Distinct clippings 1346, catalog rows without a reading 0
   Death records 249, pages 251
   Court entries 68, people 63
   Family relationships 310 people, 702 relatives, 25 names withheld

@@ -1,0 +1,12 @@
+/* Links to the wall of clippings from the home page. */
+.entry-actions .wall-link{grid-column:1/-1}
+.wall-band{position:relative;display:block;margin:1.6rem 0 0;padding:3.2rem max(var(--pad),calc((100% - 67.5rem)/2)) 1.5rem;color:var(--on-slate);text-decoration:none;overflow:hidden;background:#0f1417}
+.wall-band::before{content:"";position:absolute;inset:0;background:url(../img/wall/band.webp) 0 0/auto 100%;opacity:.62;transition:opacity .25s}
+.wall-band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,20,23,.12),rgba(15,20,23,.93) 58%)}
+.wall-band-text{position:relative;z-index:1;display:block;max-width:44rem;font-size:1.05rem;line-height:1.5}
+.wall-band strong{display:block;font:400 clamp(1.7rem,4.4vw,2.5rem)/1.12 var(--display);margin-bottom:.35rem}
+.wall-band-go{display:block;margin-top:.55rem;min-height:44px;line-height:44px;text-decoration:underline;text-decoration-color:var(--red-dark);text-underline-offset:.3em}
+.wall-band:hover::before,.wall-band:focus-visible::before{opacity:.85}
+.wall-band:focus-visible{outline:3px solid var(--red-dark);outline-offset:-3px}
+@media (min-width:60rem){.wall-band{padding-top:6rem;background-size:auto 100%}}
+@media print{.wall-band{display:none}}

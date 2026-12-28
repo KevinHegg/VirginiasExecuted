@@ -4906,5 +4906,35 @@
       "clips/press-a0006-full.jpg"
     ],
     "public_note": ""
+  },
+  "A1221": {
+    "date": "1877-09-28",
+    "images": [
+      "clips/press-a1221a.jpg",
+      "clips/press-a1221b.jpg",
+      "clips/press-a1221c.jpg"
+    ],
+    "public_note": "The first rope was cotton, and it broke. This paper says relatives took the remains to Greene County. The Shenandoah Herald says East Rockingham."
+  },
+  "A1222": {
+    "date": "1877-09-27",
+    "images": [
+      "clips/press-a1222-full.jpg"
+    ],
+    "public_note": "The rope broke at the first drop. The paper prints Harrisburg for Harrisonburg."
+  },
+  "A1223": {
+    "date": "1871-08-02",
+    "images": [
+      "clips/press-a1223-full.jpg"
+    ],
+    "public_note": "Reprinted from the Richmond Dispatch. The rope broke at the first drop."
+  },
+  "A1224": {
+    "date": "1871-08-04",
+    "images": [
+      "clips/press-a1224-full.jpg"
+    ],
+    "public_note": "A shorter report. It adds his words before the second drop."
   }
 }
