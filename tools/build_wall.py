@@ -140,20 +140,17 @@ for a, title in (('A0127', 'The body shipped as potatoes, 1904'), ('H0017', 'A d
     base = max(g, key=lambda b: sum(sum(m.size for m in blocks(words[b], words[i]).get_matching_blocks()) for i in g if i != b))
     B, lines = words[base], []
     for i in g:
-        W, col, extra = words[i], [None] * len(words[base]), 0
+        W, ops = words[i], []
         for op, a1, a2, b1, b2 in blocks(B, W).get_opcodes():
-            if op == 'equal':
-                for k in range(a2 - a1):
-                    col[a1 + k] = [1, W[b1 + k]]
-            elif op == 'replace' and b2 - b1 <= 2 * (a2 - a1) + 2:
-                r = W[b1:b2]
-                for k in range(a2 - a1):
-                    col[a1 + k] = [2, r[k] if k < len(r) else '']
-                if len(r) > a2 - a1:
-                    col[a2 - 1][1] = ' '.join(r[a2 - a1 - 1:])
-            elif op != 'delete':
-                extra += b2 - b1
-        lines.append([i, col, extra, i == base])
+            if op == 'equal' and not (b2 - b1 < 3 and ops and b2 < len(W)):
+                ops.append([0, [], W[b1:b2]])
+            elif ops and ops[-1][0]:       # one or two shared words inside a change read better as part of it
+                ops[-1][1] += B[a1:a2]
+                ops[-1][2] += W[b1:b2]
+            else:
+                ops.append([1, B[a1:a2], W[b1:b2]])
+        # [0, same words] or [1, words this paper left out, words it printed instead]
+        lines.append([i, [[0, ' '.join(n)] if not k else [1, ' '.join(o), ' '.join(n)] for k, o, n in ops], sum(len(o) for k, o, n in ops if k), sum(len(n) for k, o, n in ops if k), i == base])
     aligned.append([title, lines, len(B)])
 
 # stories, topics, openings, words, ropes
