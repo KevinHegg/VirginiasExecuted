@@ -88,7 +88,7 @@
    "find": "(?:hearty|good|last|his|big|substantial|their) breakfast"
   },
   {
-   "name": "New shoes",
+   "name": "Shoes",
    "group": "What they wore",
    "find": "shoes?(?!shop|maker)(?! leather)",
    "front": true
