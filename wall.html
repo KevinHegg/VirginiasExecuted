@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Every newspaper clipping behind Virginia’s Executed. Slide a glass over them, stop to read, and follow a word, a person or a place from one to the next.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/wall.css?v=2028g">
+<link rel="stylesheet" href="css/wall.css?v=2029a">
 </head>
 <body data-v="home">
 <header id="bar"></header>
@@ -17,7 +17,7 @@
 <section id="home" aria-label="The wall">
   <h1 class="sr">Wall of clippings</h1>
   <div id="read"></div>
-  <div id="stage"><canvas id="wall" tabindex="0" role="application" aria-label="All the newspaper clippings. Arrow keys move the glass, Enter opens the clipping, Escape lets go."></canvas><canvas id="over"></canvas><div id="grip" aria-hidden="true" hidden></div><p id="tip"></p></div>
+  <div id="stage"><canvas id="wall" tabindex="0" role="application" aria-label="All the newspaper clippings. Arrow keys move the glass, Enter shows what it connects to, and Enter again opens it. Escape goes back."></canvas><div id="tags"></div><canvas id="over"></canvas><div id="grip" aria-hidden="true" hidden></div><p id="tip"></p></div>
   <div id="foot"></div>
 </section>
 <section id="find" aria-label="Search and stories" hidden>
@@ -25,14 +25,14 @@
   <form id="seek" role="search"><input id="q" type="search" placeholder="A name, a place, a word" aria-label="Find a name, a place or a word" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="hints"><div id="hints" role="listbox" aria-label="Matches" hidden></div></form></div>
   <div id="more"></div>
 </section>
-<section id="web" aria-label="What it connects to" hidden><div id="net"><svg aria-hidden="true"></svg></div><div id="say" aria-live="polite"></div></section>
+<section id="web" aria-label="A list of clippings" hidden><div id="say" aria-live="polite"></div></section>
 <section id="list" aria-label="Clippings" hidden></section>
 </main>
 <div id="shade" hidden></div>
 <section id="paper" role="dialog" aria-modal="true" aria-label="Clipping" hidden></section>
 <aside id="panel" role="dialog" aria-modal="true" aria-label="The ropes" hidden></aside>
 <noscript><p style="padding:0 16px">The wall needs JavaScript. You can read every article in the <a style="color:inherit" href="index.html#press">newspaper section</a>.</p></noscript>
-<script src="data/wall.js?v=2028g"></script>
-<script src="js/wall.js?v=2028g"></script>
+<script src="data/wall.js?v=2029a"></script>
+<script src="js/wall.js?v=2029a"></script>
 </body>
 </html>
