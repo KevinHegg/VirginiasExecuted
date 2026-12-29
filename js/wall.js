@@ -29,7 +29,7 @@ const personOf = c => c[4].map(p => K[p]); // the first things are the people ex
 /* files */
 const SRC = window.WALL_SRC || { scan: (i, f) => Promise.resolve(f), marks: i => fetch('data/wall-pos/' + C[i][0] + '.json').then(r => { if (!r.ok) throw r.status; return r.json(); }) };
 let TX = null, MK = null, loading = null;
-const text = () => loading || (loading = new Promise((yes, no) => { const s = el('script'); s.src = 'data/wall-text.js?v=2029d'; s.onload = () => { TX = window.WALL_TEXT.text; MK = window.WALL_TEXT.marks; yes(); }; s.onerror = () => { loading = null; no(); }; document.head.append(s); }));
+const text = () => loading || (loading = new Promise((yes, no) => { const s = el('script'); s.src = 'data/wall-text.js?v=2029e'; s.onload = () => { TX = window.WALL_TEXT.text; MK = window.WALL_TEXT.marks; yes(); }; s.onerror = () => { loading = null; no(); }; document.head.append(s); }));
 const places = new Map();
 const where = i => { if (!places.has(i)) places.set(i, SRC.marks(i).then(p => { const at = new Map(); for (const [part, y, h, l] of p.at) for (let q = 0; q < l.length; q += 3) at.set(l[q], [part, l[q + 1], y, l[q + 2], h]); p.word = at; return p; }).catch(() => null)); return places.get(i); };
 
@@ -84,7 +84,7 @@ function render(was = {}) {
 }
 function bar() {
   const b = $('bar'), v = under_(S); b.replaceChildren(); if (v === 'find') { b.append(btn('‹', back, 'bk', 'Back')); const p = el('nav', null, 'trail'); p.append(btn('The wall', () => go({ v: 'home', k: null })), el('span', 'Search', 'now')); b.append(p); return; }
-  const a = el('a', '←', 'home'), sg = el('div', null, 'seg two'); a.href = 'index.html'; a.setAttribute('aria-label', 'Back to Virginia’s Executed'); a.append(el('span', 'Virginia’s Executed'));
+  const a = el('a', '←', 'home'), sg = el('div', null, 'seg two'); a.href = 'index.html'; a.setAttribute('aria-label', 'Home: Virginia’s Executed'); const hm = el('span', 'Home'); hm.append(el('i', ': Virginia’s Executed')); a.append(hm);
   [['Wall', 'home', () => go({ v: 'home', k: null })], ['Connections', 'web', connect]].forEach(([t, m, f]) => { const x = btn(t, () => { if (v !== m) f(); }); x.setAttribute('aria-pressed', v === m); sg.append(x); }); b.append(a, sg, btn('Search', () => go({ v: 'find' }), 'b go_'));
 }
 const connect = () => text().then(() => { if (under_(S) === 'home' && S.k != null && thing(S.k)[KIND] !== 's') return gather(); const l = at >= 0 ? links(at).map(x => x[2]).filter(k => typeof k === 'number' && K[k][KIND] !== 's' && spread[k] > 1) : [], k = S.k ?? lamp ?? l[0] ?? (at >= 0 && C[at][4][0]) ?? CUR[0][0]; go({ v: 'web', k: typeof k === 'number' && K[k][KIND] === 's' ? l[0] ?? CUR[0][0] : k, j: null, path: [] }); }); // from the wall into the web, starting with the word being read
@@ -351,8 +351,7 @@ net.addEventListener('wheel', e => { e.preventDefault(); zoom(spot(e), cam.z * M
 /* around the edge: which kinds to show, and a way back to all of it */
 function head() {
   const k = $('kinds'); k.replaceChildren(); [['thing', 'Things'], ['person', 'People'], ['place', 'Places']].forEach(([t, x]) => { const b = btn(x, () => { if (show_[t] && Object.values(show_).filter(Boolean).length < 2) return; show_[t] = !show_[t]; web({ ...S }); }, t); b.setAttribute('aria-pressed', show_[t]); k.append(b); });
-  $('back').replaceChildren(btn('← Wall', () => go({ v: 'home', k: null }), 'mv towall', 'Back to the wall'));
-  const m = $('else_'); m.replaceChildren(); if (S.j != null) m.append(btn('×', () => pair(S.j), 'sq', 'Show all of ' + thing(S.k)[NAME])); else { if (thing(S.k)[NAME] === 'The traveling rope') m.append(btn('Map', ropes, 'mv')); if (left_) m.append(btn('More', () => press({ k: S.k }), 'mv more_', 'More words')); }
+  const m = $('else_'); m.replaceChildren(); if (S.j != null) m.append(btn('×', () => pair(S.j), 'sq', 'Show all of ' + thing(S.k)[NAME])); else { if (thing(S.k)[NAME] === 'The traveling rope') m.append(btn('Map', ropes, 'mv')); if (left_) m.append(btn('More words', () => press({ k: S.k }), 'mv more_')); }
 }
 const both = () => { const k = thing(S.k)[IDS]; if (S.j == null) return k; const o = new Set(thing(S.j)[IDS]); return k.filter(i => o.has(i)); };
 function say() {
