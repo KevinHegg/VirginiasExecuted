@@ -303,7 +303,8 @@
   {
    "name": "Too poor to claim the body",
    "group": "Families",
-   "find": "(?:unable|not able|no(?:t have)? (?:the )?(?:money|means|funds)|too poor|poverty|raise (?:the )?(?:money|funds)|beg(?:ged|ging) (?:for )?(?:money|funds))[^.]{0,100}(?:bur(?:y|ial)|bod(?:y|ies)|remains)"
+   "find": "(?:unable|not able|no(?:t have)? (?:the )?(?:money|means|funds)|too poor|poverty|raise (?:the )?(?:money|funds)|beg(?:ged|ging) (?:for )?(?:money|funds))[^.]{0,100}(?:bur(?:y|ial)|bod(?:y|ies)|remains)",
+   "mark": "(?:unable|not able)(?: to \\w+)?|no(?:t have)? (?:the )?(?:money|means|funds)|too poor|poverty|raise (?:the )?(?:money|funds)|beg(?:ged|ging) (?:for )?(?:money|funds)"
   },
   {
    "name": "Born in slavery",
@@ -337,6 +338,7 @@
    "name": "Tickets",
    "group": "At the gallows",
    "find": "tickets?\\b[^.]{0,80}(?:execution|hanging|admi|yard|gallows|witness|sheriff|issued)|(?:execution|hanging|admi\\w+|witness)[^.]{0,60}\\btickets?",
+   "mark": "tickets?",
    "front": true
   },
   {
@@ -510,7 +512,8 @@
   {
    "name": "Soldiers at the jail",
    "group": "The hunt",
-   "find": "(?:\\b(?:troops|militia|soldiers)\\b|(?:military|artillery|infantry) compan(?:y|ies)|Light Infantry|Monticello Guard|Petersburg Gr[ae]ys|Richmond Blues)[^.]{0,90}\\b(?:jail|prisoner|mob|lynch\\w*|protect)"
+   "find": "(?:\\b(?:troops|militia|soldiers)\\b|(?:military|artillery|infantry) compan(?:y|ies)|Light Infantry|Monticello Guard|Petersburg Gr[ae]ys|Richmond Blues)[^.]{0,90}\\b(?:jail|prisoner|mob|lynch\\w*|protect)",
+   "mark": "troops|militia|soldiers|(?:military|artillery|infantry) compan(?:y|ies)|Light Infantry|Monticello Guards?|Petersburg Gr[ae]ys|Richmond Blues"
   },
   {
    "name": "A squirrel gun",

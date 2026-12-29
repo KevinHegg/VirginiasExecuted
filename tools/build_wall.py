@@ -198,7 +198,8 @@ for (name, kind), arts in sorted(names.items(), key=lambda z: -len(z[1])):
 bills = {i for i, n in enumerate(N) if len(re.findall(r'Approved|House bill|Senate bill|\bbill\b|Relating to|To amend', n['text'])) > 14}
 for t in things['things']:
     r = re.compile(r'(?<![\w’\'-])(?:' + t['find'] + r')(?!\w)', re.I)
-    add(t['name'], 't', t['group'], {i: [m.span() for m in r.finditer(n['text'])] for i, n in enumerate(N) if i not in bills}, int(t.get('front', 0)))
+    core = lambda m: next(((m.start() + s.start(), m.start() + s.end()) for s in re.finditer(t['mark'], m[0], re.I)), m.span()) if 'mark' in t else m.span()  # find can be a whole sentence; mark is the part to highlight
+    add(t['name'], 't', t['group'], {i: [core(m) for m in r.finditer(n['text'])] for i, n in enumerate(N) if i not in bills}, int(t.get('front', 0)))
 for s in plan['stories']:
     hits = collections.OrderedDict()
     for a, words in s['steps']:

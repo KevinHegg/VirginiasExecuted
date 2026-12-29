@@ -29,7 +29,7 @@ const personOf = c => c[4].map(p => K[p]); // the first things are the people ex
 /* files */
 const SRC = window.WALL_SRC || { scan: (i, f) => Promise.resolve(f), marks: i => fetch('data/wall-pos/' + C[i][0] + '.json').then(r => { if (!r.ok) throw r.status; return r.json(); }) };
 let TX = null, MK = null, loading = null;
-const text = () => loading || (loading = new Promise((yes, no) => { const s = el('script'); s.src = 'data/wall-text.js?v=2029c'; s.onload = () => { TX = window.WALL_TEXT.text; MK = window.WALL_TEXT.marks; yes(); }; s.onerror = () => { loading = null; no(); }; document.head.append(s); }));
+const text = () => loading || (loading = new Promise((yes, no) => { const s = el('script'); s.src = 'data/wall-text.js?v=2029d'; s.onload = () => { TX = window.WALL_TEXT.text; MK = window.WALL_TEXT.marks; yes(); }; s.onerror = () => { loading = null; no(); }; document.head.append(s); }));
 const places = new Map();
 const where = i => { if (!places.has(i)) places.set(i, SRC.marks(i).then(p => { const at = new Map(); for (const [part, y, h, l] of p.at) for (let q = 0; q < l.length; q += 3) at.set(l[q], [part, l[q + 1], y, l[q + 2], h]); p.word = at; return p; }).catch(() => null)); return places.get(i); };
 
@@ -87,7 +87,7 @@ function bar() {
   const a = el('a', '←', 'home'), sg = el('div', null, 'seg two'); a.href = 'index.html'; a.setAttribute('aria-label', 'Back to Virginia’s Executed'); a.append(el('span', 'Virginia’s Executed'));
   [['Wall', 'home', () => go({ v: 'home', k: null })], ['Connections', 'web', connect]].forEach(([t, m, f]) => { const x = btn(t, () => { if (v !== m) f(); }); x.setAttribute('aria-pressed', v === m); sg.append(x); }); b.append(a, sg, btn('Search', () => go({ v: 'find' }), 'b go_'));
 }
-const connect = () => text().then(() => { const l = at >= 0 ? links(at).map(x => x[2]).filter(k => typeof k === 'number' && K[k][KIND] !== 's' && spread[k] > 1) : [], k = S.k ?? lamp ?? l[0] ?? (at >= 0 && C[at][4][0]) ?? CUR[0][0]; go({ v: 'web', k: typeof k === 'number' && K[k][KIND] === 's' ? l[0] ?? CUR[0][0] : k, j: null, path: [] }); }); // from the wall into the web, starting with the word being read
+const connect = () => text().then(() => { if (under_(S) === 'home' && S.k != null && thing(S.k)[KIND] !== 's') return gather(); const l = at >= 0 ? links(at).map(x => x[2]).filter(k => typeof k === 'number' && K[k][KIND] !== 's' && spread[k] > 1) : [], k = S.k ?? lamp ?? l[0] ?? (at >= 0 && C[at][4][0]) ?? CUR[0][0]; go({ v: 'web', k: typeof k === 'number' && K[k][KIND] === 's' ? l[0] ?? CUR[0][0] : k, j: null, path: [] }); }); // from the wall into the web, starting with the word being read
 
 /* the wall and the glass */
 const cv = $('wall'), over = $('over'), g = cv.getContext('2d'), o = over.getContext('2d'), stage = $('stage'), read = $('read'), grip = $('grip'), tip = $('tip');
@@ -188,17 +188,22 @@ const light = (k, i) => text().then(() => { const o_ = curio(k); at = i ?? (S.v 
 const row = () => [...lit].sort((a, b) => a - b);
 function step(d) { const l = row(), k = l.indexOf(at); at = l[(k + d + l.length) % l.length]; eye = mid(at); mouse = null; held = true; hint(''); show(); glass(); foot(); tell(); }
 /* Under the wall, a line of odd things goes slowly by. Each leads to one clipping. A finger stops it. */
-let line_ = null, x0 = 0, idle = 0;
-const web_ = () => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); e.setAttribute('viewBox', '0 0 26 26'); e.setAttribute('aria-hidden', 'true'); e.innerHTML = '<g stroke="currentColor" stroke-width="1.8"><path d="M13 13 4 5M13 13 22 6M13 13 24 17M13 13 11 24M13 13 2 16"/></g><g fill="currentColor"><circle cx="13" cy="13" r="4.6"/><circle cx="4" cy="5" r="2.4"/><circle cx="22" cy="6" r="2.4"/><circle cx="23.4" cy="17" r="2.4"/><circle cx="11" cy="23.4" r="2.4"/><circle cx="2.6" cy="16" r="2.4"/></g>'; return e; };
+let line_ = null, x0 = 0, idle = 0, tuned = null;
+function tune(f) { // the line keeps moving, but what comes next is what shares articles with the chosen word
+  const e = [...f.children], n_ = line_.length, o_ = e[0].offsetLeft, seen_ = []; let first = -1; for (let q = 0; q < e.length; q++) { const l = e[q].offsetLeft - o_; if (l + e[q].offsetWidth <= x0) continue; if (l >= x0 + f.clientWidth || seen_.includes(line_[q % n_])) break; if (first < 0) first = q; seen_.push(line_[q % n_]); }
+  if (first < 0) return; const tie = new Map(around(S.k).map(x => [x.j, x.v])), after = [...line_.slice(first % n_), ...line_.slice(0, first % n_)].filter(x => !seen_.includes(x)), next_ = after.filter(x => tie.has(x.k) && x.k !== S.k).sort((a, b) => tie.get(b.k) - tie.get(a.k)).slice(0, 12);
+  x0 -= e[first].offsetLeft - o_; line_ = [...seen_, ...next_, ...after.filter(x => !next_.includes(x))];
+}
 function foot() {
   const f = $('foot'); cancelAnimationFrame(raf_);
-  if (S.k == null || under_(S) === 'web') { f.className = 'line'; if (!line_) { const l = CUR.map(c => [Math.random(), c]).sort((a, b) => a[0] - b[0]).map(x => x[1]), p = l.findIndex(c => K[c[0]][NAME] === 'Potatoes'); l.unshift(...l.splice(p, 1)); line_ = [...l, ...l].map((c, q) => { const b = btn(null, () => under_(S) === 'web' ? (c[0] !== S.k && follow(c[0], S)) : light(c[0], c[2]), 'cu'); b.append(el('b', K[c[0]][NAME]), el('span', c[1])); if (q >= l.length) { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); } return b; }); } f.replaceChildren(...line_); f.scrollLeft = x0; if (!calm) raf_ = requestAnimationFrame(roll); return; }
+  if (S.k == null || under_(S) === 'web') { f.className = 'line'; if (!line_) { const l = CUR.map(c => [Math.random(), c]).sort((a, b) => a[0] - b[0]).map(x => x[1]), p = l.findIndex(c => K[c[0]][NAME] === 'Potatoes'); l.unshift(...l.splice(p, 1)); line_ = l.map(c => { const e = [0, 1].map(q => { const b = btn(null, () => { idle = 0; under_(S) === 'web' ? c[0] !== S.k && follow(c[0], S) : light(c[0], c[2]); }, 'cu'); b.append(el('b', K[c[0]][NAME]), el('span', c[1])); if (q) { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); } return b; }); return { k: c[0], e }; }); }
+    const lay = () => { f.replaceChildren(...line_.map(x => x.e[0]), ...line_.map(x => x.e[1])); f.scrollLeft = x0; }; lay(); if (S.k != null && S.k !== tuned && f.clientWidth) { tuned = S.k; tune(f); lay(); } if (!calm) raf_ = requestAnimationFrame(roll); return; }
   const l = row(), k = l.indexOf(at), t = el('div', null, 'nm'), one = el('div', null, 'r1'); f.className = 'on'; t.append(el('b', thing(S.k)[NAME]), el('span', num(k + 1) + ' of ' + num(l.length))); one.append(btn('×', () => go({ v: 'home' }), 'b sq', 'Show every clipping'), t); if (l.length > 1) one.append(btn('‹', () => step(-1), 'b sq', 'Previous one'), btn('›', () => step(1), 'b sq', 'Next one'));
-  const y = btn(null, gather, 'b y'); y.append(web_(), el('span', 'See the connections')); f.replaceChildren(one, y);
+  f.replaceChildren(one);
 }
 let raf_ = 0, last_ = 0;
 function roll(t) { const f = $('foot'); if (!f.classList.contains('line') || !'home web'.includes(S.v)) return; const dt = Math.min(60, t - (last_ || t)); last_ = t; if (t > idle) { x0 += dt * .052; const half = f.scrollWidth / 2; if (x0 >= half) x0 -= half; f.scrollLeft = x0; } else x0 = f.scrollLeft; raf_ = requestAnimationFrame(roll); }
-for (const e of ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'focusin', 'pointerenter']) $('foot').addEventListener(e, () => { idle = performance.now() + (e === 'pointerenter' ? 4000 : 9000); }, { passive: true });
+for (const e of ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'focusin', 'pointerenter']) $('foot').addEventListener(e, () => { idle = performance.now() + (e === 'pointerenter' ? 4000 : 3500); }, { passive: true });
 function gather() { // the lit clippings draw together, and the web opens where they meet
   const k = S.k; if (anim || k == null) return; if (calm) return void follow(k); const l = row().map(i => [i, cur[i].slice()]), cx = W / 2, cy = H * .3, t0 = performance.now(); hint(''); anim = 1; grip.hidden = true; o.clearRect(0, 0, over.width, over.height); const keep_ = lit;
   const f = t => { const q = Math.min(1, (t - t0) / 520), e = q * q * (3 - 2 * q); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(off[1], 0, 0); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.fillStyle = 'rgba(16,22,26,' + e * .9 + ')'; g.fillRect(0, 0, W, H); l.forEach(([i, a]) => { cur[i] = [a[0] + (cx - a[2] / 2 - a[0]) * e, a[1] + (cy - a[3] / 2 - a[1]) * e, a[2], a[3]]; }); lit = keep_; shine(g); if (q < 1) requestAnimationFrame(f); else { l.forEach(([i, a]) => { cur[i] = a; }); anim = 0; follow(k); } }; requestAnimationFrame(f);
@@ -276,7 +281,7 @@ function around(k) {
 const F = window.d3, net = $('net'), world = $('world'), ropes_ = $('strings'), rx = ropes_.getContext('2d'), nodes = new Map(), beads = new Map();
 const TYPE = { t: 'thing', c: 'person', p: 'official', i: 'official', l: 'place' }, HUE = { thing: '#f2c14e', person: '#f2eee3', official: '#b9b7ab', place: '#9fd49a' };
 const TURN = { t: 'tctltctp', c: 'tltptltt', l: 'ctctptct', p: 'cltclpct', s: 'ctclctct' }, show_ = { thing: true, person: true, place: true };
-let cam = { x: 0, y: 0, z: 1 }, aim = null, free = false, NW = 0, NH = 0, sim = null, strings = [], more_ = 0, left_ = 0, tick_ = 0;
+let cam = { x: 0, y: 0, z: 1 }, free = false, NW = 0, NH = 0, sim = null, strings = [], more_ = 0, left_ = 0, tick_ = 0;
 const allowed = k => K[k][KIND] !== 's' && show_[TYPE[K[k][KIND]] === 'official' ? 'person' : TYPE[K[k][KIND]]];
 function kin(k, want) { // the closest things of each kind, taken in turn
   const self = typeof k === 'string' ? slug(k.slice(2)) : '', all = around(k).filter(x => allowed(x.j) && K[x.j].slug !== self), mix = TURN[thing(k)[KIND]] || TURN.t, out = [], left = all.slice();
@@ -285,14 +290,13 @@ function kin(k, want) { // the closest things of each kind, taken in turn
 }
 const shared = (a, b) => { const s = new Set(thing(b)[IDS]); return thing(a)[IDS].filter(i => s.has(i)); };
 function web(was) {
-  const fresh = under_(was) !== 'web' || !nodes.size; if (was.k !== S.k) { more_ = 0; aim = null; } NW = net.clientWidth; NH = net.clientHeight; if (!NW || !NH) return;
+  const fresh = under_(was) !== 'web' || !nodes.size; if (was.k !== S.k) more_ = 0; NW = net.clientWidth; NH = net.clientHeight; if (!NW || !NH) return;
   const DPR_ = DPR; ropes_.width = NW * DPR_; ropes_.height = NH * DPR_; if (fresh && !nodes.size) cam = { x: 0, y: 0, z: NW < 600 ? .8 : 1 };
   const f = S.k, trail = [...(S.path || []).filter(k => k !== f).slice(-5), f], seenK = new Map(), room = (NW < 600 ? NH < 300 ? 5 : NH < 380 ? 6 : 8 : 12) + more_ * 6; strings = [];
   const tie = (a, b, kind) => { if (a === b || strings.some(l => l.a === a && l.b === b || l.a === b && l.b === a)) return; const ids = shared(a, b); if (ids.length) strings.push({ a, b, ids, s: reports(ids), kind }); };
   const [mine, left] = kin(f, room); left_ = left; if (S.j != null && !mine.some(x => x.j === S.j)) mine.push({ j: S.j });
   seenK.set(f, 'focus'); mine.forEach(x => { seenK.set(x.j, 'near'); tie(f, x.j, 'near'); });
   trail.slice(0, -1).reverse().forEach((k, q) => { if (!seenK.has(k)) seenK.set(k, 'trail'); else if (k !== f) seenK.set(k, 'near trail'); if (q < 4) kin(k, q ? 2 : 4)[0].forEach(x => { if (!seenK.has(x.j)) seenK.set(x.j, 'far'); tie(k, x.j, 'far'); }); });
-  if (aim === 'all') mine.slice(0, NW < 600 ? 8 : 12).forEach(x => { const y = kin(x.j, 6)[0].find(y => !seenK.has(y.j)); if (y) { seenK.set(y.j, 'far'); tie(x.j, y.j, 'far'); } }); // zoomed out, one step further from each word
   trail.forEach((k, q) => { if (q) tie(trail[q - 1], k, 'path'); });
   // strings between the others, where they come up together more than by chance
   const l = [...seenK.keys()], count = {}, cross = []; for (let a = 0; a < l.length; a++) for (let b = a + 1; b < l.length; b++) { if (l[a] === f || l[b] === f) continue; const s = shared(l[a], l[b]).length; if (s) cross.push([s / Math.sqrt(thing(l[a])[IDS].length * thing(l[b])[IDS].length), l[a], l[b]]); }
@@ -302,11 +306,14 @@ function web(was) {
     q.out = false; q.role = role; q.e.className = 'node ' + (TYPE[thing(k)[KIND]] || 'thing') + ' ' + role + (S.j === k ? ' on' : ''); q.e.setAttribute('aria-current', role === 'focus'); q.e.setAttribute('aria-label', thing(k)[NAME] + ', ' + many(thing(k)[IDS].length, 'clipping')); });
   nodes.forEach((q, k) => { if (!seenK.has(k)) q.out = true; q.w = q.e.offsetWidth; q.h = q.e.offsetHeight; });
   beads.forEach((b, id) => { if (!strings.some(l => l.id_ === id)) { b.remove(); beads.delete(id); } }); beads.forEach(b => b.remove()); beads.clear();
-  strings.forEach(l => { l.source = nodes.get(l.a); l.target = nodes.get(l.b); const near = l.kind === 'near' || l.kind === 'path' && (l.a === f || l.b === f); l.near = near; const span = (l.source.w + l.target.w) * .33; l.rest = near ? 74 + span : l.kind === 'cross' ? 120 + span : 74 + span; if (near) l.rest += Math.max(0, mine.length - 8) * 7; if (NW > 700) l.rest *= 1.4; if (near) { const o = l.a === f ? l.b : l.a, b = btn(null, null, 'bead' + (S.j === o ? ' on' : ''), many(l.ids.length, 'article') + ' with ' + thing(f)[NAME] + ' and ' + thing(o)[NAME]); b.append(num(l.ids.length)); b.onclick = ev => { if (!ev.detail) pair(o); }; b.o = o; l.bead = b; world.append(b); beads.set(o, b); } });
+  // a place for each neighbor on an oval the shape of the space, so the web fills it. They are drawn to it, not fixed there.
+  const c_ = nodes.get(f), ring = [...nodes.values()].filter(q => !q.out && q.role.startsWith('near')), big = 1 + Math.max(0, ring.length - 8) * .055, ox = (NW > 700 ? 250 : 135) * big, oy = Math.max(80 * big * big, Math.min(ox * 2, ((ox * 2 + 150) * (NH - 58) / (NW - 16) - 36) / 2)), ang = q => Math.atan2((q.y - c_.y) / oy, (q.x - c_.x) / ox);
+  ring.map(q => [ang(q), q]).sort((a, b) => a[0] - b[0]).forEach(([a, q], i, l) => { const t = l[0][0] + i * Math.PI * 2 / l.length; q.slot = [Math.cos(t) * ox, Math.sin(t) * oy]; });
+  strings.forEach(l => { l.source = nodes.get(l.a); l.target = nodes.get(l.b); const near = l.kind === 'near' || l.kind === 'path' && (l.a === f || l.b === f); l.near = near; const span = (l.source.w + l.target.w) * .33; l.rest = near ? 74 + span : l.kind === 'cross' ? 120 + span : 74 + span; if (NW > 700) l.rest *= 1.4; if (near) { const q = l.a === f ? l.target : l.source; if (q.slot) l.rest = Math.hypot(...q.slot); } if (near) { const o = l.a === f ? l.b : l.a, b = btn(null, null, 'bead' + (S.j === o ? ' on' : ''), many(l.ids.length, 'article') + ' with ' + thing(f)[NAME] + ' and ' + thing(o)[NAME]); b.append(num(l.ids.length)); b.onclick = ev => { if (!ev.detail) pair(o); }; b.o = o; l.bead = b; world.append(b); beads.set(o, b); } });
   const live = [...nodes.values()].filter(q => !q.out); [...nodes.values()].filter(q => q.out).forEach(q => { q.e.classList.add('gone'); setTimeout(() => { if (q.out) { q.e.remove(); if (nodes.get(q.k) === q) nodes.delete(q.k); } }, 350); });
   if (sim) sim.stop(); const tall = NH > NW * .85, focus = nodes.get(f);
   sim = F.forceSimulation(live).velocityDecay(.24).alphaDecay(.026).alphaMin(.004).force('string', F.forceLink(strings).distance(l => l.rest).strength(l => l.near ? .5 : l.kind === 'cross' ? .025 : .32).iterations(2))
-    .force('apart', F.forceManyBody().strength(q => q === focus ? -900 : q.role === 'far' ? -260 : -480).distanceMax(520)).force('x', F.forceX(focus.x * .5).strength(tall ? .075 : .02)).force('y', F.forceY(focus.y * .5).strength(tall ? .02 : .075)).force('touch', touch_(live)).stop();
+    .force('apart', F.forceManyBody().strength(q => q === focus ? -900 : q.role === 'far' ? -260 : -480).distanceMax(520)).force('x', F.forceX(focus.x * .5).strength(tall ? .075 : .02)).force('y', F.forceY(focus.y * .5).strength(tall ? .02 : .075)).force('slot', al => ring.forEach(q => { if (q.fx != null) return; q.vx += (focus.x + q.slot[0] - q.x) * .3 * al; q.vy += (focus.y + q.slot[1] - q.y) * .3 * al; })).force('touch', touch_(live)).stop();
   free = false; if (calm) { for (let q = 0; q < 320; q++) sim.tick(); fit(1); live.forEach(q => { q.a = 1; }); paint(); } else run(); head();
 }
 function touch_(l) { // words are wide, so they push apart as boxes, not circles
@@ -315,17 +322,18 @@ function touch_(l) { // words are wide, so they push apart as boxes, not circles
 function run() { cancelAnimationFrame(tick_); const step = () => { if (under_(S) !== 'web') return; if (sim.alpha() > .004) sim.tick(); const still = fit(.09); let on = sim.alpha() > .004 || !still || !!held_; nodes.forEach(q => { const t = q.out ? 0 : 1; q.a += (t - q.a) * .16; if (Math.abs(t - q.a) > .02) on = true; }); paint(); if (on) tick_ = requestAnimationFrame(step); }; tick_ = requestAnimationFrame(step); }
 const stir = a => { sim.alpha(Math.max(sim.alpha(), a)); run(); };
 function fit(e) { // the view follows the chosen word and what is tied to it, until a finger moves it
-  if (free) return true; const l = [...nodes.values()].filter(q => !q.out && (aim === 'all' || q.role !== 'far' && q.role !== 'trail')); if (!l.length) return true; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const q of l) { x0 = Math.min(x0, q.x - q.w / 2); x1 = Math.max(x1, q.x + q.w / 2); y0 = Math.min(y0, q.y - q.h / 2); y1 = Math.max(y1, q.y + q.h / 2); }
-  const top_ = 48, low = 58, z = Math.max(aim === 'all' ? .25 : .5, Math.min(1.15, (NW - 16) / (x1 - x0), (NH - top_ - low) / (y1 - y0))), t = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 - (top_ - low) / 2 / z, z }; const d = Math.abs(t.x - cam.x) + Math.abs(t.y - cam.y) + Math.abs(t.z - cam.z) * 200; for (const c of 'xyz') cam[c] += (t[c] - cam[c]) * e; return d < .8;
+  if (free) return true; const l = [...nodes.values()].filter(q => !q.out && q.role !== 'far' && q.role !== 'trail'); if (!l.length) return true; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const q of l) { x0 = Math.min(x0, q.x - q.w / 2); x1 = Math.max(x1, q.x + q.w / 2); y0 = Math.min(y0, q.y - q.h / 2); y1 = Math.max(y1, q.y + q.h / 2); }
+  const top_ = 48, low = 10, z = Math.max(.5, Math.min(1.15, (NW - 16) / (x1 - x0), (NH - top_ - low) / (y1 - y0))), t = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 - (top_ - low) / 2 / z, z }; const d = Math.abs(t.x - cam.x) + Math.abs(t.y - cam.y) + Math.abs(t.z - cam.z) * 200; for (const c of 'xyz') cam[c] += (t[c] - cam[c]) * e; return d < .8;
 }
 function paint() {
+  $('reset').hidden = !free || !!(held_ && held_.q);
   world.style.transform = 'translate(' + NW / 2 + 'px,' + NH / 2 + 'px) scale(' + cam.z + ') translate(' + -cam.x + 'px,' + -cam.y + 'px)';
   nodes.forEach(q => { q.e.style.transform = 'translate(' + (q.x - q.w / 2).toFixed(1) + 'px,' + (q.y - q.h / 2).toFixed(1) + 'px)'; q.e.style.opacity = q.a.toFixed(2); });
   const x = rx, X = v => (v - cam.x) * cam.z + NW / 2, Y = v => (v - cam.y) * cam.z + NH / 2; x.setTransform(DPR, 0, 0, DPR, 0, 0); x.clearRect(0, 0, NW, NH); x.lineCap = 'round'; const live = [...nodes.values()].filter(q => !q.out), put = [];
   for (const l of strings) { const a = l.source, b = l.target, dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, pull = Math.max(.4, Math.min(1.35, l.rest / len)), slack = Math.max(0, l.rest * 1.06 - len) * .55 + Math.min(9, Math.abs(a.vx - b.vx) + Math.abs(a.vy - b.vy)) * .8, nx = -dy / len, ny = dx / len, s = (l.a > l.b ? 1 : -1) * slack, mx = (a.x + b.x) / 2 + nx * s, my = (a.y + b.y) / 2 + ny * s, o = l.a === S.k ? l.b : l.a, on = l.near && S.j === o;
     x.strokeStyle = on ? '#8fd3ee' : l.near || l.kind === 'path' ? '#f2c14e' : '#8c989d'; x.globalAlpha = Math.min(a.a, b.a) * (on ? 1 : l.near ? S.j != null ? .35 : .85 : l.kind === 'path' ? .7 : l.kind === 'far' ? .45 : .28); x.lineWidth = Math.max(.8, (on ? 3 : 1.1) + Math.sqrt(l.s) * (l.kind === 'cross' ? .3 : .75)) * pull * Math.max(.6, cam.z);
     x.beginPath(); x.moveTo(X(a.x), Y(a.y)); x.quadraticCurveTo(X(mx), Y(my), X(b.x), Y(b.y)); x.stroke();
-    if (l.bead) { const at_ = t => [(1 - t) * (1 - t) * a.x + 2 * t * (1 - t) * mx + t * t * b.x, (1 - t) * (1 - t) * a.y + 2 * t * (1 - t) * my + t * t * b.y], clear = ([px, py]) => Math.min(live.reduce((c, q) => Math.min(c, Math.max(Math.abs(px - q.x) - q.w / 2, Math.abs(py - q.y) - q.h / 2)), 99), ...put.map(b => Math.max(Math.abs(px - b[0]) - 14, Math.abs(py - b[1]) - 16))); let best_ = at_(.5), c = -99; for (const t of [.5, .44, .56, .38, .62, .32, .68, .26, .74, .8]) { const p = at_(t), z = clear(p); if (z > c + 3) { c = z; best_ = p; } if (c > 13) break; } put.push(best_); l.bead.style.transform = 'translate(' + (best_[0] - 13).toFixed(1) + 'px,' + (best_[1] - 15).toFixed(1) + 'px)'; l.bead.style.opacity = Math.min(a.a, b.a) * (c < 2 ? .0 : 1); l.bead.style.pointerEvents = c < 2 ? 'none' : ''; } }
+    if (l.bead) { const at_ = t => [(1 - t) * (1 - t) * a.x + 2 * t * (1 - t) * mx + t * t * b.x, (1 - t) * (1 - t) * a.y + 2 * t * (1 - t) * my + t * t * b.y], clear = ([px, py]) => Math.min(live.reduce((c, q) => Math.min(c, Math.max(Math.abs(px - q.x) - q.w / 2, Math.abs(py - q.y) - q.h / 2) - (q.role === 'focus' ? 7 : 0)), 99), ...put.map(b => Math.max(Math.abs(px - b[0]) - 14, Math.abs(py - b[1]) - 16))); let best_ = at_(.5), c = -99; for (const t of [.5, .44, .56, .38, .62, .32, .68, .26, .74, .8]) { const p = at_(t), z = clear(p); if (z > c + 1) { c = z; best_ = p; } if (c > 13) break; } put.push(best_); l.bead.style.transform = 'translate(' + (best_[0] - 13).toFixed(1) + 'px,' + (best_[1] - 15).toFixed(1) + 'px)'; l.bead.style.opacity = Math.min(a.a, b.a) * (c < 2 ? .0 : 1); l.bead.style.pointerEvents = c < 2 ? 'none' : ''; } }
   x.globalAlpha = 1;
 }
 /* fingers and mouse */
@@ -338,15 +346,17 @@ net.addEventListener('pointermove', e => { if (!down.has(e.pointerId)) return; c
   if (!h.moved && Math.hypot(p[0] - h.p[0], p[1] - h.p[1]) > 6) { h.moved = true; try { net.setPointerCapture(e.pointerId); } catch (_) {} if (h.q) { h.q.e.classList.add('held'); sim.alphaTarget(.28); } free = true; } if (!h.moved) return; if (h.q) { [h.q.fx, h.q.fy] = into_(p); stir(.28); } else { cam.x = h.cam.x - (p[0] - h.p[0]) / cam.z; cam.y = h.cam.y - (p[1] - h.p[1]) / cam.z; if (sim.alpha() <= .004) paint(); } });
 for (const t of ['pointerup', 'pointercancel']) net.addEventListener(t, e => { if (!down.delete(e.pointerId)) return; if (down.size < 2) pinch = null; const h = held_; if (!h || h.id !== e.pointerId) return; held_ = null; if (h.moved) { if (h.q) { h.q.e.classList.remove('held'); h.q.fx = h.q.fy = null; sim.alphaTarget(0); if (h.q.role !== 'far' && h.q.role !== 'trail') free = false; stir(.35); } return; } if (t === 'pointercancel') return; if (h.b) pair(h.b.o); else if (h.q) press(h.q); else if (S.j != null) pair(S.j); });
 const zoom = (m, z) => { const [a, b] = into_(m); cam.z = Math.max(.22, Math.min(2.4, z)); cam.x = a - (m[0] - NW / 2) / cam.z; cam.y = b - (m[1] - NH / 2) / cam.z; free = true; paint(); };
+$('reset').onclick = () => { free = false; if (calm) { fit(1); paint(); } else run(); };
 net.addEventListener('wheel', e => { e.preventDefault(); zoom(spot(e), cam.z * Math.exp(-e.deltaY * .0016)); }, { passive: false });
 /* around the edge: which kinds to show, and a way back to all of it */
 function head() {
   const k = $('kinds'); k.replaceChildren(); [['thing', 'Things'], ['person', 'People'], ['place', 'Places']].forEach(([t, x]) => { const b = btn(x, () => { if (show_[t] && Object.values(show_).filter(Boolean).length < 2) return; show_[t] = !show_[t]; web({ ...S }); }, t); b.setAttribute('aria-pressed', show_[t]); k.append(b); });
-  const r = $('reach'); r.replaceChildren(btn('Back to wall', () => go({ v: 'home', k: null }), 'towall')); if (left_) r.append(btn('More words', () => press({ k: S.k }), 'mv')); const out = aim !== 'all', z = btn(null, () => { aim = out ? 'all' : null; web({ ...S }); $('reach').querySelector('.zm').focus({ preventScroll: true }); }, 'zm', out ? 'Zoom out' : 'Zoom in'); z.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8 21 21M7.3 10.5h6.4' + (out ? '' : 'M10.5 7.3v6.4') + '"/></svg>'; r.append(z);
+  $('back').replaceChildren(btn('← Wall', () => go({ v: 'home', k: null }), 'mv towall', 'Back to the wall'));
+  const m = $('else_'); m.replaceChildren(); if (S.j != null) m.append(btn('×', () => pair(S.j), 'sq', 'Show all of ' + thing(S.k)[NAME])); else { if (thing(S.k)[NAME] === 'The traveling rope') m.append(btn('Map', ropes, 'mv')); if (left_) m.append(btn('More', () => press({ k: S.k }), 'mv more_', 'More words')); }
 }
 const both = () => { const k = thing(S.k)[IDS]; if (S.j == null) return k; const o = new Set(thing(S.j)[IDS]); return k.filter(i => o.has(i)); };
 function say() {
-  const s = $('say'), t = thing(S.k), c = both().length; s.replaceChildren(); const p = el('p'); p.append(el('mark', t[NAME])); if (S.j != null) p.append(' and ', el('mark', thing(S.j)[NAME], 'two')); p.append(' ', el('span', many(c, 'article'))); s.append(p); if (S.j != null) s.append(btn('×', () => pair(S.j), 'sq', 'Show all of ' + t[NAME])); else if (t[NAME] === 'The traveling rope') s.append(btn('Map', ropes, 'mv'));
+  const p = $('what'); p.replaceChildren(el('mark', thing(S.k)[NAME])); if (S.j != null) p.append(el('span', '+'), el('mark', thing(S.j)[NAME], 'two')); const c = both().length, q = el('span', '(' + num(c) + ')'); q.setAttribute('aria-label', many(c, 'article')); p.append(q);
 }
 
 // where sentences end in a piece of text: [where the stop is, where the next one begins]. “Mr.” and initials do not end one.
