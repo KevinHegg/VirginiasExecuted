@@ -29,7 +29,7 @@ const personOf = c => c[4].map(p => K[p]); // the first things are the people ex
 /* files */
 const SRC = window.WALL_SRC || { scan: (i, f) => Promise.resolve(f), marks: i => fetch('data/wall-pos/' + C[i][0] + '.json').then(r => { if (!r.ok) throw r.status; return r.json(); }) };
 let TX = null, MK = null, loading = null;
-const text = () => loading || (loading = new Promise((yes, no) => { const s = el('script'); s.src = 'data/wall-text.js?v=2029b'; s.onload = () => { TX = window.WALL_TEXT.text; MK = window.WALL_TEXT.marks; yes(); }; s.onerror = () => { loading = null; no(); }; document.head.append(s); }));
+const text = () => loading || (loading = new Promise((yes, no) => { const s = el('script'); s.src = 'data/wall-text.js?v=2029c'; s.onload = () => { TX = window.WALL_TEXT.text; MK = window.WALL_TEXT.marks; yes(); }; s.onerror = () => { loading = null; no(); }; document.head.append(s); }));
 const places = new Map();
 const where = i => { if (!places.has(i)) places.set(i, SRC.marks(i).then(p => { const at = new Map(); for (const [part, y, h, l] of p.at) for (let q = 0; q < l.length; q += 3) at.set(l[q], [part, l[q + 1], y, l[q + 2], h]); p.word = at; return p; }).catch(() => null)); return places.get(i); };
 
@@ -292,6 +292,7 @@ function web(was) {
   const [mine, left] = kin(f, room); left_ = left; if (S.j != null && !mine.some(x => x.j === S.j)) mine.push({ j: S.j });
   seenK.set(f, 'focus'); mine.forEach(x => { seenK.set(x.j, 'near'); tie(f, x.j, 'near'); });
   trail.slice(0, -1).reverse().forEach((k, q) => { if (!seenK.has(k)) seenK.set(k, 'trail'); else if (k !== f) seenK.set(k, 'near trail'); if (q < 4) kin(k, q ? 2 : 4)[0].forEach(x => { if (!seenK.has(x.j)) seenK.set(x.j, 'far'); tie(k, x.j, 'far'); }); });
+  if (aim === 'all') mine.slice(0, NW < 600 ? 8 : 12).forEach(x => { const y = kin(x.j, 6)[0].find(y => !seenK.has(y.j)); if (y) { seenK.set(y.j, 'far'); tie(x.j, y.j, 'far'); } }); // zoomed out, one step further from each word
   trail.forEach((k, q) => { if (q) tie(trail[q - 1], k, 'path'); });
   // strings between the others, where they come up together more than by chance
   const l = [...seenK.keys()], count = {}, cross = []; for (let a = 0; a < l.length; a++) for (let b = a + 1; b < l.length; b++) { if (l[a] === f || l[b] === f) continue; const s = shared(l[a], l[b]).length; if (s) cross.push([s / Math.sqrt(thing(l[a])[IDS].length * thing(l[b])[IDS].length), l[a], l[b]]); }
@@ -309,7 +310,7 @@ function web(was) {
   free = false; if (calm) { for (let q = 0; q < 320; q++) sim.tick(); fit(1); live.forEach(q => { q.a = 1; }); paint(); } else run(); head();
 }
 function touch_(l) { // words are wide, so they push apart as boxes, not circles
-  const f = al => { for (let z = 0; z < 2; z++) for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) { const a = l[i], b = l[j], dx = b.x + b.vx - a.x - a.vx, dy = b.y + b.vy - a.y - a.vy, ox = (a.w + b.w) / 2 + 9 - Math.abs(dx), oy = (a.h + b.h) / 2 + 9 - Math.abs(dy); if (ox <= 0 || oy <= 0) continue; const wa = a.role === 'focus' ? .15 : .5, wb = b.role === 'focus' ? .15 : .5; if (ox < oy) { const p = (dx < 0 ? -ox : ox) * .7; a.vx -= p * wa; b.vx += p * wb; } else { const p = (dy < 0 ? -oy : oy) * .7; a.vy -= p * wa; b.vy += p * wb; } } }; return f;
+  const f = al => { for (let z = 0; z < 2; z++) for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) { const a = l[i], b = l[j], dx = b.x + b.vx - a.x - a.vx, dy = b.y + b.vy - a.y - a.vy, gap = a.role === 'focus' || b.role === 'focus' ? 42 : 9, ox = (a.w + b.w) / 2 + gap - Math.abs(dx), oy = (a.h + b.h) / 2 + gap - Math.abs(dy); if (ox <= 0 || oy <= 0) continue; const wa = a.role === 'focus' ? .15 : .5, wb = b.role === 'focus' ? .15 : .5; if (ox < oy) { const p = (dx < 0 ? -ox : ox) * .7; a.vx -= p * wa; b.vx += p * wb; } else { const p = (dy < 0 ? -oy : oy) * .7; a.vy -= p * wa; b.vy += p * wb; } } }; return f;
 }
 function run() { cancelAnimationFrame(tick_); const step = () => { if (under_(S) !== 'web') return; if (sim.alpha() > .004) sim.tick(); const still = fit(.09); let on = sim.alpha() > .004 || !still || !!held_; nodes.forEach(q => { const t = q.out ? 0 : 1; q.a += (t - q.a) * .16; if (Math.abs(t - q.a) > .02) on = true; }); paint(); if (on) tick_ = requestAnimationFrame(step); }; tick_ = requestAnimationFrame(step); }
 const stir = a => { sim.alpha(Math.max(sim.alpha(), a)); run(); };
@@ -341,7 +342,7 @@ net.addEventListener('wheel', e => { e.preventDefault(); zoom(spot(e), cam.z * M
 /* around the edge: which kinds to show, and a way back to all of it */
 function head() {
   const k = $('kinds'); k.replaceChildren(); [['thing', 'Things'], ['person', 'People'], ['place', 'Places']].forEach(([t, x]) => { const b = btn(x, () => { if (show_[t] && Object.values(show_).filter(Boolean).length < 2) return; show_[t] = !show_[t]; web({ ...S }); }, t); b.setAttribute('aria-pressed', show_[t]); k.append(b); });
-  const r = $('reach'); r.replaceChildren(btn('Back to wall', () => go({ v: 'home', k: null }), 'towall')); if (left_) r.append(btn('More words', () => press({ k: S.k }), 'mv')); if ((S.path || []).length) r.append(btn(aim === 'all' ? 'Closer' : 'My path', () => { aim = aim === 'all' ? null : 'all'; free = false; head(); run(); }, 'mv'));
+  const r = $('reach'); r.replaceChildren(btn('Back to wall', () => go({ v: 'home', k: null }), 'towall')); if (left_) r.append(btn('More words', () => press({ k: S.k }), 'mv')); const out = aim !== 'all', z = btn(null, () => { aim = out ? 'all' : null; web({ ...S }); $('reach').querySelector('.zm').focus({ preventScroll: true }); }, 'zm', out ? 'Zoom out' : 'Zoom in'); z.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8 21 21M7.3 10.5h6.4' + (out ? '' : 'M10.5 7.3v6.4') + '"/></svg>'; r.append(z);
 }
 const both = () => { const k = thing(S.k)[IDS]; if (S.j == null) return k; const o = new Set(thing(S.j)[IDS]); return k.filter(i => o.has(i)); };
 function say() {
@@ -367,6 +368,7 @@ function near(i) { // the pair of mentions that stand closest together
 function quote(i, m, len) { // a stretch of the transcript around a mention, both things marked
   const t = TX[i]; let a = Math.max(0, m[0] - len * .5 | 0), b = Math.min(t.length, m[0] + m[1] + len * .6 | 0);
   const lo = Math.max(0, a - 60), first = stops(t.slice(lo, m[0]) + 'A').pop(); if (first) a = lo + first[1]; else if (a) a = t.indexOf(' ', a) + 1;
+  if (len < 100 && m[0] + m[1] - a > 56) a = Math.min(m[0], t.indexOf(' ', Math.max(a, m[0] - 30)) + 1); // a slip shows two lines, so the word has to be in them
   if (b < t.length) { const e = stops(t.slice(m[0] + m[1], b + 50)).find(x => x[0] > 20); b = e ? m[0] + m[1] + e[0] : t.lastIndexOf(' ', b); } b = Math.max(b, m[0] + m[1]);
   const p = el('p', null, 'q'), s = [...mentions(i, S.k).map(x => [...x, '']), ...mentions(i, S.j).map(x => [...x, 'two'])].filter(x => x[0] >= a && x[0] + x[1] <= b).sort((x, y) => x[0] - y[0]); let at = a; if (a && !/[.?!”"] $/.test(t.slice(a - 2, a))) p.append('…');
   for (const [x, l, c] of s) { if (x < at) continue; p.append(t.slice(at, x), el('mark', t.slice(x, x + l), c)); at = x + l; } p.append(t.slice(at, b)); if (b < t.length && !/[.?!”"]$/.test(t.slice(0, b))) p.append('…'); return [p, a, b];
@@ -377,7 +379,7 @@ async function pump() { if (pumping > 1) return; const v = line.shift(); if (!v)
 const load = src => new Promise((yes, no) => { const m = new Image(); m.onload = () => yes(m); m.onerror = no; m.src = src; });
 async function strip(v) {
   const i = +v.dataset.i, p = await where(i), first = near(i)[0] || near(i)[1], bx = boxes(i, p, S.k), by = S.j != null ? boxes(i, p, S.j) : [], b = first && (bx.find(x => x.at === first[0]) || bx[0] || by[0]);
-  if (!b) { v.remove(); return; } const lone = v.nextSibling; if (b.at !== first[0] && bx.includes(b) && lone && lone.className === 'q') { const m = mentions(i, S.k).find(x => x[0] === b.at); if (m) lone.replaceWith(quote(i, m, 130)[0]); } const [part, x, y, w, h] = b[0], W = v.clientWidth, H0 = v.clientHeight, m = await load(await SRC.scan(i, C[i][8][part])); if (!v.isConnected) return;
+  if (!b) { v.remove(); return; } const lone = v.nextSibling; if (b.at !== first[0] && bx.includes(b) && lone && lone.className === 'q') { const m = mentions(i, S.k).find(x => x[0] === b.at); if (m) lone.replaceWith(quote(i, m, wide() ? 130 : 78)[0]); } const [part, x, y, w, h] = b[0], W = v.clientWidth, H0 = v.clientHeight, m = await load(await SRC.scan(i, C[i][8][part])); if (!v.isConnected) return;
   const s = Math.max(W / 1000, Math.min(15 / Math.max(p.line, 2), W / 70)), ww = W / s, hh = H0 / s, x0 = Math.max(0, Math.min(1000 - ww, x + w / 2 - ww / 2)), y0 = Math.max(0, Math.min(p.tall[part] * 1000 - hh, y + h / 2 - hh / 2)), r = m.naturalWidth / 1000;
   v.width = W * DPR; v.height = H0 * DPR; const g = v.getContext('2d'); g.fillStyle = '#e9e6dc'; g.fillRect(0, 0, v.width, v.height); g.imageSmoothingQuality = 'high'; g.scale(DPR * s, DPR * s); g.translate(-x0, -y0); g.drawImage(m, x0 * r, y0 * r, ww * r, hh * r, x0, y0, ww, hh); g.globalCompositeOperation = 'multiply';
   for (const [l, c] of [[by, '#8fd3ee'], [bx, '#ffd257']]) { g.fillStyle = c; l.forEach(q => q.forEach(z => { if (z[0] === part) g.fillRect(z[1] - p.line * .15, z[2] - z[4] * .07, z[3] + p.line * .3, z[4] * 1.14); })); } v.classList.add('ok');
