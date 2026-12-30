@@ -365,6 +365,12 @@ def build_kin(rows, executions, articles):
                     continue
             if 'Public certificate derivative' not in row.get('note', ''):
                 row['note'] = note
+    # The working notes stay in the sheet. The site prints plain wording for the ones listed here.
+    with open(os.path.join(ROOT, 'tools', 'family-notes.json')) as src:
+        for uid, note in json.load(src)['notes'].items():
+            if uid not in out:
+                sys.exit('tools/family-notes.json: no family record for ' + uid)
+            out[uid]['note'] = note
     recs = [out[e] for e in sorted(out)]
     # An obituary usually prints the survivors' names. Where a relative is withheld, keep the reference off the site.
     for k in recs:

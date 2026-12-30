@@ -40,3 +40,6 @@
 .due-page .due-two th,.due-page .due-two td{text-align:left;vertical-align:top;padding:.5rem .7rem .5rem 0;border-bottom:1px solid var(--rule);line-height:1.4;font-weight:400}
 .due-page .due-two thead th{font-weight:600}
 .due-page .due-two tbody th{width:26%;color:var(--ink-2)}
+
+/* The five findings sit on one row when there is room, and never leave one alone. */
+@media(min-width:70rem){#life .due-find,.due-find{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1rem 1.6rem}}

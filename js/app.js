@@ -253,7 +253,8 @@
   }
   each('[data-stat]', function (n) {
     var k = n.getAttribute('data-stat');
-    if (S[k] !== undefined && S[k] !== '') { n.textContent = typeof S[k] === 'number' && S[k] > 999 ? S[k].toLocaleString('en-US') : S[k]; }
+    /* cutoff is a year, so it takes no comma */
+    if (S[k] !== undefined && S[k] !== '') { n.textContent = typeof S[k] === 'number' && S[k] > 999 && k !== 'cutoff' ? S[k].toLocaleString('en-US') : S[k]; }
   });
   api.S = S;
 
@@ -1467,7 +1468,7 @@
           fPardon.checked && trialNote(e) ? el('span',{class:'res-trial',text:trialNote(e)}) : null]),
         el('span', { class: 'res-side' }, [
           el('span', { class: 'st st-' + cat(e), text: 'Body: ' + statusWord(e) }),
-          e.n ? el('span', { class: 'res-n', text: plural(e.n, 'press item') }) : null
+          e.n ? el('span', { class: 'res-n nowrap', text: plural(e.n, 'press item') }) : null
         ])
       ]);
       list.appendChild(el('li', null, [b]));

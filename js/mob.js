@@ -137,10 +137,11 @@
   const ex = Object.entries(P.reduce((m, p) => { m[p.year] = (m[p.year] || 0) + 1; return m; }, {})).map(([y, n]) => [+y, n]);
   const S = [['People lynched', D.lynched], ['People threatened with lynching', D.threatened], ['People executed', ex]].map(([n, d]) => [n, years.map(y => five(d, y))]);
   const host = $('mob-chart');
-  if (host) {
-    const W = 380, C = W / years.length, max = Math.max(...S.flatMap(s => s[1])), U = 100 / max, X = y => (y - 1880) / 5 * C;
+  /* Drawn at the width it is shown, so that the labels stay the size of the text around them. */
+  function chart() {
+    const W = Math.max(300, Math.min(736, host.clientWidth || 380)), C = W / years.length, max = Math.max(...S.flatMap(s => s[1])), U = 100 / max, X = y => (y - 1880) / 5 * C;
     const label = S.map(([n, v]) => { const m = Math.max(...v), i = v.indexOf(m); return `${n}: most in ${years[i]} to ${years[i] + 4}, ${m}`; }).join('. ');
-    const s = svg('svg', { class: 'mob-svg', viewBox: `0 0 ${W} 446`, role: 'img', 'aria-label': 'Counts for each five years. ' + label + '.' }); s.style.maxWidth = '46rem';
+    const s = svg('svg', { class: 'mob-svg', viewBox: `0 0 ${W} 446`, role: 'img', 'aria-label': 'Counts for each five years. ' + label + '.' }); s.style.maxWidth = W + 'px';
     [[1894, '1894 law'], [1908, '1908 electric chair']].forEach(([y, t], i) => {
       s.append(svg('line', { class: 'mark', x1: X(y), x2: X(y), y1: 20, y2: 428 }), svg('text', { x: i ? X(y) - 4 : X(y) + 4, y: 12, 'text-anchor': i ? 'start' : 'end' }, t));
     });
@@ -151,7 +152,13 @@
       s.append(svg('text', { x: W, y: base - 72, 'text-anchor': 'end', class: 'big' }, n), svg('text', { x: W, y: base - 55, 'text-anchor': 'end' }, `most: ${m}, ${years[i]}–${String(years[i] + 4).slice(2)}`));
     });
     [1880, 1900, 1920, 1940].forEach(y => s.append(svg('text', { x: X(y), y: 443 }, String(y)))); s.append(svg('text', { x: W, y: 443, 'text-anchor': 'end' }, '1964'));
-    host.append(s);
+    host.replaceChildren(s);
+  }
+  if (host) {
+    let wide = 0;
+    const redraw = () => { if (Math.abs(host.clientWidth - wide) > 12) { wide = host.clientWidth; chart(); } };
+    chart(); wide = host.clientWidth; addEventListener('resize', redraw);
+    if (window.ResizeObserver) { new ResizeObserver(redraw).observe(host); }
     if ($('mob-table')) {
       const t = node('table'), hr = node('tr'); ['Years', 'Lynched', 'Threatened', 'Executed'].forEach(x => { const th = node('th', x); th.scope = 'col'; hr.append(th); }); t.append(hr);
       years.forEach((y, i) => { const r = node('tr'); [`${y}–${String(y + 4).slice(2)}`, ...S.map(q => String(q[1][i]))].forEach(x => r.append(node('td', x))); t.append(r); });

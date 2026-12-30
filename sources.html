@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Source files and research data · Virginia’s Executed</title>
   <link rel="stylesheet" href="css/site.css?v=2027a">
-  <link rel="stylesheet" href="css/source-library.css?v=2027a">
+  <link rel="stylesheet" href="css/source-library.css?v=2030a">
   <link rel="stylesheet" href="css/reading.css?v=2027a">
   <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="css/menu.css?v=2027a">
@@ -18,22 +18,33 @@
     <header class="library-header">
       <p class="eyebrow">Virginia’s Executed: Trials and Remains</p>
       <h1>Source files and research data</h1>
-      <p>Browse the images and PDFs held on this site. The inventory lists each file separately, including alternate scans, details and individual pages. Some files have yet to be linked to a person.</p>
+      <p>Every image and PDF on this site is listed here, one file at a time. That includes second copies, close-ups and single pages.</p>
     </header>
     <section class="library-downloads" aria-labelledby="downloads-title">
       <h2 id="downloads-title">Download research data</h2>
-      <p><a class="library-primary" href="data/research-register.csv" download>Research register (CSV)</a> <a href="data/source-assets.csv" download>Source file inventory (CSV)</a></p>
-      <p>Each row gives one person’s name, execution date, recorded offense, disposition and sources. An offense may reflect an allegation. Consult the court record for the verdict and sentence. The full exports include transcriptions and additional fields.</p>
-      <p class="library-links"><a href="data/executions.csv" download>Full execution data</a> · <a href="data/articles.csv" download>Newspaper entries and text</a> · <a href="data/certificates.csv" download>Death record metadata</a> · <a href="data/appeals.csv" download>Court decisions</a> · <a href="data/evidence-audit.csv" download>Evidence audit</a> · <a href="data/hegg-index.csv" download>Hegg’s newspaper index</a></p>
+      <p>Each file opens in a spreadsheet program. A recorded offense may be only an accusation. Check the court record for the verdict and sentence.</p>
+      <ul class="download-list">
+        <li><a href="data/research-register.csv" download>Research register</a><span>One row for each person: date, offense, what happened to the body, and sources</span></li>
+        <li><a href="data/executions.csv" download>Full execution data</a><span>The same people, with every field</span></li>
+        <li><a href="data/articles.csv" download>Newspaper articles</a><span>Every entry, with its transcript</span></li>
+        <li><a href="data/certificates.csv" download>Death records</a><span>What each certificate or register says</span></li>
+        <li><a href="data/court.csv" download>Court papers</a><span>Transcripts of the Halifax papers</span></li>
+        <li><a href="data/appeals.csv" download>Appeals</a><span>Court opinions, by person</span></li>
+        <li><a href="data/due-process-facts.csv" download>Juries, lawyers and time</a><span>One row for each fact, with its source</span></li>
+        <li><a href="data/mob.csv" download>Mob threats</a><span>Executed people who had first been threatened with lynching</span></li>
+        <li><a href="data/next-steps.csv" download>Records to request</a><span>Where each unread record is held</span></li>
+        <li><a href="data/hegg-index.csv" download>Hegg’s newspaper index</a><span>His clippings on executions for rape</span></li>
+        <li><a href="data/evidence-audit.csv" download>Evidence audit</a><span>What supports each case file</span></li>
+        <li><a href="data/source-assets.csv" download>List of files</a><span>Every image and PDF on this site</span></li>
+      </ul>
     </section>
     <section aria-labelledby="files-title">
-      <h2 id="files-title">Archival image and document files</h2>
-      <p>Some newspaper images lack a verified match to the cited article. A filename alone cannot establish a citation. The evidence counts exclude these images. See the <a href="data/capture-reconciliation.csv" download>list of newspaper images and matches (CSV)</a> and the <a href="https://github.com/KevinHegg/VirginiasExecuted/blob/main/research/website-audit.md">inventory audit</a>.</p>
+      <h2 id="files-title">Images and documents</h2>
+      <p>We have not yet matched some newspaper images to an article, and we leave those out of the counts. See the <a href="data/capture-reconciliation.csv" download>list of newspaper images and matches (CSV)</a> and the <a href="https://github.com/KevinHegg/VirginiasExecuted/blob/main/research/website-audit.md">inventory audit</a>.</p>
       <div class="library-filters" role="search">
-        <label>Search file, name, date, article ID, or citation<input type="search" id="source-query" placeholder="e.g. Pannell, A0556, 1932"></label>
-        <label>Type<select id="source-type"><option value="">All types</option></select></label>
-        <label>Access status<select id="source-status"><option value="">All statuses</option></select></label>
-        <button type="button" id="source-clear">Clear filters</button>
+        <label>Name, newspaper, date or article number<input type="search" id="source-query" placeholder="e.g. Pannell 1932"></label>
+        <label>Kind of file<select id="source-type"><option value="">All files</option></select></label>
+        <button type="button" id="source-clear">Clear</button>
       </div>
       <p id="source-summary" role="status">Loading the public inventory…</p>
       <div id="source-results" class="library-results"></div>
@@ -73,6 +84,6 @@
   </main>
   <script src="js/menu.js?v=2029b"></script>
 <script src="js/chronicle-views.js?v=2029a" defer></script>
-  <script src="js/source-library.js?v=2027a" defer></script>
+  <script src="js/source-library.js?v=2030a" defer></script>
 </body>
 </html>

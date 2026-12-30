@@ -14,11 +14,17 @@
 .next-head h4{font:600 1.13rem/1.35 var(--serif);margin:0;flex:1 1 20rem}
 .next-status{font:500 .76rem/1.4 var(--mono);color:var(--red)}
 .next-status.is-asked{color:var(--ink-2)}
-.next-card dl{margin:.7rem 0 0}
-.next-card dl>div{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.2rem 1rem;margin:.35rem 0}
-.next-card dt{font:500 .76rem/1.75 var(--mono);color:var(--ink-2)}
-.next-card dd{margin:0;line-height:1.5;max-width:70ch}
-.next-card dd.next-where{font-weight:600}
+.next-ask,.next-why{margin:.45rem 0 0;line-height:1.5;max-width:70ch}
+.next-why{color:var(--ink-2)}
+.next-why b{font-weight:600}
+.next-find{margin:.35rem 0 0}
+.next-find summary{cursor:pointer;padding:.55rem 0;font-size:.95rem;color:var(--ink-2)}
+.next-find dl{margin:0 0 .4rem}
+.next-find dl>div{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.2rem 1rem;margin:.3rem 0}
+.next-find dt{font:500 .76rem/1.75 var(--mono);color:var(--ink-2)}
+.next-find dd{margin:0;line-height:1.5;max-width:70ch}
+.next-find dd.next-where{font-weight:600}
+.next-find p{margin:.2rem 0 .6rem;font-size:.95rem}
 .next-links{display:flex;flex-wrap:wrap;gap:.1rem 1.2rem;margin:.6rem 0 0;font-size:.95rem}
 .next-links a{padding:.3rem 0}
 .next-boxes details{border-top:1px solid var(--rule)}
@@ -29,5 +35,5 @@
 .next-downloads{margin-top:3rem}
 .next-page [hidden]{display:none!important}
 .next-page button:focus-visible,.next-page summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-@media(max-width:34rem){.next-card dl>div{grid-template-columns:minmax(0,1fr);gap:0;margin:.55rem 0}}
+@media(max-width:34rem){.next-find dl>div{grid-template-columns:minmax(0,1fr);gap:0;margin:.45rem 0}}
 @media print{.next-jump,.next-filter,.library-nav,.next-downloads{display:none}.next-card{break-inside:avoid}}

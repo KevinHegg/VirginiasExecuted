@@ -5,6 +5,7 @@ Fixed totals are snapshots of the data. When a rebuild changes one, check the ne
 from pathlib import Path
 import os
 import re
+import subprocess
 import sys
 from playwright.sync_api import sync_playwright
 
@@ -593,6 +594,8 @@ def check_next_steps(page, width):
 def check_methods(page, width):
     page.goto(METHODS)
     assert page.locator('#ai #ev-rates tr').count()==2
+    if width == 390:
+        subprocess.run([sys.executable, str(ROOT / 'tools' / 'sync_stats.py'), '--check'], check=True)
     assert '341 newspaper entries' in page.locator('#ai').text_content()
     assert '207 distinct Newspapers.com clippings' in page.locator('#ai').text_content()
     assert 'Newspaper' not in page.inner_text('#ai table.ba')

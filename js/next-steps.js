@@ -16,14 +16,22 @@
     const head = node('div', null, 'next-head');
     head.append(node('h4', s.title));
     head.append(node('span', s.status === 'Asked' ? s.status + ' ' + day(s.asked) : s.status, 'next-status' + (s.status === 'Not yet asked' ? '' : ' is-asked')));
-    const dl = node('dl');
-    row(dl, 'Request', s.ask); row(dl, 'Location', s.where, 'next-where'); row(dl, 'Format', s.form); row(dl, s.status === 'Received' ? 'What it shows' : 'May show', s.why);
-    el.append(head, dl);
-    if (s.people.length || s.link) {
-      const p = node('p', null, 'next-links');
-      s.people.forEach(x => p.append(link(D.names[x] + ', case file', 'index.html#r-' + x)));
-      if (s.link) { p.append(link('Catalog or source', s.link)); }
-      el.append(p);
+    const got = s.status === 'Received';
+    el.append(head, node('p', s.ask, 'next-ask'));
+    if (s.why) { const w = node('p', null, 'next-why'); w.append(node('b', got ? 'What it shows. ' : 'It may show. '), s.why); el.append(w); }
+    const p = node('p', null, 'next-links');
+    if (got) {
+      const paper = (window.GTD_COURT || []).find(c => s.people.includes(c.eid));
+      if (paper) { p.append(link('Read the papers', 'index.html#court-' + paper.id)); }
+    }
+    s.people.forEach(x => p.append(link(D.names[x] + ', case file', 'index.html#r-' + x)));
+    if (p.childElementCount) { el.append(p); }
+    if (s.where || s.form || s.link) {
+      const d = node('details', null, 'next-find'), dl = node('dl');
+      d.append(node('summary', 'Where to find it'));
+      row(dl, 'Location', s.where, 'next-where'); row(dl, 'Format', s.form); d.append(dl);
+      if (s.link) { const c = node('p'); c.append(link('Open the catalog or source', s.link)); d.append(c); }
+      el.append(d);
     }
     return el;
   }
@@ -77,5 +85,7 @@
   }
   buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.show)));
   show('');
+  /* A printed list needs the box and folder numbers. */
+  addEventListener('beforeprint', () => document.querySelectorAll('.next-find').forEach(d => { d.open = true; }));
   if (location.hash) { const t = $(location.hash.slice(1)); if (t) { t.scrollIntoView(); } }
 })();

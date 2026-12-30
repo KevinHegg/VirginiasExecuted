@@ -24,7 +24,8 @@
       law: L.length, lawnone: law('none').length, lawday: law('day').length, lawdays: law('days').length,
       jur: J.length, juryes: jury('yes', 0, 9999).length, jurold: jury('yes', 1880, 1900).length, juroldall: jury('yes', 1880, 1900).length + jury('no', 1880, 1900).length,
       jurnew: jury('yes', 1901, 1962).length, jurnewall: jury('yes', 1901, 1962).length + jury('no', 1901, 1962).length }[n.dataset.due];
-    n.textContent = n.dataset.word !== undefined && WORDS[v] ? WORDS[v] : v;
+    const t = n.dataset.word !== undefined && WORDS[v] ? WORDS[v] : String(v);
+    n.textContent = n.dataset.cap !== undefined ? t[0].toUpperCase() + t.slice(1) : t;
   });
 
   function cite(q) {
