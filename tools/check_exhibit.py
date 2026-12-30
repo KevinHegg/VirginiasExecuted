@@ -89,7 +89,7 @@ def check(browser, width):
         [...document.querySelectorAll('a[href^="#"]')].every(a=>!a.hash ||
           (a.hash.startsWith('#r-') ? ids.has(a.hash.slice(3)) : a.hash.startsWith('#court-CP') ? GTD_COURT.some(x=>'#court-'+x.id===a.hash) : a.hash.startsWith('#news-') ? GTD_DATA.articles.some(x=>x.id===a.hash.slice(6)) : document.getElementById(a.hash.slice(1))));
     }""")
-    assert page.locator('#ev-bars b').all_text_contents()==page.evaluate("[GTD_EVIDENCE.clips.length,GTD_CERTS.length,GTD_EVIDENCE.catalog.length,GTD_EVIDENCE.courts.length,GTD_COURT.length,12,1,6,2].map(n=>n.toLocaleString('en-US'))")
+    assert page.locator('#ev-bars b').all_text_contents()==page.evaluate("[GTD_EVIDENCE.clips.length,GTD_CERTS.length,GTD_EVIDENCE.catalog.length,GTD_EVIDENCE.courts.length,GTD_COURT.length,GTD_EVIDENCE.counts.originals,1,6,GTD_EVIDENCE.counts.laws].map(n=>n.toLocaleString('en-US'))")
     assert page.locator('#ev-text').count()==0
     assert page.locator('#disposition-list button').count()==75
     page.click('#disposition-review summary')

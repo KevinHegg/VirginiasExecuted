@@ -198,6 +198,8 @@
   var papers = {};
   AR.forEach(function (a) { papers[a.paper.replace(/\s*\(.*\)\s*/, '').replace(/^The /, '').trim().toLowerCase()] = 1; });
   S.n_papers = Object.keys(papers).length;
+  /* The inventory in js/evidence.js counts the sources. */
+  if (window.GTD_EVIDENCE) { Object.keys(GTD_EVIDENCE.counts).forEach(function (k) { S['src_' + k] = GTD_EVIDENCE.counts[k]; }); }
   S.n_mapped = count(V, function (e) { return !!e.fips; });
   S.n_unmapped = S.n_exec - S.n_mapped;
   // Only a named school establishes a link to a particular city.

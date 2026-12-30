@@ -81,7 +81,15 @@ assert.deepEqual(twice,[],'One printing is counted twice');
 for(const [first] of clips) for(const file of [first.clip,...(first.clip_more||'').split(' ').filter(Boolean)])
   assert(manifest?manifest[file]>0:fs.existsSync(path.join(__dirname,'..',file)),file);
 const say=n=>n.toLocaleString('en-US');
-const printed={'index.html':[`shows ${say(clips.length)} distinct newspaper clippings`],'ai.html':[`shows ${say(clips.length)} distinct newspaper clippings`],
+// The source counts on both pages come from GTD_EVIDENCE.counts. tools/sync_stats.py writes them.
+const sources=GTD_EVIDENCE.counts;
+assert.equal(sources.clips_hegg+sources.clips_ai+sources.clips_clerk,sources.clips);
+for(const [page,least] of [['index.html',7],['ai.html',13]]){
+  const found=[...fs.readFileSync(path.join(__dirname,'..',page),'utf8').matchAll(/data-stat="src_(\w+)">([^<]*)</g)];
+  assert(found.length>=least,`${page} should print the source counts`);
+  for(const [,k,v] of found) assert.equal(v,say(sources[k]),`${page}: ${k}`);
+}
+const printed={
   'README.md':[`${say(GTD_DATA.articles.length)} newspaper entries, ${say(clips.length)} distinct readable clippings`],
   'research/review.md':[`Of ${say(GTD_DATA.articles.length)} newspaper catalog rows`,`represent ${say(clips.length)} distinct clippings`]};
 for(const [page,lines] of Object.entries(printed)) for(const line of lines)

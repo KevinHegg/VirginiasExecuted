@@ -79,7 +79,34 @@
     return {e,items,scans,death,court,originalCourtLinks,confirmedCourt,urls,missing,weak,before,mismatch,storage,flags,note,classified,all};
   });
   const byId=new Map(audit.map(r=>[r.e.id,r]));
-  w.GTD_EVIDENCE={audit,byId,clips,texts,courts,catalog,provisional,key,eligible,direct,readable};
+  // Laws read for the site. A file name means that a picture of the page is shown here.
+  const MJC='https://modelingjimcrow.virginia.edu/', CODE='https://archive.org/details/';
+  const laws=[
+    ['1884','Chapter 48 · Creates the Board and gives it the executed','img/acts-1884-chapter-48.jpg'],
+    ['1894','Chapter 32 · Makes attempted rape a capital crime',MJC+'volume/1893-94/law/32'],
+    ['1908','Chapter 398 · The electric chair and a family’s claim','https://storage.courtlistener.com/recap/gov.uscourts.vaed.454385/gov.uscourts.vaed.454385.19.12.pdf#page=3'],
+    ['1919','Code, section 4946 · Withholds the claim where the execution was for rape','img/code-1919-section-4946.jpg'],
+    ['1919','Code, section 1731 · Lets kin claim any body',CODE+'codevirginia00unkngoog'],
+    ['1928','Chapter 82 · Re-enacts section 1731',MJC+'node/50673'],
+    ['1946','Chapter 23 · Removes the exception for rape',MJC+'volume/1946/law/23'],
+    ['1948','Chapter 76 · Unclaimed bodies only',MJC+'node/66456'],
+    ['1948','Chapter 19 · Transfer of the Board’s duties','img/code-1948-chapter-19.jpg']
+  ];
+  // Marcellus and Sam share the same court orders, so records are grouped by their address.
+  const originals=groups(audit.flatMap(r=>r.originalCourtLinks.map(url=>({r,url}))),x=>x.url);
+  // Who a clipping came from: Hegg's earlier collections, the Halifax clerk's office, or work with the assistants.
+  const early=['A0070','A0088','A0091','A0209'];
+  const hegg=g=>g.some(a=>/Kevin Hegg/.test([a.by,a.archive].join(' '))||early.includes(a.id));
+  const clerk=g=>!hegg(g)&&g.some(a=>/^Halifax County Circuit Court Clerk/.test(a.by||''));
+  const PHOTOS=6, REPORTS=1, HEGG_DEATHS=21;
+  const counts={clips:clips.length,clips_hegg:clips.filter(hegg).length,clips_clerk:clips.filter(clerk).length,deaths:deaths.length,
+    courts:courts.length,originals:originals.length,papers:papers.length,laws:laws.length,photos:PHOTOS,catalog:catalog.length};
+  counts.clips_ai=counts.clips-counts.clips_hegg-counts.clips_clerk;
+  counts.deaths_ai=counts.deaths-HEGG_DEATHS;
+  counts.total=counts.clips+texts.length+counts.deaths+counts.courts+counts.originals+counts.papers+counts.laws+PHOTOS+REPORTS;
+  counts.hegg=counts.clips_hegg+HEGG_DEATHS;
+  counts.ai=counts.clips_ai+counts.deaths_ai+counts.courts+counts.originals;
+  w.GTD_EVIDENCE={audit,byId,clips,texts,courts,catalog,provisional,key,eligible,direct,readable,counts};
   if(!w.document) return;
   const host=document.getElementById('ev-bars');
   if(!host) return;
@@ -129,7 +156,6 @@
   const seen=new Set(clips.flatMap(g=>g.map(a=>a.clip)));
   const leads=groups(articles.filter(a=>a.clip&&!eligible(a)&&!seen.has(a.clip)),key);
   const photos=[['1893','Sixth Club','1892'],['1898–99','Eighth Club','1898'],['1899–1900','Sixth Club','1899'],['1909','Third Club','1908'],['1899–1900','Medical College of Virginia, Class No. 1','mcv-1899'],['1910','Medical College of Virginia, sophomores','mcv-1910']];
-  const laws=[['1884','Chapter 48 · Distribution of bodies','acts-1884-chapter-48'],['1948','Chapter 19 · Transfer of the Board’s duties','code-1948-chapter-19']];
   const categories=[
     ['press','Newspaper clippings','On site',newspaper(clips),'Each clipping has accompanying text. Some transcripts cover only part of an article. Search by name, phrase, date or article ID.'],
     ['vital','Death records','On site',deaths.map(c=>row(byId.get(c.eid).e.name+' · '+c.date,c.form,()=>[
@@ -138,11 +164,11 @@
     ['files','Prison file descriptions','Library of Virginia',catalog.map(g=>row(g.map(x=>x.e.name).join(', '),g[0].e.date+' · '+g[0].url.split('/').pop(),()=>[link('Catalog entry',g[0].url),...g.map(x=>record(x.e))])),'Finding aids describe the folders. A catalog entry does not establish what a particular document says.'],
     ['court','Court entries','CourtListener',courts.map(g=>row(g[0].case+' · '+g[0].cite,[g[0].court,g[0].date.slice(0,4),g.some(provisional)?'Provisional identification':g[0].kind].join(' · '),()=>[link('CourtListener',g[0].url||'https://www.courtlistener.com/opinion/'+g[0].cluster+'/opinion/'),...people(g.map(a=>a.eid)).map(record)],g.map(a=>byId.get(a.eid).e.name).join(' '))),'Each opinion or order counts once, even when several people appear. Provisional matches rely on names and dates.'],
     ['papers','Court papers','On site',papers.map(p=>row(byId.get(p.eid).e.name+' · '+p.title,[p.date,p.kind,p.where].join(' · '),()=>[...p.scans.map((path,i)=>link(p.scans.length>1?(i?'Back':'Front'):'View scan',path)),link('Transcript','#court-'+p.id),record(byId.get(p.eid).e)],p.text)),'Papers from the courts that tried people executed by Virginia, with a transcript of each. Dates follow the documents.'],
-    ['early-court','Original court records','FamilySearch',audit.flatMap(r=>(r.originalCourtLinks||[]).map(url=>row(r.e.name+' · '+(r.e.trial.links.find(x=>x[1]===url)?.[0]||'Court record'),r.e.county,()=>[link('Original record',url),record(r.e)]))),'Original city, county and circuit court records. The Lynchburg sentences are corroborated by a shared burial entry. An execution-specific expense order confirms Anthony’s execution in 1868; the scheduled day is provisional.'],
+    ['early-court','Original court records','FamilySearch',originals.map(g=>row(g.map(x=>x.r.e.name).join(' and ')+' · '+(g[0].r.e.trial.links.find(x=>x[1]===g[0].url)?.[0]||'Court record'),g[0].r.e.county,()=>[link('Original record',g[0].url),...g.map(x=>record(x.r.e))])),'Original city, county and circuit court records. The Lynchburg sentences are corroborated by a shared burial entry. An execution-specific expense order confirms Anthony’s execution in 1868; the scheduled day is provisional.'],
     ['executive','Government report','On site',[row('Governor Swanson · 1910 clemency report','Virginia Senate Document No. 5, pp. 56–63',()=>[link('Original scan excerpt','img/research/swanson-1910-clemency-excerpt.pdf'),record(byId.get('anat-19080911-51113-01').e)])],'Original legislative report records clemency decisions and respites.'],
     ['text','Newspaper text only','On site',newspaper(texts),'Transcribed passages without an accompanying scan. Search the text or an article ID.'],
     ['photos','Dissection photographs','On site',photos.map(([year,name,id])=>row(year+' · '+name,'Group photograph with remains obscured',()=>[link('View with caption','#photo-'+id)])),'These photographs document teaching practices. The people on the tables remain unidentified. Two of the photographs come from Richmond and four from Charlottesville.'],
-    ['laws','Printed laws','On site',laws.map(([year,name,file])=>row(year,name,()=>[link('Read the page','img/'+file+'.jpg'),link('Legislative history','#law')])),'Scanned pages reproduced in the legislative history.']
+    ['laws','Laws','On site and online',laws.map(([year,name,href])=>row(year,name,()=>[link(/^img/.test(href)?'See the page':'Read the law',href),link('Legislative history','#law')])),'Acts and sections of the Code on the bodies of the executed. Three are pictured on this site. The others open at the archive that holds them.']
   ];
   const controls=[], panel=by('ev-panel'), query=by('ev-query'), list=by('ev-list'), count=by('ev-count');
   let current, items=[], page=0;
