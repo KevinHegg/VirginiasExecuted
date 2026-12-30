@@ -43,6 +43,7 @@ def main():
     rows = {}
     if args.master:
         from openpyxl import load_workbook
+        from credits import neutral
         book = load_workbook(args.master, read_only=True, data_only=True)
         for tab, cols in (('Articles', ('Article ID', 'Transcription', 'Reading', 'Issue date')),
                           ('Full texts - index clippings', ('Site ID', 'Full transcription', None, 'Date')),
@@ -55,7 +56,7 @@ def main():
             for r in lines:
                 r = tuple(r) + (None,) * (len(head) - len(r))
                 if r[at[0]]:
-                    rows[str(r[at[0]])] = [str(r[i] or '') if i is not None else 'Transcribed from clipping' for i in at[1:]]
+                    rows[str(r[at[0]])] = [str(neutral(r[i]) or '') if i is not None else 'Transcribed from clipping' for i in at[1:]]
     order = {}
     for key, a in batch.get('articles', {}).items():
         say = lambda m: bad.append(f'{key}: {m}')

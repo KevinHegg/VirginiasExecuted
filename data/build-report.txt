@@ -72,7 +72,7 @@ TO LOOK AT
   row held back:
     - 2 article rows have no issue date and are left off the site: A0609 (Unknown (capture suffix0)); A0610 (Unknown (capture suffix206))
   newspaper index:
-    - 0 citation-only entries remain in Kevin Hegg’s index after attaching readings.
+    - 0 citation-only entries remain in the original index after attaching readings.
 
 FULL REGISTER AND EVIDENCE
   Board or school 177, other 188, unresolved 119

@@ -39,8 +39,8 @@ window.GTDPress = (function () {
   var LEAD_NOTE = {
     summary: 'Summary only. Check the newspaper page before quoting.',
     search: 'Listed from a search result. The page has not been read.',
-    kevin: 'Kevin Hegg\u2019s note on his own Newspapers.com clipping. The clipping has not been transcribed here.',
-    quoted: 'As quoted in Kevin Hegg, \u201cUneven Justice.\u201d The quotation remains unverified against the newspaper page.'
+    original: 'A note from the original research on a Newspapers.com clipping. The clipping has not been transcribed here.',
+    quoted: 'As quoted in \u201cUneven Justice.\u201d The quotation remains unverified against the newspaper page.'
   };
   function cleanNote(s) { return String(s || '').replace(/\s*#\d+\.?/g, '').replace(/\s+/g, ' ').trim(); }
   /* Tabs: [{label, build(panel)}]. The first tab is shown; a panel is built the first time it is shown. */
@@ -254,12 +254,12 @@ window.GTDPress = (function () {
     if (fullScan && a.locator) card.appendChild(el('p',{class:'art-meta',text:a.locator.split(' | ').join(' · ')}));
     if (a.picture) card.appendChild(el('p',{class:'art-meta',text:a.picture}));
     if (a.index_note) card.appendChild(el('p', {class:'art-note',text:a.index_note}));
-    if (/Kevin Hegg/.test(a.by) && a.chk!=='kevin') {
-      var sourceCredit = /Newspapers\.com clipping/.test(a.by) ? 'Clipping saved by Kevin Hegg.' :
-        /Uneven Justice|chapter citation/.test(a.by) ? 'Cited by Kevin Hegg in “Uneven Justice.”' :
-        /original sheet/.test(a.by) ? 'Cited in Kevin Hegg’s Anatomical Board register.' :
-        /earlier newspaper index/.test(a.by) ? 'Listed in Kevin Hegg’s newspaper index.' :
-        'Source supplied by Kevin Hegg.';
+    if (/Original research/.test(a.by) && a.chk!=='original') {
+      var sourceCredit = /Newspapers\.com clipping/.test(a.by) ? 'Clipping saved during the original research.' :
+        /Uneven Justice|chapter citation/.test(a.by) ? 'Cited in “Uneven Justice.”' :
+        /original sheet/.test(a.by) ? 'Cited in the original Anatomical Board register.' :
+        /earlier newspaper index/.test(a.by) ? 'Listed in the original newspaper index.' :
+        'Source from the original research.';
       card.appendChild(el('p',{class:'art-note',text:sourceCredit}));
     }
     if (topic && !/^\[/.test(topic)) { card.appendChild(el('p', { class: 'art-note', text: 'Headline: ' + topic })); }

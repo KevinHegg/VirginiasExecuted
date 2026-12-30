@@ -34,15 +34,15 @@ The files in `data/` are generated. Never edit them by hand. The source is a pri
    Always run `audit_evidence.cjs` after `export_research.py`. Both write `data/research-register.csv`, and only the second version is complete.
    `sync_stats.py` writes the counts into `ai.html` and `index.html`. The AI page has no script that updates them.
    `build_mob.py` needs two private lists (README). Skip it if they have not changed and no executed person was added.
-3. Read the report (`data/build-report.txt`). Tell Kevin what changed in the numbers and list everything new under “To look at”. Fix
+3. Read the report (`data/build-report.txt`). Tell the director what changed in the numbers and list everything new under “To look at”. Fix
    what can be fixed in the sheet, not in `data/`. If the build made up an ID, write it into the sheet.
-4. If the report lists clippings that are not in `clips/`, and Kevin wants them on the site, add them as AGENTS.md section 6 describes and
+4. If the report lists clippings that are not in `clips/`, and the director wants them on the site, add them as AGENTS.md section 6 describes and
    list them in `tools/reviewed-clippings.json`.
 5. Check the pages: `node --check` on the files in `js/`, then open them in a headless browser at 390px and at a desktop width.
    There should be no console errors, no sideways scrolling, and no “NaN” or “undefined” in the text.
 6. Reread the sentences around numbers that moved (`<span data-stat="...">` in `index.html`). The numbers update themselves. The
    sentences do not. The audit stops if a page still prints an old count of clippings.
-7. Commit on a draft branch. Push to `main` only when Kevin approves that version. GitHub Pages serves `main`.
+7. Commit on a draft branch. Push to `main` only when the director approves that version. GitHub Pages serves `main`.
 
 ## Taking in a research branch
 

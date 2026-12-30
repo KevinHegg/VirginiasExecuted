@@ -81,8 +81,8 @@
     if (links.size) archive.set(e.id,links);
   }
   const redacted=ref=>GTD.el('span',{class:'redacted',text:ref||'Name withheld','aria-label':ref?'Name withheld; reference '+ref:'Name withheld'});
-  const withheld=()=>GTD.el('p',{class:'kin-contact'},['Reference IDs replace the names of people who may still be living. For more information, include the reference ID when you email ',
-    GTD.el('a',{href:'mailto:kevinhegg@gmail.com',text:'kevinhegg@gmail.com'}),'.']);
+  const withheld=()=>GTD.el('p',{class:'kin-contact'},['Reference IDs replace the names of people who may still be living. For more information, include the reference ID when you ',
+    GTD.el('a',{href:'mailto:kevinhegg@gmail.com',text:'email the project'}),'.']);
   function relatives(root,e) {
     const el=GTD.el,k=family.get(e.id),hint=candidates.get(e.id);
     if (!k && !hint) return;

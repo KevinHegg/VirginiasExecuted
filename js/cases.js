@@ -11,7 +11,7 @@
   D.articles.forEach(function (a) { artById[a.id] = a; });
 
   var PLANET = 'Richmond Planet, August 28, 1897, page 1';
-  var HEGG = 'Kevin Hegg, \u201cUneven Justice\u201d';
+  var CHAPTER = '\u201cUneven Justice\u201d';
 
   var FILES = [
     {
@@ -206,16 +206,16 @@
         { t: 'pic', img: 'img/planet-1897-09-04-fife-father.jpg', iw: 481, ih: 543,
           alt: 'Newspaper halftone of a young man seated and an older man standing beside him.',
           cap: 'Joseph Fife, seated, and his father. John Mitchell, Jr., the editor of the Richmond Planet, took the photograph on August 25, 1897, the day before the hanging. Fife is barefoot.',
-          src: 'Richmond Planet, September 4, 1897. Date of the photograph from ' + HEGG + '.' },
+          src: 'Richmond Planet, September 4, 1897. Date of the photograph from ' + CHAPTER + '.' },
         { t: 'text', h: 'The charge', p: [
           'Fife was about nineteen. In July 1897 he was indicted in Richmond for attempted criminal assault, the newspapers\u2019 phrase for attempted rape. The jury took half an hour.',
           'On the day of his arrest, the Norfolk Virginian reported, there were \u201cthreats of lynching\u201d in the city. Fife was sent to jail for safekeeping. Several men went to tell Judge Witt, sick in bed, of their fears, and he called a special grand jury for the morning of July 16.',
           'Virginia had made the attempt a hanging crime only three years before. He was sentenced to hang.' ],
-          src: 'Norfolk Virginian, July 16, 1897, page 1; ' + HEGG + ', from the Norfolk Virginian, July 17 and 21, 1897.' },
+          src: 'Norfolk Virginian, July 16, 1897, page 1; ' + CHAPTER + ', from the Norfolk Virginian, July 17 and 21, 1897.' },
         { t: 'quote', h: 'Before the hanging',
           before: 'Nearly three weeks before the day, the Planet wrote that a request would be made to the Anatomical Board for his body. Of the law that gave the Board its claim, it said:',
           q: ['\u201ca hideous enactment, and every feeling of nature is against it.\u201d'],
-          src: 'Richmond Planet, August 7, 1897, as quoted in ' + HEGG + '. The page has not been read for this essay.' },
+          src: 'Richmond Planet, August 7, 1897, as quoted in ' + CHAPTER + '. The page has not been read for this essay.' },
         { t: 'doc', h: 'The secretary\u2019s answer', art: 'A0067',
           before: 'His mother and the Rev. S. C. Burrell went to see Dr. William P. Matthews, the secretary of the Board.',
           img: 'img/cases/fife-1897-08-28-usual-action.jpg', iw: 720, ih: 708,
@@ -276,7 +276,7 @@
           q: 'His Body Was Shipped to the University of Virginia for Medical Purposes.' },
         { t: 'end', h: 'What is not known', eid: 'anat-18970826-51760-01',
           p: ['The Planet\u2019s last word is that his remains were in Charlottesville. No source found so far says what became of them there, or where they lie.'],
-          credit: 'This essay follows the Richmond Planet\u2019s account and ' + HEGG + '.' }
+          credit: 'This essay follows the Richmond Planet\u2019s account and ' + CHAPTER + '.' }
       ]
     },
     {
@@ -1122,7 +1122,7 @@
         { t: 'text', h: 'A lynching, not a hanging', p: [
           'Walter W. Watts was a white man. The Richmond Dispatch called him \u201cthe Roanoke man.\u201d A mob lynched him at Newport News in the first week of January 1900.',
           'He was not executed by the state. This essay appears here because of how the Board came to have his body.' ],
-          src: 'Richmond Dispatch, January 9, 1900, page 6. His race is as listed in Brundage\u2019s inventory of Virginia lynchings, in Kevin Hegg\u2019s list.' },
+          src: 'Richmond Dispatch, January 9, 1900, page 6. His race is as listed in Brundage\u2019s inventory of Virginia lynchings, in the project\u2019s list.' },
         { t: 'doc', h: 'Shipped to the college',
           before: 'When his father learned how he had died, he would not take the body.',
           img: 'clips/1900-01-09-watts-sn85038614-p6.png', iw: 760, ih: 765,
@@ -1169,7 +1169,7 @@
         { t: 'pic', img: 'img/certs/1943-03-19-mooring.jpg', iw: 1300, ih: 1124,
           alt: 'A Virginia certificate of death, a printed form filled in by hand. The next three pages show parts of it and type out what they say.',
           cap: 'Certificate of death for James Mooring Jr., Commonwealth of Virginia, 1943.',
-          src: 'Virginia Department of Health, certificate of death for James Mooring Jr., state file no. 5434, 1943. Located by Kevin Hegg in Ancestry\u2019s digitized set. The Social Security number field is covered.' },
+          src: 'Virginia Department of Health, certificate of death for James Mooring Jr., state file no. 5434, 1943. Located during the original research in Ancestry\u2019s digitized set. The Social Security number field is covered.' },
         { t: 'doc', h: 'What the form says of him',
           before: 'He was born in Norfolk and was twenty-two years old. The form names his father and mother.',
           img: 'img/cases/mooring-1943-03-19-who.jpg', iw: 490, ih: 455,
@@ -1186,7 +1186,7 @@
             'Mother. 14. Maiden name: Roxana Battle [first name uncertain]. 15. Birthplace: N.C.',
             '16. (a) Informant\u2019s own signature: C. C. Peyton. (b) Address: 500 Spring St., Richmond, Va.' ],
           note: 'His mother\u2019s first name is hard to read, and Roxana is a best reading. The informant is the person who supplied these facts. The doctor who signed the certificate gives the same address, 500 Spring Street. The form gives the place of death as the Virginia State Penitentiary.',
-          src: 'Virginia Department of Health, certificate of death for James Mooring Jr., state file no. 5434, 1943. Located by Kevin Hegg in Ancestry\u2019s digitized set.' },
+          src: 'Virginia Department of Health, certificate of death for James Mooring Jr., state file no. 5434, 1943. Located during the original research in Ancestry\u2019s digitized set.' },
         { t: 'doc', h: 'The cause of death',
           before: 'He died at 8:39 in the morning.',
           img: 'img/cases/mooring-1943-03-19-cause.jpg', iw: 585, ih: 222,
@@ -1197,7 +1197,7 @@
             '21. I hereby certify that I attended the deceased from [left blank] to [left blank]; that I last saw him alive on Mar. 19, 1943; and that death occurred on the date and hour stated above.',
             'Immediate cause of death: Electrocution by order of Corp. Court Norfolk City, Va. Part II.' ],
           note: 'Lower down, the form asks whether a death from external causes was an accident, a suicide or a homicide. The answer lettered in is \u201c(See above).\u201d The doctor signs C. C. Chewning Jr., M.D., and dates it 3/19/43.',
-          src: 'Virginia Department of Health, certificate of death for James Mooring Jr., state file no. 5434, 1943. Located by Kevin Hegg in Ancestry\u2019s digitized set.' },
+          src: 'Virginia Department of Health, certificate of death for James Mooring Jr., state file no. 5434, 1943. Located during the original research in Ancestry\u2019s digitized set.' },
         { t: 'doc', h: 'Where the undertaker signs',
           before: 'Lines 17 and 18 say what was done with the body.',
           img: 'img/cases/mooring-1943-03-19-lines.jpg', iw: 792, ih: 192,
@@ -1208,7 +1208,7 @@
             '18. (a) Signature of funeral director: State Anatomical Board',
             '(b) Address: State Anatomical Board' ],
           note: 'The word \u201cremoval\u201d and the date are written by hand. \u201cState Anatomical Board\u201d is a rubber stamp, struck once on each line. No place is given. The body left the penitentiary the day he died.',
-          src: 'Virginia Department of Health, certificate of death for James Mooring Jr., state file no. 5434, 1943. Located by Kevin Hegg in Ancestry\u2019s digitized set.' },
+          src: 'Virginia Department of Health, certificate of death for James Mooring Jr., state file no. 5434, 1943. Located during the original research in Ancestry\u2019s digitized set.' },
         { t: 'stats', h: 'Often enough to have a stamp made', from: 1940, to: 1948, white: true,
           before: 'A stamp is made for words that are written again and again. These are the site\u2019s counts for the years around his death.',
           after: 'Since 1908 the law had let a family claim its dead, if the family learned the date and paid to bring the body home. Nothing on the certificate says whether his was told.' },
@@ -1221,8 +1221,8 @@
             '(b) Place: Forest Lawn [reading uncertain]. Date: Oct. 16, 1943',
             '18. (a) Signature of funeral director: Jos. W. Bliley Co.',
             '(b) Address: Richmond, Va.' ],
-          note: 'An undertaker signed for him, and a place is written on the line that Mooring\u2019s certificate leaves blank. The place name is hard to read. Forest Lawn is one reading; Kevin Hegg\u2019s notes give Crest Lawn.',
-          src: 'Virginia Department of Health, certificate of death for Harry Edward Farris, 1943. Located by Kevin Hegg in Ancestry\u2019s digitized set.' },
+          note: 'An undertaker signed for him, and a place is written on the line that Mooring\u2019s certificate leaves blank. The place name is hard to read. Forest Lawn is one reading; The original notes give Crest Lawn.',
+          src: 'Virginia Department of Health, certificate of death for Harry Edward Farris, 1943. Located during the original research in Ancestry\u2019s digitized set.' },
         { t: 'end', h: 'What is not known', eid: 'anat-19430319-51710-01',
           p: ['Which medical school received him. The certificate names only the Board.',
               'Whether his father or mother asked for his body, or was told where it had gone.',
@@ -2175,8 +2175,7 @@
       el('p', { class: 'lead', style: 'margin-top:.7rem', text: 'These essays examine the law and the limits of the execution register.' }),
       list,
       el('div',{class:'links'},[el('a',{href:'pardon.html',text:'The pardon cases →'}),el('a',{href:'index.html#records',text:'Search all case files →'})]),
-      PLANNED.length ? el('p', { class: 'soon', text: 'In preparation: ' + PLANNED.join('; ') + '.' }) : null,
-      el('p', { class: 'src', text: 'Research by Kevin Hegg.' })
+      PLANNED.length ? el('p', { class: 'soon', text: 'In preparation: ' + PLANNED.join('; ') + '.' }) : null
     ]);
     track.appendChild(el('section', { class: 'pg', id: 'contents', 'aria-label': 'Contents' }, [sheet]));
     pages.push({ file: null, label: 'Background essays' });

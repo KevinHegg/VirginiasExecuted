@@ -94,17 +94,17 @@
   ];
   // Marcellus and Sam share the same court orders, so records are grouped by their address.
   const originals=groups(audit.flatMap(r=>r.originalCourtLinks.map(url=>({r,url}))),x=>x.url);
-  // Who a clipping came from: Hegg's earlier collections, the Halifax clerk's office, or work with the assistants.
+  // Who a clipping came from: the original research, the Halifax clerk's office, or work with the assistants.
   const early=['A0070','A0088','A0091','A0209'];
-  const hegg=g=>g.some(a=>/Kevin Hegg/.test([a.by,a.archive].join(' '))||early.includes(a.id));
-  const clerk=g=>!hegg(g)&&g.some(a=>/^Halifax County Circuit Court Clerk/.test(a.by||''));
-  const PHOTOS=6, REPORTS=1, HEGG_DEATHS=21;
-  const counts={clips:clips.length,clips_hegg:clips.filter(hegg).length,clips_clerk:clips.filter(clerk).length,deaths:deaths.length,
+  const first=g=>g.some(a=>/Original research/.test([a.by,a.archive].join(' '))||early.includes(a.id));
+  const clerk=g=>!first(g)&&g.some(a=>/^Halifax County Circuit Court Clerk/.test(a.by||''));
+  const PHOTOS=6, REPORTS=1, FIRST_DEATHS=21;
+  const counts={clips:clips.length,clips_first:clips.filter(first).length,clips_clerk:clips.filter(clerk).length,deaths:deaths.length,
     courts:courts.length,originals:originals.length,papers:papers.length,laws:laws.length,photos:PHOTOS,catalog:catalog.length};
-  counts.clips_ai=counts.clips-counts.clips_hegg-counts.clips_clerk;
-  counts.deaths_ai=counts.deaths-HEGG_DEATHS;
+  counts.clips_ai=counts.clips-counts.clips_first-counts.clips_clerk;
+  counts.deaths_ai=counts.deaths-FIRST_DEATHS;
   counts.total=counts.clips+texts.length+counts.deaths+counts.courts+counts.originals+counts.papers+counts.laws+PHOTOS+REPORTS;
-  counts.hegg=counts.clips_hegg+HEGG_DEATHS;
+  counts.first=counts.clips_first+FIRST_DEATHS;
   counts.ai=counts.clips_ai+counts.deaths_ai+counts.courts+counts.originals;
   w.GTD_EVIDENCE={audit,byId,clips,texts,courts,catalog,provisional,key,eligible,direct,readable,counts};
   if(!w.document) return;

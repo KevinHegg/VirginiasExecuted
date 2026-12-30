@@ -81,9 +81,17 @@ assert.deepEqual(twice,[],'One printing is counted twice');
 for(const [first] of clips) for(const file of [first.clip,...(first.clip_more||'').split(' ').filter(Boolean)])
   assert(manifest?manifest[file]>0:fs.existsSync(path.join(__dirname,'..',file)),file);
 const say=n=>n.toLocaleString('en-US');
+// The site credits the work and not the person. The site's address and the contact address are the only exceptions.
+const root=path.join(__dirname,'..'), named=/kevin|hegg/i;
+const allowed=/kevinhegg@gmail\.com|(?:(?:github|raw\.githubusercontent)\.com\/)?kevinhegg(?:\.github\.io)?\//gi;
+for(const dir of ['','js','css','data','research','research/handoffs','tools']) for(const name of fs.existsSync(path.join(root,dir))?fs.readdirSync(path.join(root,dir)):[]){
+  if(!/\.(html|js|css|csv|json|md|txt|py)$/.test(name) || name==='credits.py') continue;
+  const left=fs.readFileSync(path.join(root,dir,name),'utf8').replace(allowed,'').match(named);
+  assert(!left,`${path.join(dir,name)} names a researcher`);
+}
 // The source counts on both pages come from GTD_EVIDENCE.counts. tools/sync_stats.py writes them.
 const sources=GTD_EVIDENCE.counts;
-assert.equal(sources.clips_hegg+sources.clips_ai+sources.clips_clerk,sources.clips);
+assert.equal(sources.clips_first+sources.clips_ai+sources.clips_clerk,sources.clips);
 for(const [page,least] of [['index.html',7],['ai.html',13]]){
   const found=[...fs.readFileSync(path.join(__dirname,'..',page),'utf8').matchAll(/data-stat="src_(\w+)">([^<]*)</g)];
   assert(found.length>=least,`${page} should print the source counts`);

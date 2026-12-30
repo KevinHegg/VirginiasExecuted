@@ -2,7 +2,7 @@
 
 Contributor: Claude. Branch: `feature/wall-of-clippings`. Starting commit: `13c4285`.
 
-Kevin Hegg remembered a white man hanged twice in Rockingham County because a cotton rope broke. He was Anderson Shifflett. The search found
+The director remembered a white man hanged twice in Rockingham County because a cotton rope broke. He was Anderson Shifflett. The search found
 fuller reports of two hangings the site already covered.
 
 | Article | Paper | Person |
@@ -14,7 +14,7 @@ fuller reports of two hangings the site already covered.
 
 All four were transcribed in full from Library of Congress page images. Misprints are kept.
 
-## For Kevin or a second reader
+## For the director or a second reader
 
 * **Where Shifflett went.** The Shenandoah Herald (A0733) says his brother took the body to East Rockingham. The Vindicator (A1221) says Turner
   and Wm. Shiflett took it to Solomon Shiflett’s in Greene County. Both are in the record.

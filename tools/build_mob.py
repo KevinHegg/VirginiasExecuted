@@ -11,9 +11,11 @@ Run this after tools/build_data.py. It reads data/executions.csv and does not ch
 import hashlib, collections, csv, json, pathlib, re, sys
 import openpyxl
 
+from credits import neutral
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCES = [('In working master', 'Threat research file'), ('On threats website', 'Virginia Threats Over Time'),
-           ('In Hegg legal lynchings', 'Hegg’s legal lynching research')]
+           ('In Original legal lynchings', 'Original legal lynching research')]
 # One list in the private inventory is another scholar's unpublished research. Nothing that comes
 # from it may be written here: a person known only from his list is skipped, and dates, places, race and citations
 # are read from the other lists' own source records.
@@ -39,7 +41,7 @@ KINDS = ['moved', 'guard', 'rush', 'lawyer', 'refused', 'jury', 'mercy', 'confes
 
 def rows(path, sheet=None):
     book = openpyxl.load_workbook(path, read_only=True, data_only=True)
-    r = [list(x) for x in (book[sheet] if sheet else book.worksheets[0]).iter_rows(values_only=True) if any(x)]
+    r = [[neutral(c) for c in x] for x in (book[sheet] if sheet else book.worksheets[0]).iter_rows(values_only=True) if any(x)]
     return [dict(zip(r[0], ['' if c is None else str(c).strip() for c in x])) for x in r[1:]]
 
 
@@ -53,8 +55,8 @@ def main():
         own = records.get(p['ID'])
         if not own:
             continue
-        # The Hegg legal lynching rows carry the date of the execution, not of the threat.
-        dated = [s for s in own if s['Source list'] != 'Hegg legal lynchings' and re.match(r'1[89]\d\d', s['Date as recorded'])]
+        # The original legal lynching rows carry the date of the execution, not of the threat.
+        dated = [s for s in own if s['Source list'] != 'Original legal lynchings' and re.match(r'1[89]\d\d', s['Date as recorded'])]
         dated.sort(key=lambda s: (s['Date as recorded'][:4], -len(s['Date as recorded']), s['Date as recorded']))
         exact = sorted(s['Date as recorded'] for s in dated if len(s['Date as recorded']) == 10)
         p['First threat'] = exact[0] if exact else dated[0]['Date as recorded'] if dated else ''

@@ -3,14 +3,14 @@
 A documentary site about Virginia's State Anatomical Board, which from 1884 to 1948 claimed the bodies
 of people the state executed and sent them to medical schools for dissection.
 
-Research by Kevin Hegg. The site and much of the newspaper research were produced with AI assistance and
+The original research was done by people before AI was used. The site and much of the newspaper research were produced with AI assistance and
 are still being checked.
 
 ## December 26 review
 
 The [counts and checks](research/review.md) cover 484 execution records, 177 Board or school classifications, 188 other outcomes and 119 unresolved. For 1880–1948 the corresponding counts are 396, 175, 153 and 68. There are 1,421 newspaper entries, 1,350 distinct readable clippings, 249 death records, 68 CourtListener entries and 236 prison catalog descriptions. `counts` in `js/evidence.js` adds up the primary sources (1,697 on December 30, 2026) and says who supplied them. `tools/sync_stats.py` writes those numbers into `index.html` and `ai.html`. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
 
-Run `python tools/build_data.py export.xlsx`, then `python tools/build_due.py export.xlsx`, `node tools/audit_evidence.cjs` and `node tools/audit_evidence.cjs --check`. Work on a draft branch. Push to `main` only when Kevin approves that version. Use a full checkout for new scans. For unchanged scans in a sparse checkout, GTD_CERT_MANIFEST may point to the prior certificates.js from the same revision. This reuses only scan layout metadata and checks paths against source-assets.csv. Superseded newspaper captures are inventoried from that CSV. Check new scans directly.
+Run `python tools/build_data.py export.xlsx`, then `python tools/build_due.py export.xlsx`, `node tools/audit_evidence.cjs` and `node tools/audit_evidence.cjs --check`. Work on a draft branch. Push to `main` only when the director approves that version. Use a full checkout for new scans. For unchanged scans in a sparse checkout, GTD_CERT_MANIFEST may point to the prior certificates.js from the same revision. This reuses only scan layout metadata and checks paths against source-assets.csv. Superseded newspaper captures are inventoried from that CSV. Check new scans directly.
 
 The site is at https://kevinhegg.github.io/VirginiasExecuted/. This repository starts with a fresh history. The scans in `clips/` and `img/certs/` are compressed copies at the original pixel size, so that the site stays under the 1 GB limit for GitHub Pages.
 
@@ -18,7 +18,7 @@ The site is at https://kevinhegg.github.io/VirginiasExecuted/. This repository s
 
 Run `python tools/pardon_review.py export.xlsx` before rebuilding. The established review holds 100 rows. Abel Anthony (1868) was newly confirmed in original county court sources and is listed in the execution register separately pending assessment for an expanded cohort. The case selector checks 93 register entries and the Martinsville Seven, whose Pardon status begins "Already pardoned". Three columns describe the 36 attempted rape cases (what he was accused of doing, who made the accusation, other witnesses). There the page prints "Not found" as a statement. In every other column it leaves "Not found" out. The build exports only designated trial fields and source references. Ratings, family leads, archive priorities and the compensation note stay in the private workbook. Check the method page snapshot against each later build. Recheck the dates and source links in [the search report](research/record-search.md).
 
-The pardon cases have a page of their own, `pardon.html`: the candidates, everyone else whose record fits the rule, and the Martinsville Seven. They are not on the timeline. Run `python tools/build_pardon.py` after `build_data.py` and `build_mob.py`. It writes `data/pardon.js` and checks that the groups add up. The candidates and their order come from the cards in `pardon.html`; the robbery cases are listed at the top of the script. Links from that page open case files at `index.html?from=pardon#r-<eid>`, and closing the file goes back. The old addresses `index.html#files` and `#pardons-2021` forward there. `index.html#pardon-review` opens the case search with "Pardon cases only" on. At 390px and desktop width, run [the reader test](tools/check_pardon_site.js) in a fresh page's console. Check the press map separately. Keep noindex until Kevin explicitly approves removal.
+The pardon cases have a page of their own, `pardon.html`: the candidates, everyone else whose record fits the rule, and the Martinsville Seven. They are not on the timeline. Run `python tools/build_pardon.py` after `build_data.py` and `build_mob.py`. It writes `data/pardon.js` and checks that the groups add up. The candidates and their order come from the cards in `pardon.html`; the robbery cases are listed at the top of the script. Links from that page open case files at `index.html?from=pardon#r-<eid>`, and closing the file goes back. The old addresses `index.html#files` and `#pardons-2021` forward there. `index.html#pardon-review` opens the case search with "Pardon cases only" on. At 390px and desktop width, run [the reader test](tools/check_pardon_site.js) in a fresh page's console. Check the press map separately. Keep noindex until the director explicitly approves removal.
 
 ## What is here
 
@@ -61,21 +61,21 @@ in a browser, or run `python3 -m http.server` in this folder and go to http://lo
 
 ## The comprehensive master
 
-All the data lives in one Google Sheet in Kevin's Drive:
+All the data lives in one private Google Sheet:
 
 **COMPREHENSIVE MASTER - Virginia executions and the State Anatomical Board, 1880-1962 (drives the website)**
 
 
-It holds the data used by the exhibit. Hegg also maintained a separate newspaper index for his research on rape prosecutions.
-It was copied on December 19, 2026 from the earlier "MASTER" sheet, which is kept unchanged, as is Kevin's
+It holds the data used by the exhibit. The original research also has a separate newspaper index on rape prosecutions.
+It was copied on December 19, 2026 from the earlier "MASTER" sheet, which is kept unchanged, as is the original
 original research sheet. The build combines workbook entries with the editorial files in `tools/`. Regenerate the files in `data/` after a correction.
 
 | Tab | What it holds | Read by the build |
 |---|---|---|
 | About | What the file is, how it was merged, who compiled what | no |
-| Executions | One row per execution, 1880-1962, with Kevin's original finding beside the current one | yes |
+| Executions | One row per execution, 1880-1962, with the original finding beside the current one | yes |
 | Articles | One row per newspaper article, with transcription and who found it | yes |
-| Full texts - index clippings | Full transcriptions of clippings from Kevin’s newspaper index that the Articles tab does not list | yes |
+| Full texts - index clippings | Full transcriptions of clippings from the original newspaper index that the Articles tab does not list | yes |
 | Full texts - website | Transcriptions of the other articles that have no row in the Articles tab. They were first saved in the files in `tools/` | yes |
 | Research Handoffs | One row per batch of research, from handoff to publication | no |
 | Due process | Juries, lawyers, pleas, requests and trial dates, one row for each fact | yes |
@@ -138,7 +138,7 @@ For a new row in **Executions**, only a name, an execution date and "Sent to Ana
 | Race | `Black`, `White`, or blank. `black`, `B`, `Negro` and `colored` are read as Black. Anything else is kept and reported |
 | Sent to Anatomical Board | `Yes`, `No`, `Unknown`, `Maybe`, `Conflicting`. `Sent`, `Buried` and `No data` are understood. Anything else counts as Unknown and is reported |
 | Medical school / destination | `University of Virginia`, `Medical College of Virginia`, `University College of Medicine`, or blank for an unnamed medical school before January 28, 1884, or the Board with no school named from that date. `UVA`, `MCV` and `UCM` are understood |
-| Original sheet status | Leave blank for a person who was not in Kevin's first sheet |
+| Original sheet status | Leave blank for a person who was not in the original sheet |
 
 For a new row in **Articles**, a newspaper and an issue date are needed.
 
@@ -147,7 +147,7 @@ For a new row in **Articles**, a newspaper and an issue date are needed.
 | Article ID | Leave blank and the build makes one up and reports it |
 | Execution ID | The person's ID. When blank or wrong, the build matches the row's "Name of Offender" and "Execution date" to the Executions tab. Leave all three blank for an article about the law or the Board in general |
 | Article type | One of the types already in the tab. A new type is kept, appears under "All", and is reported |
-| Found by | `Muse`, `Claude` or `Kevin Hegg (original sheet)`. The AI section counts from this |
+| Found by | `Muse`, `Claude` or the original researcher’s name with `(original sheet)`, which the build prints as `Original research (original sheet)`. The AI section counts from this |
 | Genre | `Reporting` (an account of something that happened) or `Editorial` (the paper's opinion, or a reader's letter). Blank is read as Reporting for execution reports and reported for anything else |
 | Timeline headline | Optional. The title of an editorial's entry on the timeline. Blank uses the headline in "Topic / headline". `no` keeps the editorial off the timeline |
 | Clip file | The file name of the clipping. It appears on the site once the PNG is in `clips/` |
@@ -163,7 +163,7 @@ title of a clipping. The **Reading** column says which.
 | Excerpt recorded by Muse ... | An excerpt nobody has checked against the page | Shown with a warning that it may paraphrase |
 | Summary only ... | The finder's summary; nothing transcribed | "Research lead" |
 | Search result only ... | Seen in a list of search results; the page was not opened | "Research lead" |
-| Kevin Hegg's clipping note ... | The title Kevin gave his own Newspapers.com clipping | "Research lead" |
+| The original researcher's clipping note ... | The title given to a Newspapers.com clipping during the original research | "Research lead" |
 | Quoted in ... | A sentence quoted in a book or chapter; the page was not seen | "Research lead" |
 
 For every value except blank and Excerpt, put the finder's words under **Finder's summary** and leave
@@ -264,8 +264,8 @@ Keep source URLs in the research master. Check each scan against the name and da
 The before-and-after table on `ai.html` records the December 23 snapshot calculated from the `Original sheet status` and `Change vs. original`
 columns of the master workbook (exported as `was` and `change`). Keep those columns when the sheet is updated.
 
-The current 484-record register retains 361 records from Hegg's Anatomical Board sheet, which runs from March 1889 to March 1962. Of the 120 additional records in the preceding 481-record comparison, 61 are in his 2019 copy of the Espy file (400 Virginia executions, 1866–1962), Charles Bolling (1880) is in his rape-crimes workbook, and 58 are on Wikipedia's list of people executed in Virginia before 1972. Do not describe these 120 records as discoveries. Abel Anthony, newly confirmed from original court records, brought the register to 482. The Lynchburg court orders and burial ledger support including Marcellus and Sam, bringing the total to 484. Each of the 58 has a report of the execution that was read. For Harrison Flood it is a Freedmen's Bureau letter; for the rest it is a newspaper. That list has 488 entries for 1865-1962. It lacks Mark Banks (1902). Of its 12 entries that were not here, five were confirmed and added on December 25, 2026 (Flood, with a corrected date; Archie Johnson; Cornelius Coggins, A0957; Benjamin F. Harden, A0960–A0961; and Abel Anthony, with an actual-day date still provisional), one is an Alabama case (Sherman Stevens), Randall Watson's death sentence was commuted on May 15, 1891 (The Baltimore Sun, May 16, p. 4, A0953; corroborated by Richmond Dispatch, May 20, p. 1, A0954), two are strongly corroborated by the Lynchburg records, and three remain unconfirmed (Execution checks tab and [Execution verification](execution-checks.html)). A0958 supplies an unnamed Eastville death-sentence report that may concern Abel Anthony; its identification remains unverified. The Northampton County Court order of September 14, 1869 (Order Book 46, pp. 312–313) independently confirms Anthony's execution in 1868 and authorizes payment for his coffin; July 24 is the scheduled execution date, not independently verified as the actual day. A0962–A0964 record conflicting contemporary clemency reports for Solomon Stamper (Grayson, 1866); the November execution remains unverified. The clipping estimate uses the same grouping as js/evidence.js. Credit a group to Hegg if any contributor or archive credit names Kevin Hegg or if it includes A0070, A0088, A0091 or A0209 from his earlier clipping list. On December 30, 2026 this gave 371 clippings credited to Hegg, 4 from the Halifax County clerk and 975 others. Hegg clipped about 200 of the 975 by hand from pages the assistants had listed. Certificates.Source credits Hegg with 21 of 198 forms. Another 45 local records in Certificates and six in tools/death-registers.json bring the total to 249. The AI-assisted additions include 177 forms, 51 register entries, 68 distinct court clusters, 9 original court records on FamilySearch and 236 catalog descriptions. These counts describe collection growth. They cannot establish who first discovered a report. Newspaper collection and transcription are separate activities.
-On December 21, 2026, the Articles tab of Kevin Hegg’s *Virginia Executions for Rape Crimes* contained 341
+The current 484-record register retains 361 records from the original Anatomical Board sheet, which runs from March 1889 to March 1962. Of the 120 additional records in the preceding 481-record comparison, 61 are in the original research's 2019 copy of the Espy file (400 Virginia executions, 1866–1962), Charles Bolling (1880) is in the original rape-crimes workbook, and 58 are on Wikipedia's list of people executed in Virginia before 1972. Do not describe these 120 records as discoveries. Abel Anthony, newly confirmed from original court records, brought the register to 482. The Lynchburg court orders and burial ledger support including Marcellus and Sam, bringing the total to 484. Each of the 58 has a report of the execution that was read. For Harrison Flood it is a Freedmen's Bureau letter; for the rest it is a newspaper. That list has 488 entries for 1865-1962. It lacks Mark Banks (1902). Of its 12 entries that were not here, five were confirmed and added on December 25, 2026 (Flood, with a corrected date; Archie Johnson; Cornelius Coggins, A0957; Benjamin F. Harden, A0960–A0961; and Abel Anthony, with an actual-day date still provisional), one is an Alabama case (Sherman Stevens), Randall Watson's death sentence was commuted on May 15, 1891 (The Baltimore Sun, May 16, p. 4, A0953; corroborated by Richmond Dispatch, May 20, p. 1, A0954), two are strongly corroborated by the Lynchburg records, and three remain unconfirmed (Execution checks tab and [Execution verification](execution-checks.html)). A0958 supplies an unnamed Eastville death-sentence report that may concern Abel Anthony; its identification remains unverified. The Northampton County Court order of September 14, 1869 (Order Book 46, pp. 312–313) independently confirms Anthony's execution in 1868 and authorizes payment for his coffin; July 24 is the scheduled execution date, not independently verified as the actual day. A0962–A0964 record conflicting contemporary clemency reports for Solomon Stamper (Grayson, 1866); the November execution remains unverified. The clipping estimate uses the same grouping as js/evidence.js. Credit a group to the original research if any contributor or archive credit says so or if it includes A0070, A0088, A0091 or A0209 from the earlier clipping list. On December 30, 2026 this gave 371 clippings credited to the original research, 4 from the Halifax County clerk and 975 others. A person clipped about 200 of the 975 by hand from pages the assistants had listed. Certificates.Source credits the original research with 21 of 198 forms. Another 45 local records in Certificates and six in tools/death-registers.json bring the total to 249. The AI-assisted additions include 177 forms, 51 register entries, 68 distinct court clusters, 9 original court records on FamilySearch and 236 catalog descriptions. These counts describe collection growth. They cannot establish who first discovered a report. Newspaper collection and transcription are separate activities.
+On December 21, 2026, the Articles tab of the original *Virginia Executions for Rape Crimes* contained 341
 distinct article IDs, including 207 distinct Newspapers.com clipping IDs. The Related Newspaper Clippings tab
 of his Anatomical Board sheet contained 33 rows. These counts overlap. They cannot be added together or
 subtracted from the website’s index to calculate how many articles an assistant discovered.
@@ -277,14 +277,14 @@ indexed under several people may share a credit. The list documents confirmed ma
 
 ### Cross-checking the newspaper index
 
-The build reads `tools/hegg-index.csv` alongside the master workbook.
+The build reads `tools/original-index.csv` alongside the master workbook.
 Each row keeps the original Article-ID and maps it to one site ID and one or more execution records.
-The input contains the original archive links for matching. The published `data/hegg-index.csv`
+The input contains the original archive links for matching. The published `data/original-index.csv`
 and `data/articles.csv` use site-relative URLs such as `index.html#news-A0128`. The same
 reader in `js/press.js` serves the register, maps and illustrated essays. Keep newspaper
 references within that reader. Use a site article ID in `data-newspaper` or an essay’s `art`
 field. Keep a plain citation where no local source is available.
-Kevin Hegg’s working notes remain in his original index.
+The original working notes remain in the private index.
 
 The initial cross-check matched 38 rows to 32 existing A-series entries. The other 303 rows
 provided 280 H-series citations. The 312 entries link to 73 people. These are counts of
@@ -317,7 +317,7 @@ original citation identity. The reader distinguishes complete articles from pass
 A0391 and A0118 reproduce the same December 23 Kimbrough report. Both IDs still
 resolve, and the newspaper map counts it once.
 
-Of 296 entries lacking a local image, 194 matched 200 of Hegg’s saved clippings
+Of 296 entries lacking a local image, 194 matched 200 of the saved clippings
 and five matched additional pages in his files. All 199 entries now have public images and readings.
 ChatGPT compared all 175 OCR drafts with their scans. The public files contain all 175 readings, including 26 partial texts. Original spelling and punctuation
 are retained, with line wraps normalized. Editorial brackets flag uncertain restorations,
@@ -331,7 +331,7 @@ The copy labeled December 22 shows the December 23 page, so A0117 remains unreso
   When the master gains a transcription, change the group's site ID to its A-series ID.
   Put the master record first in record_ids. Other IDs must follow in the same order as the names in people.
 * The first record appears under eid in articles.csv. The other records appear under related_eids.
-  The build counts a shared citation once in each person's record. The hegg_ids and related_eids fields use
+  The build counts a shared citation once in each person's record. The index_ids and related_eids fields use
   spaces as delimiters. The locator field separates archival identifiers with a vertical bar.
 * The register reverses the earlier IDs for Matthews and Rollins and uses different identifiers for
   Charles Hairston, Robert Williams and Arthur Neal (Albert Neale). The name check prevents silent swaps.
@@ -392,7 +392,7 @@ Not done:
 `css/rows.css` loads last on `index.html`. It gives every row that opens one style: a serif title, a red plus sign and
 one line above. Use `<details class="fold">` for a new one. At phone width (35rem and below) the file also hides the
 small link rows under section headings, because the menu lists the same places.
-The candidates on `pardon.html` are rape, attempted rape and robbery cases in which no one was killed. Kevin added robbery on December 26, 2026. The site covers people Virginia executed, so Henry Robinson, who was imprisoned and pardoned, has no case file. He appears only in the closed note at the end of `mob.html`. His articles (A0980 to A0991) stay in the master, and the build skips all but A0981, which the note quotes. A green check marks the five cases first chosen as pardon candidates.
+The candidates on `pardon.html` are rape, attempted rape and robbery cases in which no one was killed. The director added robbery on December 26, 2026. The site covers people Virginia executed, so Henry Robinson, who was imprisoned and pardoned, has no case file. He appears only in the closed note at the end of `mob.html`. His articles (A0980 to A0991) stay in the master, and the build skips all but A0981, which the note quotes. A green check marks the five cases first chosen as pardon candidates.
 Solomon Marable was taken off this list on December 26, 2026, because he was charged with murder. His case file and story stay.
 
 A newspaper link inside a sentence is an ordinary link, `<a class="inline-btn" href="#news-A0951" data-newspaper="A0951">`,
@@ -502,7 +502,7 @@ The narratives and essays are written by hand in `FILES` in `js/cases.js`. Each 
 Rules for a file: every quotation is copied from the page image, not from machine text; a `doc` page types
 out everything its picture shows; a quotation taken from someone else's book says so in its source line;
 and nothing is said about a person that the sources do not say. Pictures cut for the files live in
-`img/cases/`. The text is a draft until Kevin has read it.
+`img/cases/`. The text is a draft until the director has read it.
 
 ## Open questions in the data
 
@@ -564,15 +564,15 @@ The court passages in `mob.html` are written by hand and quote the opinions on C
 
 ## Publishing with GitHub Pages
 
-Keep noindex and no-referrer. Only Kevin can authorize removing noindex. The revision branch must remain separate from main. Preserve the existing transcriptions through 1962, distinguish them from leads. Parents and other kin named in public records appear on the site (Kevin, December 24, 2026). Survivors who may be living appear with a permanent `KIN-####` reference ID and a note to email Kevin with the ID; the restricted lookup stays private. Transcripts use the same IDs in place of withheld names. Original clippings stay redacted. For the July 1, 2027 reference date, classify a descendant born after July 1, 1927 with no documented death as potentially living. Withhold names and identifying citations when dates are unknown or ambiguous. Reaching 100 is not proof of death; retain withholding when there is other reason to believe the person may be living.
+Keep noindex and no-referrer. Only the director can authorize removing noindex. The revision branch must remain separate from main. Preserve the existing transcriptions through 1962, distinguish them from leads. Parents and other kin named in public records appear on the site (decided December 24, 2026). Survivors who may be living appear with a permanent `KIN-####` reference ID and a note to email the project with the ID; the restricted lookup stays private. Transcripts use the same IDs in place of withheld names. Original clippings stay redacted. For the July 1, 2027 reference date, classify a descendant born after July 1, 1927 with no documented death as potentially living. Withhold names and identifying citations when dates are unknown or ambiguous. Reaching 100 is not proof of death; retain withholding when there is other reason to believe the person may be living.
 
 ## Credits
 
 Photographs: University of Virginia Visual History Collection, Historical Collections & Services, Claude
-Moore Health Sciences Library, Charlottesville, Va. The dead were removed from the photographs by Kevin Hegg,
+Moore Health Sciences Library, Charlottesville, Va. The dead were removed from the photographs by a project researcher,
 following Ken Gonzales-Day's *Erased Lynchings*.
 
-Death certificates: Virginia Department of Health, viewed at Ancestry; located, read and saved by Kevin Hegg.
+Death certificates: Virginia Department of Health, viewed at Ancestry; located, read and saved during the original research.
 
 AI assistance: Claude (Anthropic; Opus 5.5 and Fable 5.2) searched Chronicling America, merged the datasets
 and wrote this site. Muse searched Virginia Chronicle. The `#ai` section of the site gives the counts.

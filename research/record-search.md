@@ -4,7 +4,7 @@ December 23, 2026. Names, localities and execution years come from the [register
 
 ## Reports before execution
 
-For those 37 men, the December 23 follow-up located 35 reports in Virginia Chronicle and one in The Danville Register through Newspapers.com. One Alexandria Gazette article describes proceedings against both Jim Robinson and Benjamin White. It reports a verdict only for Robinson. H0227 and H0340 retain Kevin Hegg’s index numbers and Library of Congress references. A0882–A0915 are new catalog entries.
+For those 37 men, the December 23 follow-up located 35 reports in Virginia Chronicle and one in The Danville Register through Newspapers.com. One Alexandria Gazette article describes proceedings against both Jim Robinson and Benjamin White. It reports a verdict only for Robinson. H0227 and H0340 retain the original index numbers and Library of Congress references. A0882–A0915 are new catalog entries.
 
 All 93 files now have a linked reading dated before execution. This count includes the provisional Dobie identification. A newspaper may report only an arrest, a scheduled trial or a reprieve. Its publication date alone cannot establish when a trial occurred. The locality, name variants and sequence of events matter, especially when a reported date differs from the register.
 

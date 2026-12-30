@@ -163,10 +163,10 @@ def check(browser, width):
         page.keyboard.press('Escape')
     # Every index row belongs to exactly one citation. Shared items count once per record.
     assert page.evaluate("""() => {
-      const works = GTD.A.filter(a=>a.hegg_ids), index = works.flatMap(a=>a.hegg_ids.split(' '));
+      const works = GTD.A.filter(a=>a.index_ids), index = works.flatMap(a=>a.index_ids.split(' '));
       const clips = new Set(works.flatMap(a=>[...a.locator.matchAll(/Newspapers[.]com clipping ([0-9]+)/g)].map(m=>m[1])));
       return index.length===341 && new Set(index).size===341 && clips.size===207 &&
-        works.every(a=>a.by.includes('Kevin Hegg') && a.url && [a.eid,...a.related_eids.split(' ').filter(Boolean)]
+        works.every(a=>a.by.includes('Original research') && a.url && [a.eid,...a.related_eids.split(' ').filter(Boolean)]
           .every(id=>GTD.artsBy[id]?.filter(x=>x.id===a.id).length===1)) &&
         GTD.ALL.every(e=>e.n===(GTD.artsBy[e.id]||[]).length) &&
         GTD.S.n_articles+GTD.S.n_index+GTD.S.n_leads===GTD.A.length &&
@@ -178,7 +178,7 @@ def check(browser, width):
         GTD.A.filter(a=>a.reading==='checked').length===1148 &&
         GTD.A.some(a=>a.id==='H0257' && a.clip_more.split(' ').length===4 &&
           a.text.includes('FRANK S. WOODSON.') && a.text.includes('Williams Denies His Guilt.'))''')
-    page.select_option('#f-source','hegg')
+    page.select_option('#f-source','index')
     assert '77 case files match' in page.inner_text('#result-count')
     page.select_option('#f-source','')
     page.evaluate("GTD.openRecord('anat-19020923-51127-01')")
@@ -217,7 +217,7 @@ def check(browser, width):
     assert page.locator('[data-stat^="ai_"]:not(#ai *)').count()==0
     assert page.evaluate("""() => ['A0784','A0785','A0612','A0613'].every(id=>{
       const a=GTD.A.find(a=>a.id===id);
-      return a.by.includes('Kevin Hegg') && a.by.includes('ChatGPT');
+      return a.by.includes('Original research') && a.by.includes('ChatGPT');
     })""")
     assert page.locator('.chapters small').all_text_contents() == ['Part 1', 'Part 2', 'Part 3']
     assert page.locator('#pattern #life-svg path[data-area]').count() == 133

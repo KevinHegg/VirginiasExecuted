@@ -11,6 +11,8 @@ import collections, csv, datetime, json, pathlib, re, statistics, sys
 
 from openpyxl import load_workbook
 
+from credits import neutral
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MONTHS = 'January February March April May June July August September October November December'.split()
 DAY = r'\d{4}-\d\d-\d\d'
@@ -43,7 +45,7 @@ def rows(path):
     lines = load_workbook(path, read_only=True, data_only=True)['Due process'].iter_rows(values_only=True)
     head = [str(x or '') for x in next(lines)]
     for n, line in enumerate(lines, 2):
-        r = {h: '' if v is None else str(v).strip() for h, v in zip(head, line) if h}
+        r = {h: '' if v is None else neutral(str(v).strip()) for h, v in zip(head, line) if h}
         if r.get('Execution ID'):
             yield n, r
 

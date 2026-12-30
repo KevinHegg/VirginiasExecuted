@@ -43,7 +43,7 @@ checked, and what was not.
 | `images` | In reading order. |
 | `public_note` | Shown on the site under the article. May be empty. |
 | `other_records` | Death records, court papers and other sources: `{"id": "", "execution_id": "", "source": "", "finding": ""}`. |
-| `questions` | Points for Kevin or the maintainer to decide. |
+| `questions` | Points for the director or the maintainer to decide. |
 
 ## Status in the master
 

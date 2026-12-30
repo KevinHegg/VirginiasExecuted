@@ -8,7 +8,7 @@ Full transcriptions, with clippings of the whole article, from Library of Congre
 
 * 117 entries in the Articles tab, including twelve new articles on juries and trials (A1209 to A1220). A0008 was missed at first. It is the same
   article as A0006 and A0007.
-* 15 clippings from Kevin’s newspaper index, in the tab “Full texts - index clippings”.
+* 15 clippings from the original newspaper index, in the tab “Full texts - index clippings”.
 
 ## Unresolved
 

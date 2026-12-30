@@ -1111,7 +1111,7 @@
     arts.forEach(function (a) { recBody.appendChild(articleCard(a)); });
     if (citations.length) {
       recBody.appendChild(el('h3', { id:'rec-index', text:'Newspaper citations (' + citations.length + ')' }));
-      recBody.appendChild(el('p', {class:'art-note', text:'From Kevin Hegg’s newspaper index for “Uneven Justice.” These entries give bibliographic details and research notes.'}));
+      recBody.appendChild(el('p', {class:'art-note', text:'From the original newspaper index for “Uneven Justice.” These entries give bibliographic details and research notes.'}));
       citations.forEach(a => recBody.appendChild(articleCard(a)));
     }
     if (leads.length) {
@@ -1428,8 +1428,8 @@
       if (ch === 'other' && e.rape) { return false; }
       if (art && !e.n) { return false; }
       if (fApp && fApp.checked && !appealsBy[e.id]) { return false; }
-      if (fSource.value==='hegg') {
-        if (!(artsBy[e.id] || []).some(a => a.hegg_ids)) return false;
+      if (fSource.value==='index') {
+        if (!(artsBy[e.id] || []).some(a => a.index_ids)) return false;
       } else if (fSource.value==='state' ? !ownVa[e.id] : !records.match(fSource.value,e)) return false;
       if (terms.length) { var h = hay(e); for (var i = 0; i < terms.length; i++) { if (h.indexOf(terms[i]) < 0) { return false; } } }
       return true;
@@ -1506,7 +1506,7 @@
       $('filters').reset();fSource.value='story';applyFilters();
       fSource.focus({preventScroll:true});$('filters').scrollIntoView({block:'start'});
     };
-    fSource.append(el('option',{value:'hegg',text:'Hegg’s newspaper index'}));
+    fSource.append(el('option',{value:'index',text:'Original newspaper index'}));
     fSource.append(el('option',{value:'state',text:'Virginia opinions'}));
     ['Black','White'].forEach(function(race){
       const group=ALL.filter(e=>e.race===race), n=group.filter(e=>ownVa[e.id]).length;

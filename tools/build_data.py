@@ -5,7 +5,7 @@ Usage:
     python3 tools/build_data.py "path/to/COMPREHENSIVE MASTER - Virginia executions and the State Anatomical Board.xlsx"
 
 Download the comprehensive master Google Sheet as .xlsx, run this, then commit the changed files in data/.
-The build combines five tabs with tools/hegg-index.csv and the early returns in tools/death-registers.json and writes:
+The build combines five tabs with tools/original-index.csv and the early returns in tools/death-registers.json and writes:
 
     from "Executions" and "Articles"
     data/site-data.js      everything the page loads (executions and articles)
@@ -42,6 +42,8 @@ import re
 import sys
 
 from openpyxl import load_workbook
+
+from credits import neutral
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -72,7 +74,7 @@ SUFFIXES = {'jr', 'jr.', 'sr', 'sr.', 'ii', 'iii'}
 
 
 # Articles about Henry Robinson, who was imprisoned and pardoned but never executed. They stay in the master.
-# Kevin took him off the site on December 26, 2026: it covers people Virginia executed.
+# He was taken off the site on December 26, 2026: it covers people Virginia executed.
 # A0981 stays, because the note at the end of mob.html quotes it.
 NOT_EXECUTED = {'A%04d' % n for n in range(980, 992)} - {'A0981'}
 
@@ -111,7 +113,7 @@ def clean(v):
     return v
 
 
-READING_CODES = (('excerpt', 'excerpt'), ('summary', 'summary'), ('search', 'search'), ('kevin', 'kevin'), ('quoted', 'quoted'),
+READING_CODES = (('excerpt', 'excerpt'), ('summary', 'summary'), ('search', 'search'), ('original research', 'original'), ('quoted', 'quoted'),
                  ('duplicate lead', 'summary'))
 
 
@@ -125,7 +127,7 @@ def reading_code(value, who):
         if s.startswith(start):
             return code
     note('value to check', '%s: Reading is "%s". Treated as not yet read. Use blank, Excerpt, Summary only, Search result only, '
-         'Kevin Hegg\'s clipping note, or Quoted in.' % (who, value))
+         'Original research clipping note, or Quoted in.' % (who, value))
     return 'summary'
 
 
@@ -166,7 +168,7 @@ def read_tab(ws):
     for row in it:
         if not any(v not in (None, '') for v in row):
             continue
-        out.append({h: clean(v) for h, v in zip(head, row) if h})
+        out.append({h: clean(neutral(v)) for h, v in zip(head, row) if h})
     return out
 
 
@@ -792,12 +794,12 @@ def add_readings(articles):
             a['notes'] += ' Complete article transcribed from the scan with AI assistance. Line breaks normalized.'
 
 
-def include_hegg_index(articles, executions):
+def include_original_index(articles, executions):
     """Resolve each earlier index ID once. A shared page can belong to several records."""
     people = {e['id']: e['name'] for e in executions}
     original = {a['id']: a for a in articles}
     groups, seen = {}, set()
-    with open(os.path.join(ROOT, 'tools', 'hegg-index.csv'), encoding='utf-8', newline='') as src:
+    with open(os.path.join(ROOT, 'tools', 'original-index.csv'), encoding='utf-8', newline='') as src:
         for row in csv.DictReader(src):
             key = row['index_id']
             ids = row['record_ids'].split()
@@ -812,7 +814,7 @@ def include_hegg_index(articles, executions):
             seen.add(key)
             groups.setdefault(row['site_id'], []).append(row)
     for article in articles:
-        article.update(hegg_ids='', related_eids='', alternate_urls='', index_note='')
+        article.update(index_ids='', related_eids='', alternate_urls='', index_note='')
     for aid, rows in groups.items():
         first = rows[0]
         if any(len({r[field] for r in rows}) != 1 for field in ('date', 'paper', 'record_ids', 'subject')):
@@ -828,14 +830,14 @@ def include_hegg_index(articles, executions):
             a = dict.fromkeys(articles[0], '')
             a.update(id=aid, eid=ids[0], paper=first['paper'], date=first['date'], page=pages,
                      type='Newspaper citation', chk='index', sum=first['subject'], extract=0,
-                     by='Kevin Hegg (Virginia Executions for Rape Crimes)', withheld=0)
+                     by='Original research (Virginia Executions for Rape Crimes)', withheld=0)
             articles.append(a)
         else:
             a = original[aid]
             if a['date'] != first['date'] or a['eid'] != ids[0]:
                 raise ValueError('Check existing article match ' + aid)
-            if 'Kevin Hegg' not in a['by']:
-                a['by'] += ' | Kevin Hegg (earlier newspaper index)'
+            if 'Original research' not in a['by']:
+                a['by'] += ' | Original research (earlier newspaper index)'
             if not a['page']:
                 a['page'] = pages
         if not a['url'] or 'chroniclingamerica.loc.gov' in a['url'] or 'virginiachronicle.com' in a['url']:
@@ -843,7 +845,7 @@ def include_hegg_index(articles, executions):
             a['archive'] = next(label for host, label in (
                 ('loc.gov', 'Chronicling America (LOC)'), ('virginiachronicle.com', 'Virginia Chronicle'),
                 ('newspapers.com', 'Newspapers.com'), ('newspaperarchive.com', 'NewspaperArchive')) if host in a['url'])
-        a.update(hegg_ids=' '.join(r['index_id'] for r in rows), related_eids=' '.join(ids[1:]),
+        a.update(index_ids=' '.join(r['index_id'] for r in rows), related_eids=' '.join(ids[1:]),
                  alternate_urls=' '.join(url for url in urls if url != a['url']),
                  index_note=' '.join(r['note'] for r in rows if r['note']))
 
@@ -874,7 +876,7 @@ def attach_index_readings(articles):
         d = readings.pop(a['id'], None)
         if not d:
             continue
-        if not a['hegg_ids'] or (d['date'], d['eid']) != (a['date'], a['eid']):
+        if not a['index_ids'] or (d['date'], d['eid']) != (a['date'], a['eid']):
             raise ValueError('Recheck indexed clipping ' + a['id'])
         a.update(reading=d['status'], reading_note=d['note'], page=d['page'])
         if d['status'] not in ('ocr', 'checked', 'passage') or not d['images'] or not d['text'].strip():
@@ -954,7 +956,7 @@ def local_references(articles, executions, data):
         for key, value in row.items():
             if isinstance(value, str) and 'http' in value:
                 row[key] = PRESS_URL.sub(lambda m: locator(m[0]), value)
-    with open(os.path.join(ROOT, 'tools', 'hegg-index.csv'), encoding='utf-8', newline='') as inp:
+    with open(os.path.join(ROOT, 'tools', 'original-index.csv'), encoding='utf-8', newline='') as inp:
         rows = list(csv.DictReader(inp))
     page_numbers = {a['id']: a['page'] for a in articles if a['reading'] and not a['clip_more'] or a['id']=='H0257'}
     for row in rows:
@@ -962,7 +964,7 @@ def local_references(articles, executions, data):
             row['page'] = page_numbers[row['site_id']]
         row['locator'] = locator(row['url'])
         row['url'] = 'index.html#news-' + row['site_id']
-    write_csv(os.path.join(data, 'hegg-index.csv'), rows)
+    write_csv(os.path.join(data, 'original-index.csv'), rows)
 
 
 def cite(a, archive, where, scan):
@@ -1145,7 +1147,7 @@ def attach_case_review(articles, executions):
         a.update(clip=item['images'][0], clip_more=' '.join(item['images'][1:]), chk='', extract=0,
                  withheld=0, sum='', notes='', finding='')
         a.update(later)
-        if a['hegg_ids'] and item.get('type', '').startswith('Report '):
+        if a['index_ids'] and item.get('type', '').startswith('Report '):
             a['genre'] = 'Reporting'
         if item.get('type'):
             a['type'] = item['type']
@@ -1160,7 +1162,7 @@ def attach_case_review(articles, executions):
     # Keep original lead identifiers resolvable without adding duplicate record links.
     for alias, primary in review.get('matched', {}).items():
         other, report = by_id[alias], by_id[primary]
-        if (other['date'] != report['date'] or other['eid'] != report['eid'] or other['hegg_ids']
+        if (other['date'] != report['date'] or other['eid'] != report['eid'] or other['index_ids']
                 or not report['clip'] or not report['text'] or (report['chk'] and primary not in SAME_PRINTING)):
             raise ValueError('Check matched newspaper lead: ' + alias)
         credit = other['by']
@@ -1422,7 +1424,7 @@ def main(path):
             'notes': str(r.get('Research notes') or ''),
             'orig': str(r.get('Notes (original sheet)') or ''),
             'change': str(r.get('Change vs. original') or ''),
-            # what Kevin's sheet said before the AI-assisted pass: Yes, No, No data, Maybe, or (not in original sheet)
+            # what the original sheet said before the AI-assisted pass: Yes, No, No data, Maybe, or (not in original sheet)
             'was': str(r.get('Original sheet status') or '') or '(not in original sheet)',
         }
         # Two inherited labels name a certificate without a corresponding source.
@@ -1582,8 +1584,8 @@ def main(path):
             continue
         if article['date'] != credit['date']:
             raise ValueError('Recheck the newspaper credit for ' + article['id'])
-        if 'Kevin Hegg' not in article['by']:
-            article['by'] += ' | Kevin Hegg (' + credit['source'] + ')'
+        if 'Original research' not in article['by']:
+            article['by'] += ' | Original research (' + credit['source'] + ')'
     # Verified issue, page and subject. The earlier worksheet only contained a note.
     for a in articles:
         if a['id'] == 'A0128' and a['date'] == '1904-03-23':
@@ -1604,7 +1606,7 @@ def main(path):
                 raise ValueError('Missing verified scan ' + article['id'])
             article.update(extra)
     add_readings(articles)
-    include_hegg_index(articles, executions)
+    include_original_index(articles, executions)
     attach_index_readings(articles)
     for a in articles:
         if a['id'] in supplements:
@@ -1693,14 +1695,14 @@ def main(path):
     apply_disposition_review(executions, case_review)
     replaced_scans(articles)
     sharper_scans(articles)
-    # Kevin asked on December 24, 2026 to keep parents and other kin named in public records.
+    # Decided on December 24, 2026: keep parents and other kin named in public records.
     # The "Family research" tab stays private: it holds unproved leads and people who may be living.
     for person in executions:
         person['orig'] = ''
         if person['family'].strip().lower() == 'not found':
             person['family'] = ''
     indexed = sum(a['chk'] == 'index' for a in articles)
-    note('newspaper index', '%d citation-only entries remain in Kevin Hegg’s index after attaching readings.' % indexed)
+    note('newspaper index', '%d citation-only entries remain in the original index after attaching readings.' % indexed)
     unread = sum(1 for a in articles if a['chk'] not in ('', 'excerpt', 'index'))
     if unread:
         note('not yet read', '%d of %d articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. '

@@ -21,7 +21,7 @@ reordered or renamed the scans of twelve articles from an earlier batch.
 
 ## Misprints restored
 
-The transcriptions had corrected these words. Kevin decided on December 27 that they keep the paper’s spelling. The master now has the
+The transcriptions had corrected these words. The director decided on December 27 that they keep the paper’s spelling. The master now has the
 printed forms. Look for others.
 
 | Article | The paper prints |
