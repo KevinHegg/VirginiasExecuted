@@ -27,7 +27,7 @@
   {
    "name": "Chicken",
    "group": "At the table",
-   "find": "chickens?(?! stealing)"
+   "find": "chic?kens?(?! stealing)"
   },
   {
    "name": "Ham",
@@ -75,7 +75,7 @@
   {
    "name": "Fish",
    "group": "At the table",
-   "find": "(?:some|fresh|fried|consisting of|eggs,|chicken,) fish"
+   "find": "(?:some|fresh|fried|consisting of|eggs,|chic?ken,) fish"
   },
   {
    "name": "Bread",

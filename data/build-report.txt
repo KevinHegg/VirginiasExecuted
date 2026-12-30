@@ -1,4 +1,4 @@
-Build of 2026-12-28
+Build of 2026-12-29
 
 THE NUMBERS ON THE SITE
   executions 1880 through 1948      396
@@ -6,7 +6,7 @@ THE NUMBERS ON THE SITE
   other disposition                 153
   unknown                            68
   all records, every year           484
-  newspaper catalog rows           1417
+  newspaper catalog rows           1421
 
 WHAT CHANGED SINCE THE LAST BUILD
   Nothing that changes a number.
@@ -20,7 +20,6 @@ TO LOOK AT
   value to check:
     - Executions row 447 (Archer Hines): race is "Mixed"; kept as written. The charts compare Black and White and set other values apart.
     - Article A0032 (Richmond Planet (Richmond, Virginia), 1895-05-11): the article type "Editorial" is new. It appears under "All" in the press section but under none of the filters.
-    - Article A0581 (The Richmond News Leader, 1948-06-28): Reading is "Duplicate lead for A0264 (full transcription there)". Treated as not yet read. Use blank, Excerpt, Summary only, Search result only, Kevin Hegg's clipping note, or Quoted in.
     - Article A0689 (The Times-Dispatch (Richmond, Va.), 1908-02-27): the article type "Death sentence (execution unverified)" is new. It appears under "All" in the press section but under none of the filters.
     - Article A0696 (Lexington Gazette (Lexington, Va.), 1904-02-17): the article type "Reprieve or escape" is new. It appears under "All" in the press section but under none of the filters.
     - Article A0697 (The Times-Dispatch (Richmond, Va.), 1904-03-15): the article type "Reprieve or escape" is new. It appears under "All" in the press section but under none of the filters.
@@ -77,7 +76,7 @@ TO LOOK AT
 
 FULL REGISTER AND EVIDENCE
   Board or school 177, other 188, unresolved 119
-  Distinct clippings 1346, catalog rows without a reading 0
+  Distinct clippings 1350, catalog rows without a reading 0
   Death records 249, pages 251
   Court entries 68, people 63
   Family relationships 310 people, 702 relatives, 25 names withheld

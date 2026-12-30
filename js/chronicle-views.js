@@ -57,7 +57,6 @@ window.chronicleView = (() => {
   "clips/1948-02-24-birdbill-vc-rnl-p17.png",
   "clips/1948-03-04-winchestermedicalschool-vc-nvd-p6.png",
   "clips/1948-04-01-winchestermedicalschool-vc-cc-p13.png",
-  "clips/1948-06-23-indigent-vc-rnl-p25.png",
   "clips/1950-01-13-board-vc-nnn.png",
   "clips/1950-02-11-unclaimed-vc-tnews-p8.png",
   "clips/1950-02-13-unclaimed-vc-rnl-p12.png",

@@ -1,0 +1,146 @@
+{
+  "batch": "2026-12-29-newspapers-c",
+  "date": "2026-12-29",
+  "contributor": "ChatGPT",
+  "area": "newspapers",
+  "branch": "research/newspapers-2026-12-29",
+  "starting_commit": "6f03c53bddb7b2648ae23ab0653b4725c8939425",
+  "master_fields": [
+    "Transcription",
+    "Clip check",
+    "Reading",
+    "Notes"
+  ],
+  "articles": {
+    "A0781": {
+      "date": "1894-11-16",
+      "status": "complete",
+      "images": [
+        "clips/press-a0781a.jpg"
+      ],
+      "public_note": ""
+    },
+    "H0328": {
+      "date": "1947-10-17",
+      "status": "complete",
+      "images": [
+        "clips/press-h0328a.jpg",
+        "clips/press-h0328b.jpg"
+      ],
+      "public_note": "The report continues on page 7 as story 7."
+    },
+    "H0335": {
+      "date": "1960-08-29",
+      "status": "complete",
+      "images": [
+        "clips/press-k035.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0840": {
+      "date": "1904-05-07",
+      "status": "complete",
+      "images": [
+        "clips/press-a0840a.jpg",
+        "clips/press-a0840b.jpg",
+        "clips/press-a0840c.jpg"
+      ],
+      "public_note": "The two notices print different datelines. A strip covers part of the account of the prayer."
+    },
+    "A0544": {
+      "date": "1930-09-17",
+      "status": "complete",
+      "images": [
+        "clips/press-k231.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0552": {
+      "date": "1937-08-21",
+      "status": "complete",
+      "images": [
+        "clips/press-a0552a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0523": {
+      "date": "1921-12-09",
+      "status": "complete",
+      "images": [
+        "clips/press-a0523a.jpg",
+        "clips/press-a0523b.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0770": {
+      "date": "1881-11-12",
+      "status": "complete",
+      "images": [
+        "clips/1881-11-12-jenkins-newspapers85546570-p1.png"
+      ],
+      "public_note": ""
+    },
+    "A0277": {
+      "date": "1925-12-03",
+      "status": "complete",
+      "images": [
+        "clips/press-a0277a.jpg",
+        "clips/press-a0277b.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0203": {
+      "date": "1912-02-03",
+      "status": "complete",
+      "images": [
+        "clips/press-a0203a.jpg",
+        "clips/press-a0203b.jpg",
+        "clips/press-a0203c.jpg"
+      ],
+      "public_note": "The left margin is dark. Brackets indicate uncertain letters."
+    },
+    "A0332": {
+      "date": "1895-12-14",
+      "status": "complete",
+      "images": [
+        "clips/press-a0332a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0522": {
+      "date": "1921-10-29",
+      "status": "complete",
+      "images": [
+        "clips/press-a0522a.jpg",
+        "clips/press-a0522b.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0533": {
+      "date": "1925-02-24",
+      "status": "complete",
+      "images": [
+        "clips/press-a0533a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0536": {
+      "date": "1926-02-27",
+      "status": "complete",
+      "images": [
+        "clips/press-a0536a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0481": {
+      "date": "1911-09-15",
+      "status": "complete",
+      "images": [
+        "clips/press-a0481a.jpg"
+      ],
+      "public_note": "Damage obscures part of the headline."
+    }
+  },
+  "other_records": [],
+  "questions": []
+}

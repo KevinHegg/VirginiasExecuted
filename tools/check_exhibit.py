@@ -78,15 +78,15 @@ def check(browser, width):
         GTD.A.filter(a=>GTD_DATA.press_review[a.id] && a.text && a.clip).length===38 &&
         GTD.A.filter(a=>GTD_DATA.press_review[a.id] && GTDPress.isLead(a) && !a.text).length===0 &&
         GTD.A.filter(a=>a.date>='1930' && !a.text && a.clip).every(a=>GTDPress.isLead(a)) &&
-        GTD_CERTS.every(c=>ids.has(c.eid)) && GTD_APPEALS.every(a=>ids.has(a.eid)) &&
+        GTD_CERTS.every(c=>ids.has(c.eid)) && GTD_APPEALS.every(a=>ids.has(a.eid)) && GTD_COURT.length===5 && GTD_COURT.every(a=>ids.has(a.eid) && a.text && a.scans.length) &&
         !/https?:[/][/](?:[\w-]+[.])*(?:newspapers[.]com|newspaperarchive[.]com|commonwealthtimes[.]org|styleweekly[.]com|blackvirginia[.]richmond[.]edu)[/]/i.test(document.body.innerHTML+JSON.stringify(GTD_DATA)) &&
-        !/(drive|docs)\.google\.com/.test(JSON.stringify([GTD_DATA,GTD_CERTS,GTD_APPEALS])) &&
+        !/(drive|docs)\.google\.com/.test(JSON.stringify([GTD_DATA,GTD_CERTS,GTD_APPEALS,GTD_COURT])) &&
         [...document.querySelectorAll('[data-record]')].every(b=>ids.has(b.dataset.record)) &&
         [...document.querySelectorAll('[data-stat]')].every(b=>b.dataset.stat in GTD.S) &&
         [...document.querySelectorAll('a[href^="#"]')].every(a=>!a.hash ||
-          (a.hash.startsWith('#r-') ? ids.has(a.hash.slice(3)) : a.hash.startsWith('#news-') ? GTD_DATA.articles.some(x=>x.id===a.hash.slice(6)) : document.getElementById(a.hash.slice(1))));
+          (a.hash.startsWith('#r-') ? ids.has(a.hash.slice(3)) : a.hash.startsWith('#court-CP') ? GTD_COURT.some(x=>'#court-'+x.id===a.hash) : a.hash.startsWith('#news-') ? GTD_DATA.articles.some(x=>x.id===a.hash.slice(6)) : document.getElementById(a.hash.slice(1))));
     }""")
-    assert page.locator('#ev-bars b').all_text_contents()==page.evaluate("[GTD_EVIDENCE.clips.length,GTD_CERTS.length,GTD_EVIDENCE.catalog.length,GTD_EVIDENCE.courts.length,12,1,4,2].map(n=>n.toLocaleString('en-US'))")
+    assert page.locator('#ev-bars b').all_text_contents()==page.evaluate("[GTD_EVIDENCE.clips.length,GTD_CERTS.length,GTD_EVIDENCE.catalog.length,GTD_EVIDENCE.courts.length,GTD_COURT.length,12,1,4,2].map(n=>n.toLocaleString('en-US'))")
     assert page.locator('#ev-text').count()==0
     assert page.locator('#disposition-list button').count()==75
     page.click('#disposition-review summary')
@@ -110,7 +110,7 @@ def check(browser, width):
     page.click('#ev-press')
     page.fill('#ev-query','A0556')
     page.click('#ev-list [data-newspaper="A0556"]')
-    assert page.locator('.press-reader[open] img').count()==3
+    assert page.locator('.press-reader[open] img').count()==1
     assert page.locator('.press-reader[open] a[href*="virginiachronicle"]').count()==1
     page.keyboard.press('Escape')
     page.click('#ev-close')
@@ -130,7 +130,7 @@ def check(browser, width):
     page.keyboard.press('Escape')
     for aid,tab,words in [('A0545','Full transcript','purchased from the University'),
                           ('A0556','Full transcript','Surry county merchant'),
-                          ('A0565','Full transcript','[Burr P. Harrison]'),
+                          ('A0565','Full transcript','Judge Furr P. Harrison'),
                           ('A0573','Full transcript','Dr. Peter Marshall'),
                           ('A0574','Full transcript','registration fee.'),
                           ('A0576','Full transcript','The House passed'),
@@ -141,7 +141,7 @@ def check(browser, width):
         reader.get_by_role('tab',name=tab,exact=True).click()
         assert words in reader.locator('.tabpanel:not([hidden])').inner_text()
         if aid=='A0576':
-            assert reader.locator('a.clip img').count()==4
+            assert reader.locator('a.clip img').count()==5
             reader.get_by_role('button',name='Go to the bill on unclaimed bodies').click()
             assert 'anatomical board' in reader.locator('mark:focus').inner_text()
         page.keyboard.press('Escape')
@@ -171,8 +171,8 @@ def check(browser, width):
     }""")
     assert page.evaluate('''() => GTD.S.n_ocr===0 &&
         GTD.A.filter(a=>a.reading==='private').length===0 &&
-        GTD.A.filter(a=>a.reading==='passage').length===4 &&
-        GTD.A.filter(a=>a.reading==='checked').length===1124 &&
+        GTD.A.filter(a=>a.reading==='passage').length===5 &&
+        GTD.A.filter(a=>a.reading==='checked').length===1148 &&
         GTD.A.some(a=>a.id==='H0257' && a.clip_more.split(' ').length===4 &&
           a.text.includes('FRANK S. WOODSON.') && a.text.includes('Williams Denies His Guilt.'))''')
     page.select_option('#f-source','hegg')
@@ -391,14 +391,16 @@ def check(browser, width):
       for(const e of GTD.ALL){
         GTD.openRecord(e.id);
         if(body.querySelectorAll('.art[data-aid]').length!==(GTD.artsBy[e.id]||[]).length ||
-           body.querySelectorAll('.cert').length!==GTD_CERTS.filter(c=>c.eid===e.id).length ||
-           body.querySelector('.cert[data-person]')?.dataset.person && body.querySelector('.cert').dataset.person!==e.id ||
+           body.querySelectorAll('.cert:not(.court-paper)').length!==GTD_CERTS.filter(c=>c.eid===e.id).length ||
+           body.querySelectorAll('.court-paper').length!==GTD_COURT.filter(p=>p.eid===e.id).length ||
+           [...body.querySelectorAll('.court-paper img')].length!==GTD_COURT.filter(p=>p.eid===e.id).flatMap(p=>p.scans).length ||
+           body.querySelector('.cert[data-person]')?.dataset.person && body.querySelector('.cert[data-person]').dataset.person!==e.id ||
            body.querySelector('a[href*="ancestry"]') ||
            body.querySelector('.death-scan')?.getAttribute('href')!==(e.dc || undefined) ||
            /original register listed this person|added this person during|Notes from the original research sheet/.test(body.textContent))return false;
         for(const c of GTD_CERTS.filter(c=>c.eid===e.id)){
           const imgs=body.querySelectorAll('.death-scan img');
-          if(imgs.length!==c.images || body.querySelectorAll('.scan-caption a[download]').length!==c.images)return false;
+          if(imgs.length!==c.images || body.querySelectorAll('.cert:not(.court-paper) .scan-caption a[download]').length!==c.images)return false;
           for(let i=0;i<c.images;i++){
             const path='img/certs/'+c.file+(i?'-p2':'')+'.jpg';
             if(imgs[i].getAttribute('src')!==path || imgs[i].parentNode.getAttribute('href')!==path)return false;
@@ -601,11 +603,11 @@ def check_methods(page, width):
 def check_network(page, width):
     page.goto(NETWORK)
     # Distinguish entries, town counts and distinct case-locality/town pairs.
-    assert page.inner_text('#pn-totals').split()==['725','entries','43','towns','·','298','paths']
+    assert page.inner_text('#pn-totals').split()==['729','entries','43','towns','·','300','paths']
     assert page.locator('#pn-case option').count()==311
     assert page.locator('#pn-map g[role=button]').count()==43
     assert page.locator('#pn-map path[d*="NaN"]').count()==0
-    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==725
+    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==729
     assert page.evaluate('document.querySelector("#pn-player").scrollWidth<=document.querySelector("#pn-player").clientWidth+1')
     page.click('#pn-play')
     page.wait_for_function("document.querySelector('#pn-date').textContent.startsWith('1866')")
@@ -627,7 +629,7 @@ def check_network(page, width):
     page.locator('#pn-map g[aria-label^="Richmond,"]').press('Enter')
     assert '392 entries' in page.inner_text('#pn-totals')
     page.click('#pn-clear')
-    for section,n in [('law',42),('cases',683),('board',329),('before',146)]:
+    for section,n in [('law',42),('cases',687),('board',330),('before',149)]:
         page.select_option('#pn-subject',section)
         assert page.inner_text('#pn-totals').startswith(str(n)+' entries')
         if section=='law':

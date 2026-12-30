@@ -53,6 +53,7 @@ def main(master):
     articles = {r['id']: r for r in table('data/articles.csv')}
     other = {r['id']: r for r in table('tools/due-sources.csv')}
     appeals = {r['eid'] for r in table('data/appeals.csv')}
+    papers = table('data/court.csv')
     date = datetime.date.fromisoformat
     cases, sources, facts = {}, {}, []
     for n, r in rows(master):
@@ -78,7 +79,11 @@ def main(master):
             else:
                 stop(f'no source called {s}')
         said, plain = r['Wording in the source'], lambda t: t.replace('"', '“').replace('”', '“')
-        if said and not any(plain(said) in plain(articles[s]['text']) for s in cited if s in articles):
+        # A quotation comes from a cited article, or from this person's court papers when one of those is cited.
+        texts = [articles[s]['text'] for s in cited if s in articles]
+        if any('#court-' in other[s]['url'] for s in cited if s in other):
+            texts += [p['text'] for p in papers if p['eid'] == x]
+        if said and not any(plain(said) in plain(t) for t in texts):
             stop('the wording is not in the article')
         e = people[x]
         c = cases.setdefault(x, {'id': x, 'name': e['name'], 'sort': e['sort'], 'date': e['date'], 'race': e['race'], 'crime': e['crime']})

@@ -69,11 +69,16 @@ def main():
     files={k:v for k,v in files.items() if Path(k).suffix.lower() in ('.jpg','.jpeg','.png','.pdf')}
     assert not (set(paths)|set(cert_paths))-set(files), sorted((set(paths)|set(cert_paths))-set(files))
     capture_review=json.loads((ROOT/'tools'/'capture-review.json').read_text()) if (ROOT/'tools'/'capture-review.json').exists() else []
+    # A capture compared with a picture that has since been replaced now points to the replacement.
+    retired=json.loads((ROOT/'tools'/'retired-clips.json').read_text())
+    for x in capture_review:
+        if x['Public file'] in retired: x['Public file']=by_a[retired[x['Public file']]]['clip']
     if capture_review:
         capture_export=[dict(x, **{'Open public file':BASE+x['Public file']}) for x in capture_review]
         csv_out('capture-reconciliation.csv',capture_export)
         assert all(x['Public file'] in files for x in capture_review)
     extra={x['Public file']:x for x in capture_review if x['Public file'].startswith('clips/drive-audit/') and not x['Reconciliation result'].startswith('Exact duplicate')}
+    court={f:x for x in rows('court.csv') for f in x['scans'].split(' | ')}
     assets=[]
     for path,size in sorted(files.items()):
         articles=paths.get(path,[]); old=alternate.get(path,[]); cert=cert_paths.get(path)
@@ -97,6 +102,9 @@ def main():
             eids=['anat-19080911-51113-01']; dates=['1910-01-31']
             metadata=['Virginia Senate Document No. 5, January 31, 1910, pp. 56–63. Clemency report of Governor Claude A. Swanson.']
             sources=['https://books.google.com/books?id=9Jd9KqVxweMC&printsec=frontcover']
+        elif path in court:
+            x=court[path]; kind='Court record';status='Linked court paper'
+            eids=[x['eid']]; dates=[x['date']]; metadata=[f"{x['title']}. {x['where']}"]; sources=[BASE+'index.html#court-'+x['id']]
         elif path.startswith('img/research/'):
             kind='Research image';status='Research lead or supporting image'
         elif path.startswith('img/cases/'):

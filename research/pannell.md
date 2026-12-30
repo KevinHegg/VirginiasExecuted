@@ -1,16 +1,30 @@
 # Samuel Pannell and the request for a reprieve
 
-**Research note, December 21, 2026** · Halifax County · Executed at Richmond on May 20, 1932 · [Read the case file](../js/cases.js)
+**Research note, December 21, 2026. Updated December 29, 2026** · Halifax County · Executed at Richmond on May 20, 1932 · [Read the case file](../js/cases.js)
 
 The strongest evidence for the letter is a Halifax dispatch printed by the *Danville Bee* on March 24. The correspondent reports that Pannell wrote to Governor John Garland Pollard asking for time to prove his innocence. The paper gives neither his words nor the evidence he had in mind. The original letter remains unlocated.
+
+## Court papers found (December 29, 2026)
+
+The Halifax County Circuit Court Clerk’s Office supplied scans of five papers. The site shows each one with a full transcript.
+
+- [Summons for six prosecution witnesses, February 4, 1932](../index.html#court-CP001)
+- [Indictment, with the jury’s verdict on the back, February 6](../index.html#court-CP002)
+- [Common Law Order Book 22, p. 566](../index.html#court-CP003): the lawyers’ pay, the special grand jury and thirteen special deputies
+- [Common Law Order Book 22, p. 567](../index.html#court-CP004): the plea, the twelve jurors, the verdict and the sentence
+- [The penitentiary’s certificate of the execution, May 20](../index.html#court-CP005)
+
+They show that Pannell was indicted, tried and sentenced on one day, nine days after the alleged crime. The office also supplied newspaper pages. Four reports from them are on the site (A1225 to A1228). A fifth, from the Richmond Times-Dispatch of February 7, 1932, p. 31, is too faint to use and needs a better copy.
+
+The papers do not include the confession, a transcript of testimony, Pannell’s letter, the notes left at the Crews farm or the governor’s order.
 
 ## Four questions for the records
 
 | Question | Evidence so far | What would settle it |
 | --- | --- | --- |
-| Why did the governor grant a stay? | The [Richmond News Leader, March 23, p. 16](../index.html#news-A0793) reports that the judge and prosecutor recommended more time for an investigation. The [Bee, March 24, p. 3](../index.html#news-A0794) reports the letter. | The request, its date of receipt, the recommendations, and the signed respite. The two reports alone cannot establish that the letter prompted the order. |
-| Which court convicted Pannell? | The [Danville Register, February 7](../index.html#news-A0792) places the trial in Halifax. The stay report names Halifax Circuit Court. The certificate names Pittsylvania. | Trial order and warrant of execution. Retain both place names in searches. |
-| When did Pannell die? | The [News Leader, May 20, p. 9](../index.html#news-A0787) reports electrocution at 7:45 a.m. and pronouncement five minutes later. The certificate gives 7:40 a.m. | Prison execution register or contemporaneous physician’s entry. |
+| Why did the governor grant a stay? | The [Richmond News Leader, March 23, p. 16](../index.html#news-A0793) reports that the judge and prosecutor recommended more time for an investigation. The [Bee, March 24, p. 3](../index.html#news-A0794) reports the letter. The [Associated Press, March 24](../index.html#news-A1226) says that threatening notes found on the Crews farm prompted the petition. | The request, its date of receipt, the recommendations, and the signed respite. The two reports alone cannot establish that the letter prompted the order. |
+| Which court convicted Pannell? | The [Danville Register, February 7](../index.html#news-A0792) places the trial in Halifax. The stay report names Halifax Circuit Court. The certificate names Pittsylvania. **Settled:** the [order book](../index.html#court-CP004) shows that he was tried in Halifax. | Keep both place names in searches for other records. |
+| When did Pannell die? | The [News Leader, May 20, p. 9](../index.html#news-A0787) reports electrocution at 7:45 a.m. and pronouncement five minutes later. The death certificate gives 7:40 a.m. The [superintendent’s certificate](../index.html#court-CP005) to the court gives 7:47. | Prison execution register or contemporaneous physician’s entry. |
 | Did his body go home? | The February 7 report describes his request to Detective Edmund S. Glass. [Certificate 10584](../img/certs/1932-05-20-pannell.jpg) gives “Anatomical,” May 21, and “M.C.V.” as undertaker. | A receipt, release, transport record or college register. The entry establishes no refusal of a family claim. The answer “No” concerns autopsy. Later dissection remains unknown. |
 
 The February trial report describes an eight-minute verdict, a masked assailant whom the complainant could not identify, and an objection to the admission of a confession. Check the trial minutes, testimony and any surviving signed statement before drawing conclusions about the interrogation. The January 30 dispatch about other men with the same surname supplies no identification of Sam Pannell.
@@ -39,8 +53,8 @@ The March 24 dispatch also mentions anonymous threats. The account supplies no b
 - **1934 Virginia Senate Journal.** The guide identifies the Senate Journal as the location of printed clemency reports for 1929–1936. The relevant legislative report may establish the official reason and duration of a reprieve; it cannot substitute for the original letter. The volume has not yet been examined.
 - **Virginia Penitentiary, correspondence subseries D, 1915–1916 and 1921–1940, boxes 533–557.** [Finding aid](https://arvasarchive.org/catalog/vi_vi00990_c04_c04). The correspondence includes requests from the governor's office for prisoner files; seek dated requests or cross-references for Pannell. No specific 1932 folder has yet been located.
 - **John Garland Pollard personal papers, Mss. 70 P76.** [William & Mary Special Collections finding aid](https://scrcguides.libraries.wm.edu/repositories/2/resources/9119). This is an additional collection-level lead only, not a demonstrated location of the letter.
-- **Halifax Circuit Court.** The [historical inventory of Halifax County courthouse records](https://www.oldhalifax.com/county/GenealogyCourthouse.htm) lists common law order books through 1939, criminal dockets, and circuit court process books beginning in 1931. Seek the trial order, indictment, sentencing order, and any surviving case papers; the local inventory is not an item-level confirmation of Pannell's case.
+- **Halifax Circuit Court.** The [historical inventory of Halifax County courthouse records](https://www.oldhalifax.com/county/GenealogyCourthouse.htm) lists common law order books through 1939, criminal dockets, and circuit court process books beginning in 1931. The clerk’s office found the trial order, the indictment and three other papers in December 2026 (see above).
 
 On December 22, 2026, the University at Albany acknowledged receipt of a targeted digitization inquiry for the Streib Pannell folder. No reproduction fees were authorized. Its research room is closed for winter intersession, with reference inquiries scheduled to be reviewed starting the week of January 4, 2027.
 
-The original letter, court filings, and a record of receipt by MCV remain unlocated. These are finding-aid leads, not evidence that any particular document has survived.
+The original letter and a record of receipt by MCV remain unlocated. These are finding-aid leads, not evidence that any particular document has survived.

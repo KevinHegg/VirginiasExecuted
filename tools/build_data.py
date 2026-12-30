@@ -20,6 +20,8 @@ The build combines five tabs with tools/hegg-index.csv and the early returns in 
     data/appeals.js        appellate decisions matched to people
     data/kin.js            relatives, with the names of possible survivors left out
     data/appeals.csv       the same, for download
+    data/court.js          court papers from the "Court papers" tab, with their scans
+    data/court.csv         the same, for download
 
     from "Pardon review"
     selected trial facts and public sources only, keyed by Execution ID
@@ -109,7 +111,8 @@ def clean(v):
     return v
 
 
-READING_CODES = (('excerpt', 'excerpt'), ('summary', 'summary'), ('search', 'search'), ('kevin', 'kevin'), ('quoted', 'quoted'))
+READING_CODES = (('excerpt', 'excerpt'), ('summary', 'summary'), ('search', 'search'), ('kevin', 'kevin'), ('quoted', 'quoted'),
+                 ('duplicate lead', 'summary'))
 
 
 def reading_code(value, who):
@@ -639,6 +642,11 @@ def reviewed_manifest():
         return json.load(source)
 
 
+def later_readings():
+    """Articles whose older readings and captures are out of date."""
+    return {**reviewed_manifest(), **SAME_PRINTING}
+
+
 def full_text_rows(wb):
     """Transcriptions kept in the master for articles that have no row in the Articles tab."""
     rows = []
@@ -689,7 +697,7 @@ def reviewed_clips(articles, rows):
                  notes=item.get('public_note', ''))
         if item.get('partial'):
             a.update(reading='passage', reading_note=item['partial'], extract=1)
-        reader = row.get('Read by') or ('Claude' if 'by Claude' in row.get('Clip check', '') else 'ChatGPT')
+        reader = row.get('Read by') or ('Claude' if re.search(r'by Claude|^Claude, [0-9-]+[.] Transcribed', row.get('Clip check', '')) else 'ChatGPT')
         if reader not in a['by']:
             a['by'] += ' | ' + reader + ' (transcription)'
 
@@ -701,8 +709,61 @@ def reviewed_clips(articles, rows):
         for field in ('text','clip','clip_more','page','reading','reading_note','extract','chk'):
             a[field] = b[field]
         a['index_note'] = 'Same printing as ' + full
+    # One printing filed under each person it names. The full transcription is on the first row only.
+    for alias, full in SAME_PRINTING.items():
+        a, b = by_id[alias], by_id[full]
+        if (a['date'], a['paper']) != (b['date'], b['paper']) or not b['clip'] or full not in manifest:
+            raise ValueError('Reconcile duplicate printing ' + alias)
+        for field in ('text','clip','clip_more','page','locator','reading','reading_note','extract','chk','notes','sum'):
+            a[field] = b[field]
+        if a['by'] != b['by']:
+            a['by'] = ' | '.join(dict.fromkeys((a['by'] + ' | ' + b['by']).split(' | ')))
     by_id['H0328'].update(locator=by_id['H0182']['locator'],
         index_note='The October 17 front page continues on page 7. The earlier October 7 reference pointed to another issue.')
+
+
+SAME_PRINTING = {'A0337': 'A0055', 'A0358': 'A0074', 'A0439': 'A0163', 'A0736': 'A0735', 'A0744': 'A0743',
+                 'A0748': 'A0465', 'A0749': 'A0501', 'A0813': 'A0812'}
+
+
+def replaced_scans(articles):
+    """Show a clearer picture of the same article (tools/replaced-scans.json). The words do not change."""
+    with open(os.path.join(ROOT, 'tools', 'replaced-scans.json'), encoding='utf-8') as src:
+        scans = json.load(src)
+    by_id = {a['id']: a for a in articles}
+    for key, item in scans.items():
+        a = by_id[key]
+        if [a['clip']] + a['clip_more'].split() != item['replaces']:
+            raise ValueError('Recheck the replaced picture of ' + key)
+        for path in item['images']:
+            if not re.fullmatch(r'clips/press-[a-z0-9_-]+[.]jpg', path) or not os.path.isfile(os.path.join(ROOT, path)):
+                raise ValueError('Missing replacement picture ' + path)
+        a.update(clip=item['images'][0], clip_more=' '.join(item['images'][1:]))
+
+
+def build_court(rows, people):
+    """Court papers about a person in the register. The private note stays in the sheet."""
+    out = []
+    for r in rows:
+        v = lambda h: clean(r.get(h) or '')
+        if not v('Paper ID'):
+            continue
+        key, scans = v('Paper ID'), [x.strip() for x in v('Scans').split('|') if x.strip()]
+        if not re.fullmatch(r'CP\d{3}', key) or v('Execution ID') not in people or not norm_date(v('Date')):
+            raise ValueError('Court papers: check the ID, person and date of ' + key)
+        if not scans or not v('Transcription') or not v('Where it is kept'):
+            raise ValueError('Court papers: %s needs a scan, a transcription and a location' % key)
+        for path in scans:
+            if not re.fullmatch(r'img/court/[a-z0-9-]+[.](jpg|png)', path) or not os.path.isfile(os.path.join(ROOT, path)):
+                raise ValueError('Court papers: missing scan ' + path)
+        text = {k: v(h) for k, h in (('court', 'Court or office'), ('kind', 'Kind'), ('title', 'Title'), ('text', 'Transcription'),
+                ('note', 'Note shown on the site'), ('where', 'Where it is kept'), ('from', 'Source shown on the site'), ('by', 'Read by'))}
+        if any(re.search(r'google[.]com|@', x) for x in text.values()):
+            raise ValueError('Court papers: %s holds a private link or address' % key)
+        out.append({'id': key, 'eid': v('Execution ID'), 'date': norm_date(v('Date')), 'scans': scans, **text})
+    if len({x['id'] for x in out}) != len(out):
+        raise ValueError('Court papers: an ID is used twice')
+    return sorted(out, key=lambda x: (x['eid'], x['date'], x['id']))
 
 
 def add_readings(articles):
@@ -871,7 +932,7 @@ def locator(url):
 
 
 def local_references(articles, executions, data):
-    final = reviewed_manifest()
+    final = later_readings()
     for a in articles:
         urls = [a['url']] + a.pop('alternate_urls').split() + (more_pages(a['url'], a['other']) if a['id'] in final else [])
         a['locator'] = ' | '.join(dict.fromkeys(locator(url) for url in urls if url))
@@ -933,7 +994,7 @@ def attach_lead_readings(articles):
     """Apply the newspaper review only to the original page captures."""
     with open(os.path.join(ROOT, 'tools', 'lead-readings.json'), encoding='utf-8') as f:
         pending = json.load(f)
-    final = reviewed_manifest()
+    final = later_readings()
     captures = {}
     for a in articles:
         key = a['id']
@@ -985,7 +1046,7 @@ def attach_press_recovery(articles, filename='press-recovery.json'):
     """Apply readings from additional scans without renumbering source records."""
     with open(os.path.join(ROOT, 'tools', filename), encoding='utf-8') as f:
         pending = json.load(f)
-    final = reviewed_manifest()
+    final = later_readings()
     for a in articles:
         key = a['id']
         if key not in pending:
@@ -1055,7 +1116,7 @@ def attach_case_review(articles, executions):
     with open(os.path.join(ROOT, 'tools', 'case-review.json'), encoding='utf-8') as f:
         review = json.load(f)
     retired = retired_clips()
-    final = reviewed_manifest()
+    final = later_readings()
     by_id = {a['id']: a for a in articles}
     people = {e['id']: e for e in executions}
     for aid, item in review['articles'].items():
@@ -1094,7 +1155,7 @@ def attach_case_review(articles, executions):
     for alias, primary in review.get('matched', {}).items():
         other, report = by_id[alias], by_id[primary]
         if (other['date'] != report['date'] or other['eid'] != report['eid'] or other['hegg_ids']
-                or not report['clip'] or not report['text'] or report['chk']):
+                or not report['clip'] or not report['text'] or (report['chk'] and primary not in SAME_PRINTING)):
             raise ValueError('Check matched newspaper lead: ' + alias)
         credit = other['by']
         other.update({key:report[key] for key in ('paper','page','archive','reading','reading_note','locator',
@@ -1624,6 +1685,7 @@ def main(path):
     reviewed_clips(articles, ar_rows + full_texts)
     master_texts(articles, full_texts)
     apply_disposition_review(executions, case_review)
+    replaced_scans(articles)
     sharper_scans(articles)
     # Kevin asked on December 24, 2026 to keep parents and other kin named in public records.
     # The "Family research" tab stays private: it holds unproved leads and people who may be living.
@@ -1690,6 +1752,11 @@ def main(path):
         write_csv(os.path.join(data, 'appeals.csv'),
                   appeals)
         print('appeals', len(appeals), '| people', len({a['eid'] for a in appeals}))
+    if 'Court papers' in wb.sheetnames:
+        court = build_court(read_tab(wb['Court papers']), ids)
+        write_js(os.path.join(data, 'court.js'), 'GTD_COURT', court, 'Generated by tools/build_data.py from the "Court papers" tab. Do not edit by hand.')
+        write_csv(os.path.join(data, 'court.csv'), [{**c, 'scans': ' | '.join(c['scans'])} for c in court])
+        print('court papers', len(court), '| people', len({c['eid'] for c in court}))
     used = {p[6:] for a in articles for p in (a['clip'] + ' ' + a['clip_more']).split()}
     if any('clips/' + name in retired for name in used):
         raise ValueError('A retired capture is back in use: ' + ', '.join(n for n in used if 'clips/' + n in retired))

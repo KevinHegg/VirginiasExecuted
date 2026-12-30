@@ -1,7 +1,7 @@
 /* Shared inventory and record-level audit. The build and the browser run the same checks. */
 (function (w) {
   'use strict';
-  const {executions, articles}=w.GTD_DATA, deaths=w.GTD_CERTS, appeals=w.GTD_APPEALS;
+  const {executions, articles}=w.GTD_DATA, deaths=w.GTD_CERTS, appeals=w.GTD_APPEALS, papers=w.GTD_COURT||[];
   const groups=(list,key)=>{
     const m=new Map();
     for(const x of list){
@@ -51,7 +51,7 @@
     const originalCourtLinks=e.trial?.court_record_links||[];
     const confirmedCourt=!!e.trial?.execution_source&&originalCourtLinks.includes(e.trial.execution_source);
     const pairedBurial=originalCourtLinks.length>=2 && !!e.trial?.burial_ledger && e.trial.links.some(x=>x[1]===e.trial.burial_ledger);
-    const missing=!pairedBurial&&!death&&!items.length&&!letter&&!confirmedCourt&&!court.some(a=>!provisional(a));
+    const missing=!pairedBurial&&!death&&!items.length&&!letter&&!papers.some(p=>p.eid===e.id)&&!confirmedCourt&&!court.some(a=>!provisional(a));
     const review=w.GTD_DATA.case_review?.[e.id];
     const weak=classified&&(review?!review.supported:['None','Original sheet note only','Burial reference'].includes(e.basis)||
       (/Newspaper/i.test(e.basis)&&!death&&(!items.length||before||!items.some(readable)))||
@@ -137,6 +137,7 @@
       button('Case file and transcription','record',c.eid)],c.name+' '+c.lines.flat().join(' '))),'Certificates and register entries occupy '+deaths.reduce((n,c)=>n+c.images,0)+' pages. Dates here follow the documents.'],
     ['files','Prison file descriptions','Library of Virginia',catalog.map(g=>row(g.map(x=>x.e.name).join(', '),g[0].e.date+' · '+g[0].url.split('/').pop(),()=>[link('Catalog entry',g[0].url),...g.map(x=>record(x.e))])),'Finding aids describe the folders. A catalog entry does not establish what a particular document says.'],
     ['court','Court entries','CourtListener',courts.map(g=>row(g[0].case+' · '+g[0].cite,[g[0].court,g[0].date.slice(0,4),g.some(provisional)?'Provisional identification':g[0].kind].join(' · '),()=>[link('CourtListener',g[0].url||'https://www.courtlistener.com/opinion/'+g[0].cluster+'/opinion/'),...people(g.map(a=>a.eid)).map(record)],g.map(a=>byId.get(a.eid).e.name).join(' '))),'Each opinion or order counts once, even when several people appear. Provisional matches rely on names and dates.'],
+    ['papers','Court papers','On site',papers.map(p=>row(byId.get(p.eid).e.name+' · '+p.title,[p.date,p.kind,p.where].join(' · '),()=>[...p.scans.map((path,i)=>link(p.scans.length>1?(i?'Back':'Front'):'View scan',path)),link('Transcript','#court-'+p.id),record(byId.get(p.eid).e)],p.text)),'Papers from the courts that tried people executed by Virginia, with a transcript of each. Dates follow the documents.'],
     ['early-court','Original court records','FamilySearch',audit.flatMap(r=>(r.originalCourtLinks||[]).map(url=>row(r.e.name+' · '+(r.e.trial.links.find(x=>x[1]===url)?.[0]||'Court record'),r.e.county,()=>[link('Original record',url),record(r.e)]))),'Original city, county and circuit court records. The Lynchburg sentences are corroborated by a shared burial entry. An execution-specific expense order confirms Anthony’s execution in 1868; the scheduled day is provisional.'],
     ['executive','Government report','On site',[row('Governor Swanson · 1910 clemency report','Virginia Senate Document No. 5, pp. 56–63',()=>[link('Original scan excerpt','img/research/swanson-1910-clemency-excerpt.pdf'),record(byId.get('anat-19080911-51113-01').e)])],'Original legislative report records clemency decisions and respites.'],
     ['text','Newspaper text only','On site',newspaper(texts),'Transcribed passages without an accompanying scan. Search the text or an article ID.'],

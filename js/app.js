@@ -28,7 +28,7 @@
   var CERTS = window.GTD_CERTS || [];
   var certBy = {}, certsByEid = {};
   CERTS.forEach(function (c) { certBy[c.file] = c; (certsByEid[c.eid] = certsByEid[c.eid] || []).push(c); });
-  var APPEALS = window.GTD_APPEALS || [];
+  var APPEALS = window.GTD_APPEALS || [], COURT = window.GTD_COURT || [];
   var appealsBy = {};
   APPEALS.forEach(function (a) { (appealsBy[a.eid] = appealsBy[a.eid] || []).push(a); });
 
@@ -894,6 +894,22 @@
   api.articleCard = articleCard;
   /* The full return belongs with the person. Some forms also have a burial detail. */
   var CERT_KIND = { unknown:'Unclear', cremated:'Cremation', sent: 'Board or school', buried: 'Burial or removal', stored: '\u201cStored\u201d' };
+  function courtCard(p) {
+    const scans=panel=>p.scans.forEach((path,i)=>{
+      const page=p.scans.length>1?(i?' · Back':' · Front'):'', title=p.title+', '+fmtDate(p.date)+page;
+      panel.append(el('a',{class:'clip court-scan',href:path,target:'_blank',rel:'noopener',title:'Open full size','aria-label':'Open full size · '+title},
+        [el('img',{src:path,alt:title+'. The full text is under Transcript.',loading:'lazy',decoding:'async'})]),
+        el('div',{class:'scan-caption'},[el('span',{text:p.kind+page}),el('a',{href:path,target:'_blank',rel:'noopener',text:'Full size ↗','aria-label':'Full size · '+title})]));
+    });
+    return el('article',{class:'cert court-paper',id:'court-'+p.id},[
+      el('p',{class:'cert-head'},[el('time',{text:fmtDate(p.date)}),el('span',{class:'cert-kind',text:p.kind})]),
+      el('h3',{class:'cert-name',text:p.title}),
+      p.note?el('p',{class:'court-note',text:p.note}):null,
+      tabset([{label:'Original page',build:scans},{label:'Transcript',build:panel=>panel.append(
+        el('p',{class:'art-note',text:'Read from the scan with AI assistance. Notes in brackets are ours.'}),el('p',{class:'art-text',text:p.text}))}],'Views of '+p.title),
+      el('p',{class:'art-note',text:p.where+'. Scan supplied by the '+p.from+'. '+p.id})
+    ]);
+  }
   function certCard(c, opts) {
     opts = opts || {};
     var card = el('article', { class: 'cert k-' + c.kind, 'data-person': c.eid });
@@ -977,7 +993,7 @@
     var arts = (artsBy[e.id] || []).slice().sort(function (a,b) {return a.date.localeCompare(b.date);});
     var citations = arts.filter(a => a.chk === 'index');
     var leads = arts.filter(a => isLead(a) && a.chk !== 'index'); arts = arts.filter(function (a) { return !isLead(a); });
-    var certs = certsByEid[e.id] || [], aps = appealsBy[e.id] || [];
+    var certs = certsByEid[e.id] || [], aps = appealsBy[e.id] || [], papers = COURT.filter(p => p.eid === e.id);
     var nav = el('nav', { class:'source-jumps', 'aria-label':'Primary sources for '+e.name });
     function jump(target, label) {
       var button=el('button',{type:'button',text:label});
@@ -991,6 +1007,7 @@
     if (e.trial || e.pardoned || window.GTD_DUE?.cases.some(c=>c.id===e.id)) jump('#rec-trial', e.pardoned?'Pardon':'Trial');
     if (story) jump('#rec-story','The story');
     if (records.hasKin(e)) jump('#rec-kin','Family');
+    if (papers.length) jump('#rec-papers','Court papers · '+papers.length);
     jump('#rec-custody','The body');
     if (certs.length) jump('#rec-death',deathLabel);
     if (arts.length) jump('#rec-news','Newspapers · '+arts.length);
@@ -1049,6 +1066,8 @@
     recBody.replaceChildren();
     records.relatives(recBody,e);
     records.filing(recBody,e);
+    if (papers.length) recBody.appendChild(el('h3',{id:'rec-papers',text:'Court papers · '+papers.length}));
+    papers.forEach(p => recBody.appendChild(courtCard(p)));
     if (certs.length) recBody.appendChild(el('h3',{id:'rec-death',text:deathLabel}));
     certs.forEach(function (c) {
       recBody.appendChild(certCard(c, { record:true, noName: c.name === e.name, noRecord: true }));
@@ -1071,7 +1090,7 @@
 
     records.documents(recBody,e);
     if (arts.length) recBody.appendChild(el('h3', { id:'rec-news',text:'Newspaper articles (' + arts.length + ')' }));
-    if (!arts.length && !citations.length && !certs.length && !leads.length && !aps.length && !e.dc && !records.hasDocs(e)) {
+    if (!arts.length && !citations.length && !certs.length && !leads.length && !aps.length && !papers.length && !e.dc && !records.hasDocs(e)) {
       recBody.appendChild(el('p',{class:'empty-source',text:'No primary source is linked to this case file yet.'}));
     }
     arts.forEach(function (a) { recBody.appendChild(articleCard(a)); });
@@ -1139,7 +1158,7 @@
     say('newtrial','New trial',{yes:'Granted.'});
     for(const id of used) {
       const [label,href]=window.GTD_DUE.sources[id];
-      sources.append(/^http/.test(href)?el('a',{href,rel:'noopener',target:'_blank'},[trialCitation(label)]):el('button',{type:'button',class:'link-btn','data-newspaper':id},[trialCitation(label)]));
+      sources.append(/^http|#court-CP/.test(href)?el('a',{href:href.replace('index.html',''),rel:'noopener',target:/^http/.test(href)?'_blank':null},[trialCitation(label)]):el('button',{type:'button',class:'link-btn','data-newspaper':id},[trialCitation(label)]));
     }
     return el('section',{class:'case-info',id:'rec-trial'},[el('h3',{text:'The trial'}),facts,sources]);
   }
@@ -1187,7 +1206,8 @@
     let group='',header=null;
     for (const node of sections) {
       if(node.matches('h3')) {header=node;group=node.textContent;continue;}
-      const label=node.querySelector('.art-head,.cert-head,h3')?.textContent || group || 'Sources';
+      const head=node.querySelector('.art-head,.cert-head,h3');
+      const label=(head?.children.length?[...head.children].map(x=>x.textContent).filter(Boolean).join(' · '):head?.textContent) || group || 'Sources';
       const meta=node.querySelector('.art-meta')?.textContent.split(' · ')[0];
       const title=label+(meta?' · '+meta:'');
       const page=sheet(title,'case-source',[header,node]);
@@ -1757,6 +1777,12 @@
       });
       if(document.readyState==='complete')align();
       else window.addEventListener('load',align,{once:true});
+      return;
+    }
+    const paper=/^#court-CP/.test(h) && COURT.find(p=>'#court-'+p.id===h);
+    if(paper) {
+      openRecord(paper.eid,ALL,{direct:true});
+      requestAnimationFrame(()=>goToSource(recBody.querySelector('#court-'+paper.id)));
       return;
     }
     const m=/^#r-([\w-]+)(?:\/page\/(\d+))?$/.exec(h);

@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
 global.window=global;
-for(const f of ['data/site-data','data/certificates','data/appeals','js/evidence']) require('../'+f+'.js');
+for(const f of ['data/site-data','data/certificates','data/appeals','data/court','js/evidence']) require('../'+f+'.js');
 const {audit,byId,clips,texts,courts,catalog,provisional,key,eligible}=GTD_EVIDENCE;
 const base='https://kevinhegg.github.io/VirginiasExecuted/';
 const quote=x=>'"'+String(x??'').replaceAll('"','""')+'"';
@@ -20,7 +20,7 @@ const records=audit.map(r=>{
     distinct_press_items:unique(items.map(key)).length,distinct_press_clips:unique(scans.map(key)).length,
     direct_press_ids:join(items.map(a=>a.id)),newspapers:join(items.map(a=>base+'index.html#news-'+a.id)),
     other_press_ids:join(r.all.filter(a=>!items.includes(a)).map(a=>a.id)),
-    court_entries:join([...court.map(a=>a.url||'https://www.courtlistener.com/opinion/'+a.cluster+'/opinion/'),...r.originalCourtLinks]),
+    court_entries:join([...court.map(a=>a.url||'https://www.courtlistener.com/opinion/'+a.cluster+'/opinion/'),...r.originalCourtLinks,...GTD_COURT.filter(p=>p.eid===e.id).map(p=>base+'index.html#court-'+p.id)]),
     provisional_court_ids:join(court.filter(provisional).map(a=>a.cluster)),
     prison_catalog:join(urls),checks:join(r.flags),comment:r.note
   };
@@ -46,7 +46,7 @@ for(const id of ['anat-18650421-51680-01','anat-18650421-51680-02']){
 assert(byId.get('anat-18680724-51131-01').confirmedCourt);
 assert(!byId.get('anat-18680724-51131-01').e.pardon_review);
 assert.equal(new Set(GTD_CERTS.map(c=>c.eid)).size,GTD_CERTS.length);
-for(const r of GTD_CERTS.concat(GTD_APPEALS)) assert(byId.has(r.eid),r.eid);
+for(const r of GTD_CERTS.concat(GTD_APPEALS,GTD_COURT)) assert(byId.has(r.eid),r.eid);
 for(const a of GTD_DATA.articles) for(const id of (a.eid+' '+a.related_eids).split(/\s+/).filter(Boolean)) assert(byId.has(id),id);
 assert.equal(clips.flat().length+texts.flat().length,GTD_DATA.articles.filter(eligible).length);
 assert(clips.every(g=>g.every(a=>a.clip)));

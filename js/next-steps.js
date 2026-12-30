@@ -15,9 +15,9 @@
     const el = node('article', null, 'next-card'); el.dataset.status = s.status; el.id = s.id;
     const head = node('div', null, 'next-head');
     head.append(node('h4', s.title));
-    head.append(node('span', s.status === 'Not yet asked' ? s.status : s.status + ' ' + day(s.asked), 'next-status' + (s.status === 'Not yet asked' ? '' : ' is-asked')));
+    head.append(node('span', s.status === 'Asked' ? s.status + ' ' + day(s.asked) : s.status, 'next-status' + (s.status === 'Not yet asked' ? '' : ' is-asked')));
     const dl = node('dl');
-    row(dl, 'Request', s.ask); row(dl, 'Location', s.where, 'next-where'); row(dl, 'Format', s.form); row(dl, 'May show', s.why);
+    row(dl, 'Request', s.ask); row(dl, 'Location', s.where, 'next-where'); row(dl, 'Format', s.form); row(dl, s.status === 'Received' ? 'What it shows' : 'May show', s.why);
     el.append(head, dl);
     if (s.people.length || s.link) {
       const p = node('p', null, 'next-links');

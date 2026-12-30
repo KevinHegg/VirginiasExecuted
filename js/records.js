@@ -137,7 +137,7 @@
   }
 
   const reported={
-    [pannell]:['Request for a reprieve','The Bee reported that Pannell wrote to Governor John G. Pollard asking for time to establish his innocence. The Richmond News Leader reported that the judge and prosecutor recommended a stay. The original letter has not been located.', 'A0794','A0793'],
+    [pannell]:['Request for a reprieve','The Bee reported that Pannell wrote to Governor John G. Pollard asking for time to establish his innocence. The Richmond News Leader reported that the judge and prosecutor recommended a stay. The Associated Press reported that threatening notes left at the accuser’s home prompted the petition. The original letter has not been located.', 'A0794','A0793','A1226'],
     'anat-19040318-51161-01':['Application for an injunction','The Virginian-Pilot and the Free Lance reported that the courts refused to intervene. The Free Lance identifies Laura Williams as the intended recipient of her son’s body. The original application and order have not been located.','A0126','A0131']
   };
   const pollard=[
@@ -202,6 +202,7 @@
         paragraphs(page.note);
         if(page.src) item.append(el('cite',{text:page.src}));
         if(page.url && page.url.startsWith('img/certs/')) item.append(button('View the death record',()=>go(root.querySelector('#rec-death'))));
+        else if(page.url && page.url.startsWith('#court-')) item.append(button('View the court paper',()=>go(root.querySelector(page.url))));
         else if(page.url && /^https:\/\/(?:www\.courtlistener\.com|arvasarchive\.org|apps\.charlottesville\.gov)\//.test(page.url)) item.append(external(page.url,story.id==='parker' && page.url.includes('6919153')?'Later discussion in Hart v. Commonwealth':'Consult source'));
         if(page.art && news.has(page.art)){
           const a=news.get(page.art);
@@ -235,7 +236,7 @@
   function hasFile(e){return (e.notes||'').includes('arvasarchive.org/catalog/vi_vi00990_');}
   const evidence={
     press:['Newspapers',e=>window.GTD_EVIDENCE.byId.get(e.id).items.length>0],
-    court:['Court entries',e=>window.GTD_APPEALS.some(a=>a.eid===e.id)],
+    court:['Court records',e=>[...window.GTD_APPEALS,...window.GTD_COURT||[]].some(a=>a.eid===e.id)],
     file:['Prison file descriptions',hasFile],
     death:['Death records',e=>!!e.dc||window.GTD_CERTS.some(c=>c.eid===e.id)],
     kin:['Family ties',e=>family.has(e.id)],

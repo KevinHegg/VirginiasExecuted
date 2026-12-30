@@ -363,3 +363,9 @@
 .index-citation small {display:block;color:var(--muted)}
 @media(max-width:440px){.scan-caption span{flex-basis:100%}.cert-head{flex-wrap:wrap;gap:.2rem .65rem}}
 .gallery figure{min-width:0}
+/* Court papers in a case file. */
+.court-paper .cert-kind::before{display:none}
+.court-paper .court-note{margin:.55rem 0 1rem;font-size:1rem;line-height:1.5}
+.court-paper .court-scan{display:block;margin-top:.6rem;background:#f4f0e9;cursor:zoom-in}
+.court-paper .court-scan img{display:block;width:100%;height:auto;margin:auto}
+.court-paper .court-scan:focus-visible{outline:3px solid var(--blue);outline-offset:3px}

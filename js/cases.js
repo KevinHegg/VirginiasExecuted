@@ -1716,17 +1716,40 @@
           "h": "What the January item says",
           "p": [
             "A January dispatch from South Boston reported that officers had moved three men to Lynchburg for safekeeping because of public feeling in the area.",
-            "Two men in the dispatch shared Pannell’s surname. The brief item supplies no evidence against Sam Pannell. Establishing a link between the arrests and his prosecution requires the local court file."
+            "Two of the men shared Pannell’s surname. One was Younger Pannell. Sam Pannell’s death certificate gives his father the same name. No source found so far shows that they were the same man.",
+            "On February 1 The Bee reported that several other suspects were still in custody. The authorities no longer blamed them for the attack. They suspected them of a robbery."
           ],
           "src": "The News Leader, Staunton, January 31, 1932, p. 1",
           "art": "A0784"
         },
         {
+          "t": "quote",
+          "h": "The arrest and the plan for a quick trial",
+          "before": "Deputies arrested Pannell on Sunday, January 31, soon after he came home. The sheriff said he gave a statement that afternoon at 4:30, and the paper called it a full confession. The next morning the sheriff planned to ask Judge Needham Turnbull for a special session of the court. The paper gave two reasons. One was the “high feeling” that the reported confession had caused. The other was",
+          "q": [
+            "in order to satisfy public sentiment"
+          ],
+          "after": "The same report says the woman could not identify the man because he was masked.",
+          "src": "The Bee, February 1, 1932, pp. 1 and 3",
+          "art": "A1225"
+        },
+        {
+          "t": "text",
+          "h": "One day in court",
+          "p": [
+            "The judge called the special session for Saturday, February 6. That day a special grand jury indicted Pannell, twelve jurors were chosen from a panel of twenty, and he was convicted and sentenced to death. It was nine days after the alleged attack and six days after his arrest.",
+            "The order book names the twelve jurors. It does not give their race. The judge also had thirteen special deputies sworn in for the day."
+          ],
+          "src": "Halifax County Circuit Court, Common Law Order Book 22, pp. 566–567",
+          "url": "#court-CP004"
+        },
+        {
           "t": "text",
           "h": "Two witnesses in Halifax",
           "p": [
-            "On February 6 Judge Needham Turnbull appointed H. W. Tucker and William Leigh to defend Pannell. He pleaded not guilty. Two people testified. The woman who described the attack said the man wore a mask. She could not identify him.",
-            "Detective Edmund S. Glass described about three hours of questioning and read a confession. The defense argued that misleading statements had led Pannell to expect a benefit. Turnbull allowed the confession into evidence."
+            "Judge Turnbull appointed H. W. Tucker and William Leigh to defend Pannell. He pleaded not guilty. Two people testified. The woman who described the attack said the man wore a mask. She could not identify him.",
+            "Detective Edmund S. Glass described about three hours of questioning and read a confession. The defense argued that misleading statements had led Pannell to expect a benefit. Turnbull allowed the confession into evidence.",
+            "The clerk had summoned six people for the prosecution, including a doctor. The newspaper says only two took the stand."
           ],
           "src": "The Danville Register, February 7, 1932, p. 1",
           "art": "A0792"
@@ -1740,6 +1763,25 @@
           ],
           "src": "The Danville Register, February 7, 1932, p. 1",
           "art": "A0792"
+        },
+        {
+          "t": "pic",
+          "h": "The verdict on the back of the indictment",
+          "img": "img/court/pannell-1932-02-06-verdict.png", "iw": 700, "ih": 1580,
+          "alt": "The back of the indictment, folded for filing. The jury’s verdict of guilty and the punishment of death are written by hand and signed by the foreman, H. F. Dunn.",
+          "cap": "The jury wrote its verdict on the back of the indictment. The foreman, H. F. Dunn, signed it twice. The date at the top, March 18, is the day the judge set for the execution.",
+          "src": "Halifax County Circuit Court, February 6, 1932",
+          "url": "#court-CP002"
+        },
+        {
+          "t": "text",
+          "h": "What the county paid",
+          "p": [
+            "Pannell had no money for a lawyer. The court ordered the county to pay William Leigh Jr. and H. J. Tucker $12.50 each for defending him. The Danville Register had printed Tucker’s initials as H. W.",
+            "Detective Glass was allowed $7.00 for his mileage and attendance as a witness."
+          ],
+          "src": "Halifax County Circuit Court, Common Law Order Book 22, pp. 566–567",
+          "url": "#court-CP003"
         },
         {
           "t": "quote",
@@ -1764,6 +1806,16 @@
         },
         {
           "t": "text",
+          "h": "Another reason for the stay",
+          "p": [
+            "The Associated Press gave a different account. The sheriff said the notes, found at several places on the Crews farm, had prompted the petition to the governor. Pannell had been locked up in or near Richmond since the trial.",
+            "The two reports appeared on the same day. Neither names the person who sent the petition."
+          ],
+          "src": "The Danville Register, March 24, 1932, p. 2",
+          "art": "A1226"
+        },
+        {
+          "t": "text",
           "h": "The judge and the prosecutor",
           "p": [
             "The Richmond News Leader reported that the trial judge and the commonwealth’s attorney both recommended a stay. Too little time remained to finish an investigation.",
@@ -1774,12 +1826,12 @@
         },
         {
           "t": "quote",
-          "h": "Two clocks on May 20",
+          "h": "Three times on May 20",
           "before": "The Richmond newspaper placed the attack in Halifax County. It said officials electrocuted Pannell at 7:45 that morning.",
           "q": [
             "He was pronounced dead five minutes later, Major Rice M. Youell, superintendent, said."
           ],
-          "after": "The death certificate gives 7:40 a.m. It names the Circuit Court of Pittsylvania County. The courtroom dispatch and the report of the stay both place the proceedings in Halifax.",
+          "after": "The superintendent’s own certificate to the Halifax court says 7:47. The death certificate says 7:40. It also names the Circuit Court of Pittsylvania County. The order book shows that the trial took place in Halifax.",
           "src": "The Richmond News Leader, May 20, 1932, p. 9",
           "art": "A0787"
         },
@@ -1819,7 +1871,7 @@
           "t": "text",
           "h": "The prison filed him under Sam",
           "p": [
-            "File 150 bears his name and the date May 20, 1932. The warrant could settle which court sentenced him. A receipt could tell us who took custody of his remains.",
+            "File 150 bears his name and the date May 20, 1932. It may hold the governor’s order that put off the execution. A receipt could tell us who took custody of his remains.",
             "The archive lists correspondence, orders, respites and telegrams for this series. Only the folder itself can tell us which of those papers survive for Sam Pannell."
           ],
           "src": "Virginia Penitentiary, 41558, II.E, box 375, folder 30",
@@ -1831,6 +1883,7 @@
           "h": "What remains open",
           "p": [
             "What did Pannell hope to prove? The Bee paraphrased his request. The original letter and the evidence he had in mind remain missing.",
+            "Who sat on the jury? The court order names twelve men. Census records could show whether any of them was Black.",
             "Who took custody after the execution? An entry in the college register or a receipt from the Board could tell us how far the body traveled."
           ],
           "src": "Library of Virginia, Pollard papers, 23344a, series III, box 162",
@@ -1985,6 +2038,8 @@
     if (a && (a.clip || a.text || a.notes)) {
       p.append(' ',el('button',{class:'source-button',type:'button','data-newspaper':art,
         text:a.clip?'View clipping':a.text?'Read text':'View source note'}));
+    } else if (url && url.startsWith('#court-')) {
+      p.append(' ',el('a',{href:'index.html'+url,text:'View the court paper'}));
     } else if (url && /^(?:img\/certs\/|https:\/\/(?:www\.courtlistener\.com|arvasarchive\.org|apps\.charlottesville\.gov)\/)/.test(url)) {
       p.append(' ',el('a',{href:url,target:'_blank',rel:'noopener',text:url.startsWith('img/')?'View the death record ↗':'Consult source ↗'}));
     }

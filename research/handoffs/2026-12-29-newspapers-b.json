@@ -1,0 +1,263 @@
+{
+  "batch": "2026-12-29-newspapers-b",
+  "date": "2026-12-29",
+  "contributor": "ChatGPT",
+  "area": "newspapers",
+  "branch": "research/newspapers-2026-12-29",
+  "starting_commit": "6f03c53bddb7b2648ae23ab0653b4725c8939425",
+  "master_fields": [
+    "Transcription",
+    "Clip check",
+    "Reading",
+    "Notes"
+  ],
+  "articles": {
+    "A0800": {
+      "date": "1901-01-26",
+      "status": "complete",
+      "images": [
+        "clips/press-a0800a.jpg",
+        "clips/press-a0800b.jpg",
+        "clips/press-a0800c.jpg",
+        "clips/press-a0800d.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0797": {
+      "date": "1903-12-31",
+      "status": "complete",
+      "images": [
+        "clips/press-a0797a.jpg",
+        "clips/press-a0797b.jpg",
+        "clips/press-a0797c.jpg",
+        "clips/press-a0797d.jpg",
+        "clips/press-a0797e.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0798": {
+      "date": "1904-05-28",
+      "status": "complete",
+      "images": [
+        "clips/press-a0798a.jpg",
+        "clips/press-a0798b.jpg",
+        "clips/press-a0798c.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0413": {
+      "date": "1905-03-18",
+      "status": "complete",
+      "images": [
+        "clips/press-a0413a.jpg",
+        "clips/press-a0413b.jpg",
+        "clips/press-a0413c.jpg",
+        "clips/press-a0413d.jpg",
+        "clips/press-a0413e.jpg",
+        "clips/press-a0413f.jpg",
+        "clips/press-a0413g.jpg",
+        "clips/press-a0413h.jpg"
+      ],
+      "public_note": "The article continues on page 7. The two accounts of the drop give different times."
+    },
+    "A0419": {
+      "date": "1905-11-25",
+      "status": "complete",
+      "images": [
+        "clips/press-a0419a.jpg",
+        "clips/press-a0419b.jpg",
+        "clips/press-a0419c.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0710": {
+      "date": "1870-07-25",
+      "status": "complete",
+      "images": [
+        "clips/press-a0710a.jpg",
+        "clips/press-a0710b.jpg",
+        "clips/press-a0710c.jpg",
+        "clips/press-a0710d.jpg",
+        "clips/press-a0710e.jpg",
+        "clips/press-a0710f.jpg",
+        "clips/press-a0710g.jpg",
+        "clips/press-a0710h.jpg",
+        "clips/press-a0710i.jpg",
+        "clips/press-a0710j.jpg",
+        "clips/press-a0710k.jpg"
+      ],
+      "public_note": "Reprinted from the Richmond Enquirer. Heavy ink obscures portions at the tops of columns."
+    },
+    "A0399": {
+      "date": "1903-04-25",
+      "status": "complete",
+      "images": [
+        "clips/press-a0399a.jpg",
+        "clips/press-a0399b.jpg"
+      ],
+      "public_note": "Inverted print obscures a few words in the account of the procession."
+    },
+    "A0414": {
+      "date": "1905-03-24",
+      "status": "complete",
+      "images": [
+        "clips/press-a0414a.jpg",
+        "clips/press-a0414b.jpg",
+        "clips/press-a0414c.jpg",
+        "clips/press-a0414d.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0437": {
+      "date": "1907-09-05",
+      "status": "complete",
+      "images": [
+        "clips/press-a0437a.jpg",
+        "clips/press-a0437b.jpg",
+        "clips/press-a0437c.jpg",
+        "clips/press-a0437d.jpg"
+      ],
+      "public_note": "The sentence at the foot of page 1 continues on page 8."
+    },
+    "A0815": {
+      "date": "1903-01-16",
+      "status": "complete",
+      "images": [
+        "clips/press-a0815a.jpg",
+        "clips/press-a0815b.jpg",
+        "clips/press-a0815c.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0415": {
+      "date": "1905-05-13",
+      "status": "complete",
+      "images": [
+        "clips/press-a0415a.jpg",
+        "clips/press-a0415b.jpg",
+        "clips/press-a0415c.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0742": {
+      "date": "1875-03-25",
+      "status": "complete",
+      "images": [
+        "clips/press-a0742a.jpg",
+        "clips/press-a0742b.jpg",
+        "clips/press-a0742c.jpg",
+        "clips/press-a0742d.jpg"
+      ],
+      "public_note": "The first lines are damaged. The heading spells the name Fouks."
+    },
+    "A0796": {
+      "date": "1888-01-05",
+      "status": "complete",
+      "images": [
+        "clips/press-a0796a.jpg",
+        "clips/press-a0796b.jpg",
+        "clips/press-a0796c.jpg",
+        "clips/press-a0796d.jpg",
+        "clips/press-a0796e.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0743": {
+      "date": "1879-03-27",
+      "status": "complete",
+      "images": [
+        "clips/press-a0743a.jpg",
+        "clips/press-a0743b.jpg",
+        "clips/press-a0743c.jpg",
+        "clips/press-a0743d.jpg",
+        "clips/press-a0743e.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0572": {
+      "date": "1948-01-21",
+      "status": "complete",
+      "images": [
+        "clips/press-a0572a.jpg",
+        "clips/press-a0572b.jpg",
+        "clips/press-a0572c.jpg",
+        "clips/press-a0572d.jpg",
+        "clips/press-a0572e.jpg",
+        "clips/press-a0572f.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0605": {
+      "date": "1961-07-23",
+      "status": "complete",
+      "images": [
+        "clips/press-a0605a.jpg",
+        "clips/press-a0605b.jpg",
+        "clips/press-a0605c.jpg",
+        "clips/press-a0605d.jpg",
+        "clips/press-a0605e.jpg",
+        "clips/press-a0605f.jpg",
+        "clips/press-a0605g.jpg",
+        "clips/press-a0605h.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0573": {
+      "date": "1948-02-03",
+      "status": "complete",
+      "images": [
+        "clips/press-a0573a.jpg",
+        "clips/press-a0573b.jpg"
+      ],
+      "public_note": "Printed page 17. The second image enlarges the paragraph about the State Anatomical Board."
+    },
+    "A0576": {
+      "date": "1948-02-24",
+      "status": "complete",
+      "images": [
+        "clips/press-a0576a.jpg",
+        "clips/press-a0576b.jpg",
+        "clips/press-a0576c.jpg",
+        "clips/press-a0576d.jpg",
+        "clips/press-a0576e.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0593": {
+      "date": "1955-03-24",
+      "status": "complete",
+      "images": [
+        "clips/press-a0593a.jpg",
+        "clips/press-a0593b.jpg",
+        "clips/press-a0593c.jpg",
+        "clips/press-a0593d.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0345": {
+      "date": "1897-03-06",
+      "status": "partial",
+      "images": [
+        "clips/press-a0345a.jpg",
+        "clips/press-a0345b.jpg",
+        "clips/press-a0345c.jpg",
+        "clips/press-a0345d.jpg",
+        "clips/press-a0345e.jpg",
+        "clips/press-a0345f.jpg",
+        "clips/press-a0345g.jpg"
+      ],
+      "public_note": "The mayor’s message continues on page 6. The final two lines are at the top of the next column.",
+      "partial": "The first page lacks intervening financial business between the heading Financial and the Mayor’s Message. The message and council action on the cemetery are present."
+    },
+    "A0594": {
+      "date": "1955-03-24",
+      "status": "complete",
+      "images": [
+        "clips/press-a0594a.jpg"
+      ],
+      "public_note": ""
+    }
+  },
+  "other_records": [],
+  "questions": []
+}

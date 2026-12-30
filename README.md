@@ -8,7 +8,7 @@ are still being checked.
 
 ## December 26 review
 
-The [counts and checks](research/review.md) cover 484 execution records, 177 Board or school classifications, 188 other outcomes and 119 unresolved. For 1880–1948 the corresponding counts are 396, 175, 153 and 68. There are 1,417 newspaper entries, 1,346 distinct readable clippings, 249 death records, 68 CourtListener entries and 236 prison catalog descriptions. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
+The [counts and checks](research/review.md) cover 484 execution records, 177 Board or school classifications, 188 other outcomes and 119 unresolved. For 1880–1948 the corresponding counts are 396, 175, 153 and 68. There are 1,421 newspaper entries, 1,350 distinct readable clippings, 249 death records, 68 CourtListener entries and 236 prison catalog descriptions. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
 
 Run `python tools/build_data.py export.xlsx`, then `python tools/build_due.py export.xlsx`, `node tools/audit_evidence.cjs` and `node tools/audit_evidence.cjs --check`. Work on a draft branch. Push to `main` only when Kevin approves that version. Use a full checkout for new scans. For unchanged scans in a sparse checkout, GTD_CERT_MANIFEST may point to the prior certificates.js from the same revision. This reuses only scan layout metadata and checks paths against source-assets.csv. Superseded newspaper captures are inventoried from that CSV. Check new scans directly.
 
@@ -50,6 +50,8 @@ The pardon cases have a page of their own, `pardon.html`: the candidates, everyo
 | `tools/wall_marks.py`, `data/wall-pos/` | Where each word of a transcript sits on its scan. The tool reads new or changed scans with tesseract, lines the words up with the transcript and saves positions only, never the text it read. About one word in 13 has no position. |
 | `tools/reviewed-clippings.json` | The scans that belong to each checked article, in reading order. |
 | `tools/retired-clips.json` | Earlier captures removed from `clips/`, each with the article whose better scan replaced it. |
+| `tools/replaced-scans.json` | Clearer pictures of 47 articles, found on December 28 and 29, 2026. The build stops if the article no longer has the picture named under `replaces`. |
+| `data/court.js`, `img/court/` | Court papers from the **Court papers** tab, and their scans. |
 | `tools/check_handoff.py` | Checks a batch of new research before it is added. |
 | `research/handoffs/` | One note and one list for each batch of research. |
 | `AGENTS.md` | The working agreement for every AI assistant on the project. `CLAUDE.md` adds the maintainer’s procedures. |
@@ -600,12 +602,23 @@ basis is missing, limited to notes or a burial reference, or unsupported by
 the expected linked material. It leaves the original register unchanged.
 
 
+### Court papers
+
+The **Court papers** tab holds one row for each paper from a trial court or the penitentiary: its ID (`CP001`), the person, the court, the date, a title, the
+scans, the full transcription, a short note, where the original is kept and who supplied the scan. The scans go in `img/court/` and are listed in reading order,
+separated by ` | `. The build stops if a scan, a transcription or a location is missing. The **Private note** column never reaches the site. Link to a paper with
+`index.html#court-CP002`. In the **Due process** tab, a fact from a court paper names a source in `tools/due-sources.csv` that links to one, and its wording is
+checked against the transcriptions.
+
 ### Newspaper scans and transcripts
 
 On December 28, 2026, 197 small pictures (167 articles) were cut again from Library of Congress scans of the same newspaper pages.
 `tools/sharper-scans.json` names the page for each one, and the build adds that page to the article’s sources. File names did not change,
 so some still carry a Newspapers.com number. The transcriptions were not changed. A picture was replaced only when every row of print
 matched the old one and the words read at least as well. Do not replace a clipping with a blacked-out name (A0779, A0915, H0038) from an outside scan.
+On December 29, 2026, larger scans from Newspapers.com and Virginia Chronicle replaced the pictures of 182 articles. The transcripts of 76 were revised, and 19 of
+those grew because the old picture showed only part of the report (`research/handoffs/2026-12-29-newspapers-a.md`, `-b.md` and `-c.md`). Eight articles that were filed twice, once for each
+person named, now share one transcript. The list is `SAME_PRINTING` in `tools/build_data.py`.
 Delete the saved word readings (`WALL_OCR_CACHE`) for a picture before running `wall_marks.py` on its replacement.
 
 The 32 text-only passages represented 31 printings. The two passages on Walter

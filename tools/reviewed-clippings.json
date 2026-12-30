@@ -50,7 +50,7 @@
   "H0325": {
     "date": "1947-08-20",
     "images": [
-      "clips/press-k008.jpg"
+      "clips/press-h0325a.jpg"
     ]
   },
   "H0323": {
@@ -62,23 +62,24 @@
   "H0328": {
     "date": "1947-10-17",
     "images": [
-      "clips/press-k010a.jpg",
-      "clips/press-k010b.jpg"
+      "clips/press-h0328a.jpg",
+      "clips/press-h0328b.jpg"
     ],
-    "existing": true
+    "existing": true,
+    "public_note": "The report continues on page 7 as story 7."
   },
   "H0324": {
     "date": "1947-12-11",
     "images": [
-      "clips/press-k011a.jpg",
-      "clips/press-k011b.jpg"
+      "clips/press-h0324a.jpg",
+      "clips/press-h0324b.jpg"
     ]
   },
   "H0327": {
     "date": "1952-01-24",
     "images": [
-      "clips/press-k012a.jpg",
-      "clips/press-k012b.jpg"
+      "clips/press-h0327a.jpg",
+      "clips/press-h0327b.jpg"
     ]
   },
   "H0230": {
@@ -219,8 +220,9 @@
   "A0552": {
     "date": "1937-08-21",
     "images": [
-      "clips/press-k033.jpg"
-    ]
+      "clips/press-a0552a.jpg"
+    ],
+    "public_note": ""
   },
   "A0461": {
     "date": "1908-04-17",
@@ -232,7 +234,8 @@
     "date": "1960-08-29",
     "images": [
       "clips/press-k035.jpg"
-    ]
+    ],
+    "public_note": ""
   },
   "H0334": {
     "date": "1960-09-03",
@@ -502,8 +505,9 @@
   "A0332": {
     "date": "1895-12-14",
     "images": [
-      "clips/press-k095.jpg"
-    ]
+      "clips/press-a0332a.jpg"
+    ],
+    "public_note": ""
   },
   "A0336": {
     "date": "1896-08-18",
@@ -597,7 +601,7 @@
   "A0370": {
     "date": "1900-01-20",
     "images": [
-      "clips/press-k115.jpg"
+      "clips/press-a0370a.jpg"
     ]
   },
   "A0371": {
@@ -772,7 +776,7 @@
   "A0445": {
     "date": "1908-02-01",
     "images": [
-      "clips/press-k150.jpg"
+      "clips/press-a0445a.jpg"
     ]
   },
   "A0446": {
@@ -834,7 +838,7 @@
   "A0455": {
     "date": "1908-03-27",
     "images": [
-      "clips/press-k160.jpg"
+      "clips/press-a0455a.jpg"
     ]
   },
   "A0457": {
@@ -920,25 +924,26 @@
   "A0481": {
     "date": "1911-09-15",
     "images": [
-      "clips/press-k180.jpg"
-    ]
+      "clips/press-a0481a.jpg"
+    ],
+    "public_note": "Damage obscures part of the headline."
   },
   "A0485": {
     "date": "1911-12-14",
     "images": [
-      "clips/press-k182.jpg"
+      "clips/press-a0485a.jpg"
     ]
   },
   "A0487": {
     "date": "1912-01-31",
     "images": [
-      "clips/press-k184.jpg"
+      "clips/press-a0487a.jpg"
     ]
   },
   "A0488": {
     "date": "1912-01-31",
     "images": [
-      "clips/press-k185.jpg"
+      "clips/press-a0488a.jpg"
     ]
   },
   "A0489": {
@@ -950,7 +955,7 @@
   "A0490": {
     "date": "1912-02-03",
     "images": [
-      "clips/press-k187.jpg"
+      "clips/press-a0490a.jpg"
     ]
   },
   "A0493": {
@@ -962,13 +967,13 @@
   "A0494": {
     "date": "1912-03-05",
     "images": [
-      "clips/press-k191.jpg"
+      "clips/press-a0494a.jpg"
     ]
   },
   "A0495": {
     "date": "1912-03-06",
     "images": [
-      "clips/press-k192.jpg"
+      "clips/press-a0495a.jpg"
     ]
   },
   "A0500": {
@@ -986,19 +991,19 @@
   "A0507": {
     "date": "1915-09-18",
     "images": [
-      "clips/press-k202.jpg"
+      "clips/press-a0507a.jpg"
     ]
   },
   "A0509": {
     "date": "1916-03-15",
     "images": [
-      "clips/press-k203.jpg"
+      "clips/press-a0509a.jpg"
     ]
   },
   "A0511": {
     "date": "1916-05-26",
     "images": [
-      "clips/press-k204.jpg"
+      "clips/press-a0511a.jpg"
     ]
   },
   "A0516": {
@@ -1010,7 +1015,7 @@
   "A0518": {
     "date": "1920-08-27",
     "images": [
-      "clips/press-k209.jpg"
+      "clips/press-a0518a.jpg"
     ]
   },
   "A0521": {
@@ -1022,45 +1027,48 @@
   "A0522": {
     "date": "1921-10-29",
     "images": [
-      "clips/press-k213a.jpg",
-      "clips/press-k213b.jpg"
-    ]
+      "clips/press-a0522a.jpg",
+      "clips/press-a0522b.jpg"
+    ],
+    "public_note": ""
   },
   "A0523": {
     "date": "1921-12-09",
     "images": [
-      "clips/press-k214.jpg"
-    ]
+      "clips/press-a0523a.jpg",
+      "clips/press-a0523b.jpg"
+    ],
+    "public_note": ""
   },
   "A0525": {
     "date": "1922-10-20",
     "images": [
-      "clips/press-k215a.jpg",
-      "clips/press-k215b.jpg"
+      "clips/press-a0525a.jpg",
+      "clips/press-a0525b.jpg"
     ]
   },
   "A0526": {
     "date": "1922-10-23",
     "images": [
-      "clips/press-k216.jpg"
+      "clips/press-a0526a.jpg"
     ]
   },
   "A0527": {
     "date": "1922-10-24",
     "images": [
-      "clips/press-k217.jpg"
+      "clips/press-a0527a.jpg"
     ]
   },
   "A0528": {
     "date": "1922-10-26",
     "images": [
-      "clips/press-k218.jpg"
+      "clips/press-a0528a.jpg"
     ]
   },
   "A0529": {
     "date": "1923-03-21",
     "images": [
-      "clips/press-k219.jpg"
+      "clips/press-a0529a.jpg"
     ]
   },
   "A0531": {
@@ -1072,81 +1080,84 @@
   "A0533": {
     "date": "1925-02-24",
     "images": [
-      "clips/press-k223.jpg"
-    ]
+      "clips/press-a0533a.jpg"
+    ],
+    "public_note": ""
   },
   "A0536": {
     "date": "1926-02-27",
     "images": [
-      "clips/press-k225.jpg"
-    ]
+      "clips/press-a0536a.jpg"
+    ],
+    "public_note": ""
   },
   "A0538": {
     "date": "1927-01-15",
     "images": [
-      "clips/press-k227.jpg"
+      "clips/press-a0538a.jpg"
     ]
   },
   "A0539": {
     "date": "1927-08-30",
     "images": [
-      "clips/press-k228.jpg"
+      "clips/press-a0539a.jpg"
     ]
   },
   "A0541": {
     "date": "1929-12-28",
     "images": [
-      "clips/press-k230.jpg"
+      "clips/press-a0541a.jpg"
     ]
   },
   "A0544": {
     "date": "1930-09-17",
     "images": [
       "clips/press-k231.jpg"
-    ]
+    ],
+    "public_note": ""
   },
   "A0547": {
     "date": "1933-10-07",
     "images": [
-      "clips/press-k233.jpg"
+      "clips/press-a0547a.jpg"
     ]
   },
   "A0551": {
     "date": "1937-06-18",
     "images": [
-      "clips/press-k235a.jpg",
-      "clips/press-k235b.jpg"
+      "clips/press-a0551a.jpg",
+      "clips/press-a0551b.jpg"
     ]
   },
   "A0560": {
     "date": "1939-05-15",
     "images": [
-      "clips/press-k237a.jpg",
-      "clips/press-k237b.jpg"
+      "clips/press-a0560a.jpg",
+      "clips/press-a0560b.jpg"
     ]
   },
   "A0561": {
     "date": "1940-03-14",
     "images": [
-      "clips/press-k238.jpg"
+      "clips/press-a0561a.jpg"
     ]
   },
   "A0577": {
     "date": "1948-02-25",
     "images": [
-      "clips/press-k240.jpg"
+      "clips/press-a0577a.jpg"
     ]
   },
   "A0582": {
     "date": "1948-09-16",
     "images": [
-      "clips/press-k241.jpg"
+      "clips/press-a0582a.jpg"
     ]
   },
   "A0596": {
     "date": "1955-08-18",
     "images": [
-      "clips/press-k243.jpg"
+      "clips/press-a0596a.jpg"
     ]
   },
   "A0999": {
@@ -1276,27 +1287,32 @@
   "A0537": {
     "date": "1926-07-15",
     "images": [
-      "clips/press-k226.jpg"
+      "clips/press-a0537a.jpg"
     ]
   },
   "A0575": {
     "date": "1948-02-20",
     "images": [
-      "clips/press-k239.jpg"
+      "clips/press-a0575a.jpg"
     ]
   },
   "A0601": {
     "date": "1957-01-15",
     "images": [
-      "clips/press-k244a.jpg",
-      "clips/press-k244b.jpg"
+      "clips/press-a0601a.jpg",
+      "clips/press-a0601b.jpg"
     ]
   },
   "A0351": {
     "date": "1897-07-10",
     "images": [
-      "clips/press-k106a.jpg",
-      "clips/press-k106b.jpg"
+      "clips/press-a0351a.jpg",
+      "clips/press-a0351b.jpg",
+      "clips/press-a0351c.jpg",
+      "clips/press-a0351d.jpg",
+      "clips/press-a0351e.jpg",
+      "clips/press-a0351f.jpg",
+      "clips/press-a0351g.jpg"
     ]
   },
   "A0362": {
@@ -1352,15 +1368,17 @@
   "A0492": {
     "date": "1912-02-03",
     "images": [
-      "clips/press-k189a.jpg",
-      "clips/press-k189b.jpg"
+      "clips/press-a0492a.jpg",
+      "clips/press-a0492b.jpg",
+      "clips/press-a0492c.jpg"
     ]
   },
   "A0519": {
     "date": "1920-08-28",
     "images": [
-      "clips/press-k210a.jpg",
-      "clips/press-k210b.jpg"
+      "clips/press-a0519a.jpg",
+      "clips/press-a0519b.jpg",
+      "clips/press-a0519c.jpg"
     ]
   },
   "A0288": {
@@ -1385,9 +1403,11 @@
   "A0512": {
     "date": "1916-08-02",
     "images": [
-      "clips/press-k205a.jpg",
-      "clips/press-k205b.jpg",
-      "clips/press-k205c.jpg"
+      "clips/press-a0512a.jpg",
+      "clips/press-a0512b.jpg",
+      "clips/press-a0512c.jpg",
+      "clips/press-a0512d.jpg",
+      "clips/press-a0512e.jpg"
     ]
   },
   "A0283": {
@@ -1473,16 +1493,29 @@
   "A0345": {
     "date": "1897-03-06",
     "images": [
-      "clips/press-k100a.jpg",
-      "clips/press-k100b.jpg"
-    ]
+      "clips/press-a0345a.jpg",
+      "clips/press-a0345b.jpg",
+      "clips/press-a0345c.jpg",
+      "clips/press-a0345d.jpg",
+      "clips/press-a0345e.jpg",
+      "clips/press-a0345f.jpg",
+      "clips/press-a0345g.jpg"
+    ],
+    "public_note": "The mayor’s message continues on page 6. The final two lines are at the top of the next column.",
+    "partial": "The first page lacks intervening financial business between the heading Financial and the Mayor’s Message. The message and council action on the cemetery are present."
   },
   "A0346": {
     "date": "1897-03-07",
     "images": [
-      "clips/press-k101a.jpg",
-      "clips/press-k101b.jpg",
-      "clips/press-k101c.jpg"
+      "clips/press-a0346a.jpg",
+      "clips/press-a0346b.jpg",
+      "clips/press-a0346c.jpg",
+      "clips/press-a0346d.jpg",
+      "clips/press-a0346e.jpg",
+      "clips/press-a0346f.jpg",
+      "clips/press-a0346g.jpg",
+      "clips/press-a0346h.jpg",
+      "clips/press-a0346i.jpg"
     ]
   },
   "A0384": {
@@ -2819,18 +2852,18 @@
   "A0491": {
     "date": "1912-02-03",
     "images": [
-      "clips/press-k188a.jpg",
-      "clips/press-k188b.jpg",
-      "clips/press-k188c.jpg"
+      "clips/press-a0203a.jpg",
+      "clips/press-a0203b.jpg",
+      "clips/press-a0203c.jpg"
     ],
     "public_note": "A Western State Hospital patient opposed the proposed transfer of unclaimed bodies to the State Anatomical Board. The writer described families unable to pay for transport and the risk of dissection before relatives received notice. A0203 and A0491 refer to this printing."
   },
   "A0203": {
     "date": "1912-02-03",
     "images": [
-      "clips/press-k188a.jpg",
-      "clips/press-k188b.jpg",
-      "clips/press-k188c.jpg"
+      "clips/press-a0203a.jpg",
+      "clips/press-a0203b.jpg",
+      "clips/press-a0203c.jpg"
     ],
     "existing": true,
     "public_note": "A Western State Hospital patient opposed the proposed transfer of unclaimed bodies to the State Anatomical Board. The writer described families unable to pay for transport and the risk of dissection before relatives received notice. A0203 and A0491 refer to this printing."
@@ -4936,5 +4969,656 @@
       "clips/press-a1224-full.jpg"
     ],
     "public_note": "A shorter report. It adds his words before the second drop."
+  },
+  "A0790": {
+    "date": "1920-12-10",
+    "images": [
+      "clips/press-a0790a.jpg",
+      "clips/press-a0790b.jpg",
+      "clips/press-a0790c.jpg",
+      "clips/press-a0790d.jpg",
+      "clips/press-a0790e.jpg"
+    ],
+    "public_note": "The report continues on page 5."
+  },
+  "A0757": {
+    "date": "1877-11-11",
+    "images": [
+      "clips/press-a0757a.jpg"
+    ],
+    "public_note": "Princess Anne County is now Virginia Beach. The paper prints “ultimo,” but the Friday before this Sunday issue was November 9. Smith denied the charge on the scaffold."
+  },
+  "A0751": {
+    "date": "1945-08-03",
+    "images": [
+      "clips/press-a0751a.jpg",
+      "clips/press-a0751b.jpg"
+    ],
+    "public_note": "The paper gives the alias Lester Pearson and reports a visit from his sister."
+  },
+  "A0699": {
+    "date": "1866-12-10",
+    "images": [
+      "clips/press-a0699a.jpg"
+    ],
+    "public_note": "The report quotes the Petersburg Express."
+  },
+  "A0565": {
+    "date": "1944-05-26",
+    "images": [
+      "clips/press-a0565a.jpg"
+    ],
+    "public_note": "The column ends with the reprieve and appeal. A dark line crosses the paragraph on visitors. Brackets supply readings from the parallel accounts in The Bee and The Evening Leader. The time follows The Bee. The report describes an intended transfer to the Anatomical Board."
+  },
+  "A0812": {
+    "date": "1886-06-05",
+    "images": [
+      "clips/press-a0812a.jpg"
+    ],
+    "public_note": "One Winchester report names Tabby Banks and Wesley Honesty. It documents placement in coffins. The passage does not establish custody afterward. The closing paragraph appears in brackets in the newspaper."
+  },
+  "A0818": {
+    "date": "1929-09-06",
+    "images": [
+      "clips/press-a0818a.jpg"
+    ],
+    "public_note": "The INS item names Sam Haskins and B. M. Gordon. It gives no disposition. The certificate’s blank fields remain unresolved. The dateline reads “Richmond, Ca.” in print."
+  },
+  "A0801": {
+    "date": "1900-08-10",
+    "images": [
+      "clips/press-a0801a.jpg"
+    ],
+    "public_note": "The paper gives Fauquier County as Reed’s birthplace and Steelton, Pennsylvania, as the place he grew up. No disposition reported."
+  },
+  "A0811": {
+    "date": "1880-11-06",
+    "images": [
+      "clips/press-a0811a.jpg"
+    ],
+    "public_note": "The Louisa Court House dispatch reports the execution of Albert Mitchell on November 5. It does not say who received his body. The left edge is damaged. Brackets indicate supplied letters."
+  },
+  "A0388": {
+    "date": "1901-12-21",
+    "images": [
+      "clips/press-a0388a.jpg"
+    ],
+    "public_note": "The paper reports receipt by the University Medical Department, not merely an intended shipment. No college receipt or evidence of subsequent dissection was located."
+  },
+  "A0341": {
+    "date": "1897-01-06",
+    "images": [
+      "clips/press-a0341a.jpg",
+      "clips/press-a0341b.jpg"
+    ],
+    "public_note": "The fourth paragraph distinguishes the men. The handover to Dr. Morris concerns Downing. The paper gives two different first names for Bess."
+  },
+  "A0504": {
+    "date": "1914-03-20",
+    "images": [
+      "clips/press-a0504a.jpg"
+    ],
+    "public_note": "The March 18 dateline conflicts with the March 19 date in Lee’s death certificate and penitentiary file. The paper says the relatives refused an offer; their motives and circumstances are not established."
+  },
+  "A0357": {
+    "date": "1897-11-13",
+    "images": [
+      "clips/press-a0357a.jpg"
+    ],
+    "public_note": "The paper identifies Hankins as Edward and names the University College of Medicine as the destination. The Alexandria Gazette calls him Charles E. Hankins."
+  },
+  "A0826": {
+    "date": "1903-10-10",
+    "images": [
+      "clips/press-a0826a.jpg",
+      "clips/press-a0826b.jpg"
+    ],
+    "public_note": "The Danville account attributes the name James Mealey to Will Jones himself. Charlottesville is a home address in this account. No destination for his body is given."
+  },
+  "A0828": {
+    "date": "1904-01-31",
+    "images": [
+      "clips/press-a0828a.jpg"
+    ],
+    "public_note": "The brief names W. P. Harris and reports the execution of Bradley. It says nothing about disposition."
+  },
+  "A0756": {
+    "date": "1870-08-10",
+    "images": [
+      "clips/press-a0756a.jpg",
+      "clips/press-a0756b.jpg",
+      "clips/press-a0756c.jpg",
+      "clips/press-a0756d.jpg"
+    ],
+    "public_note": "Damage to the original cuts off letters along the left edge of the first column. The opening is blurred. Brackets mark supplied or uncertain text."
+  },
+  "A0728": {
+    "date": "1875-05-06",
+    "images": [
+      "clips/press-a0728a.jpg"
+    ],
+    "public_note": ""
+  },
+  "A0729": {
+    "date": "1875-08-17",
+    "images": [
+      "clips/press-a0729a.jpg"
+    ],
+    "public_note": "The paper gives his age as about 16."
+  },
+  "A0416": {
+    "date": "1905-06-17",
+    "images": [
+      "clips/press-a0416a.jpg"
+    ],
+    "public_note": "The dateline is June 16 and the report places the execution on the previous morning. Its wording closely resembles the Times-Dispatch account."
+  },
+  "A0440": {
+    "date": "1907-12-06",
+    "images": [
+      "clips/press-a0440a.jpg"
+    ],
+    "public_note": "The family had already secured permission to claim Fulton’s body. The Times-Dispatch reported on December 14 that the family received it."
+  },
+  "A0750": {
+    "date": "1929-05-17",
+    "images": [
+      "clips/press-a0750a.jpg"
+    ],
+    "public_note": "Ink damage obscures parts of the report, including the time of the attack."
+  },
+  "A0425": {
+    "date": "1906-05-19",
+    "images": [
+      "clips/press-a0425a.jpg"
+    ],
+    "public_note": "The article reports shipment to a medical college in Richmond without identifying the college."
+  },
+  "A0735": {
+    "date": "1924-09-12",
+    "images": [
+      "clips/press-a0735a.jpg"
+    ],
+    "public_note": "The paper names the victim as Thomas Campbell. An earlier note says Richard Campbell."
+  },
+  "A0556": {
+    "date": "1938-12-01",
+    "images": [
+      "clips/press-a0556a.jpg"
+    ],
+    "public_note": "The Record describes temporary custody pending a family claim. The Page News and Courier reported burial at home. The statement about custody refers to Pingley alone."
+  },
+  "A0338": {
+    "date": "1896-10-31",
+    "images": [
+      "clips/press-a0338a.jpg"
+    ],
+    "public_note": "A notice in the local column anticipates release to the family. The report appeared before the execution."
+  },
+  "A0558": {
+    "date": "1939-03-07",
+    "images": [
+      "clips/press-a0558a.jpg"
+    ],
+    "public_note": ""
+  },
+  "A0501": {
+    "date": "1913-06-21",
+    "images": [
+      "clips/press-a0501a.jpg",
+      "clips/press-a0501b.jpg"
+    ],
+    "public_note": "The paper says the body went to “the medical authorities.” It names neither the Board nor a school."
+  },
+  "A0549": {
+    "date": "1934-12-06",
+    "images": [
+      "clips/press-a0549a.jpg"
+    ],
+    "public_note": "Untitled notice about Bournemouth, England."
+  },
+  "A0584": {
+    "date": "1950-02-11",
+    "images": [
+      "clips/press-a0584a.jpg"
+    ],
+    "public_note": "The Associated Press describes a proposed change in the law."
+  },
+  "A0591": {
+    "date": "1953-09-04",
+    "images": [
+      "clips/press-a0591a.jpg"
+    ],
+    "public_note": ""
+  },
+  "A0574": {
+    "date": "1948-02-10",
+    "images": [
+      "clips/press-a0574a.jpg"
+    ],
+    "public_note": "The fourth paragraph describes the Bird bill on unclaimed bodies."
+  },
+  "A0567": {
+    "date": "1946-04-27",
+    "images": [
+      "clips/press-a0567a.jpg",
+      "clips/press-a0567b.jpg"
+    ],
+    "public_note": "North Carolina. The report describes a conditional transfer. The reference to “Mrs. King’s body” appears in the original, which elsewhere names Mrs. Hardy."
+  },
+  "A0571": {
+    "date": "1947-09-14",
+    "images": [
+      "clips/press-a0571a.jpg"
+    ],
+    "public_note": ""
+  },
+  "A0465": {
+    "date": "1910-01-24",
+    "images": [
+      "clips/press-a0465a.jpg"
+    ],
+    "public_note": "Printed the day before the execution. It describes a plan for the body, not a delivery."
+  },
+  "A0545": {
+    "date": "1932-12-24",
+    "images": [
+      "clips/press-a0545a.jpg"
+    ],
+    "public_note": "The notice says “purchased from the University of Virginia.” It does not identify the purchaser or the man whose head was found."
+  },
+  "A0589": {
+    "date": "1953-08-14",
+    "images": [
+      "clips/press-a0589a.jpg"
+    ],
+    "public_note": ""
+  },
+  "A0553": {
+    "date": "1937-11-19",
+    "images": [
+      "clips/press-a0553a.jpg",
+      "clips/press-a0553b.jpg"
+    ],
+    "public_note": ""
+  },
+  "A0554": {
+    "date": "1938-09-14",
+    "images": [
+      "clips/press-a0554a.jpg"
+    ],
+    "public_note": "The newspaper gives two possible names. The proposed transfer depended on whether anyone claimed the body. The earlier index points to the opening page of the issue. The article appears on page 28."
+  },
+  "A0568": {
+    "date": "1946-05-07",
+    "images": [
+      "clips/press-a0568a.jpg",
+      "clips/press-a0568b.jpg"
+    ],
+    "public_note": "The printed page is 4. The archive lists this scan as page 6. The article continues in the right column."
+  },
+  "A0588": {
+    "date": "1953-08-11",
+    "images": [
+      "clips/press-a0588a.jpg"
+    ],
+    "public_note": ""
+  },
+  "A0603": {
+    "date": "1958-08-11",
+    "images": [
+      "clips/press-a0603a.jpg"
+    ],
+    "public_note": ""
+  },
+  "A0597": {
+    "date": "1956-01-17",
+    "images": [
+      "clips/press-a0597a.jpg",
+      "clips/press-a0597b.jpg"
+    ],
+    "public_note": "The ruling concerns North Carolina law. The newspaper prints page 14 on the sheet the archive numbers 18."
+  },
+  "A0598": {
+    "date": "1956-11-29",
+    "images": [
+      "clips/press-a0598a.jpg"
+    ],
+    "public_note": "The paper printed a follow-up on December 5."
+  },
+  "A0163": {
+    "date": "1907-11-29",
+    "images": [
+      "clips/press-a0163a.jpg"
+    ],
+    "public_note": "The newspaper names the Board. It does not identify a receiving college."
+  },
+  "A0166": {
+    "date": "1908-02-07",
+    "images": [
+      "clips/press-a0166a.jpg"
+    ],
+    "public_note": "This Roanoke dispatch describes a family’s recovery of a body from the Pennsylvania State Anatomical Board. It concerns neither a Virginia transfer nor an execution."
+  },
+  "A0542": {
+    "date": "1930-04-18",
+    "images": [
+      "clips/press-a0542a.jpg"
+    ],
+    "public_note": "A brief set in Mexico City. The report offers no corroboration and concerns no Virginia execution."
+  },
+  "A0055": {
+    "date": "1896-10-28",
+    "images": [
+      "clips/press-a0055a.jpg"
+    ],
+    "public_note": "Complete notice in a column of local news. The letter authorizes release to his mother before a scheduled execution. It does not document the eventual handover."
+  },
+  "A0074": {
+    "date": "1898-11-05",
+    "images": [
+      "clips/press-a0074a.jpg"
+    ],
+    "public_note": "Complete execution notice. The following local news concerns a wedding. Compare the reference to parents with the register’s description of release to friends."
+  },
+  "A0583": {
+    "date": "1950-01-13",
+    "images": [
+      "clips/press-a0583a.jpg"
+    ],
+    "public_note": "Efford distinguishes unidentified people buried in Baltimore from identified people subject to Maryland’s anatomical law. The article describes Baltimore practice. Unusual spellings follow the print."
+  },
+  "A0578": {
+    "date": "1948-03-04",
+    "images": [
+      "clips/press-a0578a.jpg",
+      "clips/press-a0578b.jpg",
+      "clips/press-a0578c.jpg"
+    ],
+    "public_note": "Both 1948 accounts name Owen Brown. That is the printed attribution in a retrospective published nearly ninety years after the raid. The two versions repeat much of the same text and provide no independent identification of the body."
+  },
+  "A0543": {
+    "date": "1930-04-30",
+    "images": [
+      "clips/press-a0543a.jpg"
+    ],
+    "public_note": "The paper reported the transfer of Sam Hayes’s body to the Medical College of Virginia and invited relatives to contact the superintendent. Hayes died in a hospital after an attack of appendicitis. He is outside the execution count."
+  },
+  "A0590": {
+    "date": "1953-08-19",
+    "images": [
+      "clips/press-a0590a.jpg"
+    ],
+    "public_note": "An Associated Press account of a bill before the Israeli parliament. The article documents the debate as it appeared in a Virginia paper."
+  },
+  "A0263": {
+    "date": "1948-06-23",
+    "images": [
+      "clips/press-a0263a.jpg"
+    ],
+    "public_note": ""
+  },
+  "A0800": {
+    "date": "1901-01-26",
+    "images": [
+      "clips/press-a0800a.jpg",
+      "clips/press-a0800b.jpg",
+      "clips/press-a0800c.jpg",
+      "clips/press-a0800d.jpg"
+    ],
+    "public_note": "Coffining and prayers are reported. The passage does not identify a recipient or burial place."
+  },
+  "A0797": {
+    "date": "1903-12-31",
+    "images": [
+      "clips/press-a0797a.jpg",
+      "clips/press-a0797b.jpg",
+      "clips/press-a0797c.jpg",
+      "clips/press-a0797d.jpg",
+      "clips/press-a0797e.jpg"
+    ],
+    "public_note": "The Lynchburg paper names Robert Gleeson, J. C. Reed and Amherst Courthouse. It reports dispatch by rail. It does not establish receipt or dissection. The repeated line and the name Leason appear in print."
+  },
+  "A0798": {
+    "date": "1904-05-28",
+    "images": [
+      "clips/press-a0798a.jpg",
+      "clips/press-a0798b.jpg",
+      "clips/press-a0798c.jpg"
+    ],
+    "public_note": "The News reported that the coffin was addressed to the University College of Medicine and that Clark’s body left for Richmond. Receipt by the school remains unverified."
+  },
+  "A0413": {
+    "date": "1905-03-18",
+    "images": [
+      "clips/press-a0413a.jpg",
+      "clips/press-a0413b.jpg",
+      "clips/press-a0413c.jpg",
+      "clips/press-a0413d.jpg",
+      "clips/press-a0413e.jpg",
+      "clips/press-a0413f.jpg",
+      "clips/press-a0413g.jpg",
+      "clips/press-a0413h.jpg"
+    ],
+    "public_note": "The front page reports Linkous’s wish to be buried beside his wife and shipment to Richmond at noon. The continuation describes the coffin. The two accounts on page 1 give different times for the execution. The seventh image shows the portrait."
+  },
+  "A0419": {
+    "date": "1905-11-25",
+    "images": [
+      "clips/press-a0419a.jpg",
+      "clips/press-a0419b.jpg",
+      "clips/press-a0419c.jpg"
+    ],
+    "public_note": "The final section identifies the relatives who took charge only as a group."
+  },
+  "A0710": {
+    "date": "1870-07-25",
+    "images": [
+      "clips/press-a0710a.jpg",
+      "clips/press-a0710b.jpg",
+      "clips/press-a0710c.jpg",
+      "clips/press-a0710d.jpg",
+      "clips/press-a0710e.jpg",
+      "clips/press-a0710f.jpg",
+      "clips/press-a0710g.jpg",
+      "clips/press-a0710h.jpg",
+      "clips/press-a0710i.jpg",
+      "clips/press-a0710j.jpg",
+      "clips/press-a0710k.jpg"
+    ],
+    "public_note": "Reprinted from the Richmond Enquirer. Heavy ink obscures portions at the tops of columns."
+  },
+  "A0399": {
+    "date": "1903-04-25",
+    "images": [
+      "clips/press-a0399a.jpg",
+      "clips/press-a0399b.jpg"
+    ],
+    "public_note": "The Norfolk Landmark reports an order to hold the body for a college and identifies the expected claimant. It does not place Watters at the college. A mark across the column obscures several words."
+  },
+  "A0414": {
+    "date": "1905-03-24",
+    "images": [
+      "clips/press-a0414a.jpg",
+      "clips/press-a0414b.jpg",
+      "clips/press-a0414c.jpg",
+      "clips/press-a0414d.jpg"
+    ],
+    "public_note": "The Sun credits an extra edition of the Alleghany News. The account identifies train No. 4 and describes a planned shipment. The Alexandria Gazette reports that the body was on the train."
+  },
+  "A0437": {
+    "date": "1907-09-05",
+    "images": [
+      "clips/press-a0437a.jpg",
+      "clips/press-a0437b.jpg",
+      "clips/press-a0437c.jpg",
+      "clips/press-a0437d.jpg"
+    ],
+    "public_note": "The sentence about the Board begins at the foot of page 1 and ends on page 8. The article describes an order for shipment. It last places the body in the jail yard awaiting the Board’s agent. The paper also mentions Leo Thurman, then awaiting execution."
+  },
+  "A0815": {
+    "date": "1903-01-16",
+    "images": [
+      "clips/press-a0815a.jpg",
+      "clips/press-a0815b.jpg",
+      "clips/press-a0815c.jpg"
+    ],
+    "public_note": "The Star reports shipment to the University of Virginia for the medical school. Burial permit 586 names Chas Howard, spells the surname Tredwell and gives Charlottesville. Neither source documents receipt."
+  },
+  "A0415": {
+    "date": "1905-05-13",
+    "images": [
+      "clips/press-a0415a.jpg",
+      "clips/press-a0415b.jpg",
+      "clips/press-a0415c.jpg"
+    ],
+    "public_note": "The full column includes the passage about Undertaker Seagle near the end."
+  },
+  "A0742": {
+    "date": "1875-03-25",
+    "images": [
+      "clips/press-a0742a.jpg",
+      "clips/press-a0742b.jpg",
+      "clips/press-a0742c.jpg",
+      "clips/press-a0742d.jpg"
+    ],
+    "public_note": "The first lines are damaged. The heading spells the name Fouks."
+  },
+  "A0796": {
+    "date": "1888-01-05",
+    "images": [
+      "clips/press-a0796a.jpg",
+      "clips/press-a0796b.jpg",
+      "clips/press-a0796c.jpg",
+      "clips/press-a0796d.jpg",
+      "clips/press-a0796e.jpg"
+    ],
+    "public_note": "The local account reports burial after the December 30 hanging. It says that Finchum’s brother declined the body and asked for his clothes. The coffin had been made for Silas Morris."
+  },
+  "A0743": {
+    "date": "1879-03-27",
+    "images": [
+      "clips/press-a0743a.jpg",
+      "clips/press-a0743b.jpg",
+      "clips/press-a0743c.jpg",
+      "clips/press-a0743d.jpg",
+      "clips/press-a0743e.jpg"
+    ],
+    "public_note": "One report covers both Christian and Smith."
+  },
+  "A0572": {
+    "date": "1948-01-21",
+    "images": [
+      "clips/press-a0572a.jpg",
+      "clips/press-a0572b.jpg",
+      "clips/press-a0572c.jpg",
+      "clips/press-a0572d.jpg",
+      "clips/press-a0572e.jpg",
+      "clips/press-a0572f.jpg"
+    ],
+    "public_note": "The United Press list begins on the front page. Item 6 on page 6 places the Board’s duties in the health department under Governor Tuck’s proposal. The other reports under the common banner headline are separate articles."
+  },
+  "A0605": {
+    "date": "1961-07-23",
+    "images": [
+      "clips/press-a0605a.jpg",
+      "clips/press-a0605b.jpg",
+      "clips/press-a0605c.jpg",
+      "clips/press-a0605d.jpg",
+      "clips/press-a0605e.jpg",
+      "clips/press-a0605f.jpg",
+      "clips/press-a0605g.jpg",
+      "clips/press-a0605h.jpg"
+    ],
+    "public_note": "Hugh Mulligan’s Associated Press feature concerns New York City. The two photograph captions follow the article."
+  },
+  "A0573": {
+    "date": "1948-02-03",
+    "images": [
+      "clips/press-a0573a.jpg",
+      "clips/press-a0573b.jpg"
+    ],
+    "public_note": "The printed page is 17. The archives list this as page 19. The second image enlarges the paragraph under “Other Bills.”"
+  },
+  "A0576": {
+    "date": "1948-02-24",
+    "images": [
+      "clips/press-a0576a.jpg",
+      "clips/press-a0576b.jpg",
+      "clips/press-a0576c.jpg",
+      "clips/press-a0576d.jpg",
+      "clips/press-a0576e.jpg"
+    ],
+    "public_note": "The House listed the Bird-Caudill-Hagood bill among the measures it passed. Its entry appears in the third column under “Warren Bill,” immediately after the Emporia census bill. A shadow obscures part of the left margin."
+  },
+  "A0593": {
+    "date": "1955-03-24",
+    "images": [
+      "clips/press-a0593a.jpg",
+      "clips/press-a0593b.jpg",
+      "clips/press-a0593c.jpg",
+      "clips/press-a0593d.jpg"
+    ],
+    "public_note": "Three papers printed variants of this appeal for Red Cross donations. The undertaker received instructions to send the body to the Board. After the chapter established the man’s veteran status, the paper reported arrangements for burial. The account does not establish that the Board ever received his body."
+  },
+  "A0594": {
+    "date": "1955-03-24",
+    "images": [
+      "clips/press-a0594a.jpg"
+    ],
+    "public_note": "Three papers printed variants of this appeal for Red Cross donations. The undertaker received instructions to send the body to the Board. After the chapter established the man’s veteran status, the paper reported arrangements for burial. The account does not establish that the Board ever received his body."
+  },
+  "A0781": {
+    "date": "1894-11-16",
+    "images": [
+      "clips/press-a0781a.jpg"
+    ],
+    "public_note": ""
+  },
+  "A0840": {
+    "date": "1904-05-07",
+    "images": [
+      "clips/press-a0840a.jpg",
+      "clips/press-a0840b.jpg",
+      "clips/press-a0840c.jpg"
+    ],
+    "public_note": "The May 7 issue confirms the full extent of both notices and the report of burial on the county farm. The long report prints March 6 and the short notice May 6. A dark mark on the original scan obscures part of the prayer account. Brackets mark the gap."
+  },
+  "A0277": {
+    "date": "1925-12-03",
+    "images": [
+      "clips/press-a0277a.jpg",
+      "clips/press-a0277b.jpg"
+    ],
+    "public_note": "A letter to the editor. Smith argues that wealth and race decide who faces execution. The racial proportion is his own estimate."
+  },
+  "A1225": {
+    "date": "1932-02-01",
+    "images": [
+      "clips/press-a1225a.jpg",
+      "clips/press-a1225b.jpg"
+    ],
+    "public_note": "The story continues on page 3. The Danville Register of February 7 gives a different account of the questioning."
+  },
+  "A1226": {
+    "date": "1932-03-24",
+    "images": [
+      "clips/press-a1226a.jpg"
+    ],
+    "public_note": "The Bee of the same day says Pannell had written to the governor. The Associated Press gives a different reason for the petition."
+  },
+  "A1227": {
+    "date": "1932-03-24",
+    "images": [
+      "clips/press-a1227a.jpg"
+    ],
+    "public_note": "The same Associated Press report as in the Danville Register."
+  },
+  "A1228": {
+    "date": "1932-05-24",
+    "images": [
+      "clips/press-a1228a.jpg"
+    ],
+    "public_note": ""
   }
 }
