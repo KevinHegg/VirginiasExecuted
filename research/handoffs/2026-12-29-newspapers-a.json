@@ -1,0 +1,483 @@
+{
+  "batch": "2026-12-29-newspapers-a",
+  "date": "2026-12-29",
+  "contributor": "ChatGPT",
+  "area": "newspapers",
+  "branch": "research/newspapers-2026-12-29",
+  "starting_commit": "6f03c53bddb7b2648ae23ab0653b4725c8939425",
+  "master_fields": [
+    "Transcription",
+    "Clip check",
+    "Reading",
+    "Notes"
+  ],
+  "articles": {
+    "A0790": {
+      "date": "1920-12-10",
+      "status": "complete",
+      "images": [
+        "clips/press-a0790a.jpg",
+        "clips/press-a0790b.jpg",
+        "clips/press-a0790c.jpg",
+        "clips/press-a0790d.jpg",
+        "clips/press-a0790e.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0820": {
+      "date": "1891-10-24",
+      "status": "complete",
+      "images": [
+        "clips/source-a0820-1.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0757": {
+      "date": "1877-11-11",
+      "status": "complete",
+      "images": [
+        "clips/press-a0757a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0751": {
+      "date": "1945-08-03",
+      "status": "complete",
+      "images": [
+        "clips/press-a0751a.jpg",
+        "clips/press-a0751b.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0699": {
+      "date": "1866-12-10",
+      "status": "complete",
+      "images": [
+        "clips/press-a0699a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0565": {
+      "date": "1944-05-26",
+      "status": "complete",
+      "images": [
+        "clips/press-a0565a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0812": {
+      "date": "1886-06-05",
+      "status": "complete",
+      "images": [
+        "clips/press-a0812a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0818": {
+      "date": "1929-09-06",
+      "status": "complete",
+      "images": [
+        "clips/press-a0818a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0801": {
+      "date": "1900-08-10",
+      "status": "complete",
+      "images": [
+        "clips/press-a0801a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0811": {
+      "date": "1880-11-06",
+      "status": "complete",
+      "images": [
+        "clips/press-a0811a.jpg"
+      ],
+      "public_note": "The left edge of the original is damaged. Brackets mark uncertain readings."
+    },
+    "A0388": {
+      "date": "1901-12-21",
+      "status": "complete",
+      "images": [
+        "clips/press-a0388a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0341": {
+      "date": "1897-01-06",
+      "status": "complete",
+      "images": [
+        "clips/press-a0341a.jpg",
+        "clips/press-a0341b.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0504": {
+      "date": "1914-03-20",
+      "status": "complete",
+      "images": [
+        "clips/press-a0504a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0357": {
+      "date": "1897-11-13",
+      "status": "complete",
+      "images": [
+        "clips/press-a0357a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0826": {
+      "date": "1903-10-10",
+      "status": "complete",
+      "images": [
+        "clips/press-a0826a.jpg",
+        "clips/press-a0826b.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0464": {
+      "date": "1909-04-10",
+      "status": "complete",
+      "images": [
+        "clips/audit-12-1.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0828": {
+      "date": "1904-01-31",
+      "status": "complete",
+      "images": [
+        "clips/press-a0828a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0756": {
+      "date": "1870-08-10",
+      "status": "complete",
+      "images": [
+        "clips/press-a0756a.jpg",
+        "clips/press-a0756b.jpg",
+        "clips/press-a0756c.jpg",
+        "clips/press-a0756d.jpg"
+      ],
+      "public_note": "Damage to the original cuts off letters along the left edge of the first column. The opening is blurred. Brackets mark supplied or uncertain text."
+    },
+    "A0728": {
+      "date": "1875-05-06",
+      "status": "complete",
+      "images": [
+        "clips/press-a0728a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0729": {
+      "date": "1875-08-17",
+      "status": "complete",
+      "images": [
+        "clips/press-a0729a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0819": {
+      "date": "1946-02-16",
+      "status": "complete",
+      "images": [
+        "clips/source-a0819-1.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0416": {
+      "date": "1905-06-17",
+      "status": "complete",
+      "images": [
+        "clips/press-a0416a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0440": {
+      "date": "1907-12-06",
+      "status": "complete",
+      "images": [
+        "clips/press-a0440a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0750": {
+      "date": "1929-05-17",
+      "status": "complete",
+      "images": [
+        "clips/press-a0750a.jpg"
+      ],
+      "public_note": "Ink damage obscures parts of the report, including the time of the attack."
+    },
+    "A0425": {
+      "date": "1906-05-19",
+      "status": "complete",
+      "images": [
+        "clips/press-a0425a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0735": {
+      "date": "1924-09-12",
+      "status": "complete",
+      "images": [
+        "clips/press-a0735a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0556": {
+      "date": "1938-12-01",
+      "status": "complete",
+      "images": [
+        "clips/press-a0556a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0338": {
+      "date": "1896-10-31",
+      "status": "complete",
+      "images": [
+        "clips/press-a0338a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0558": {
+      "date": "1939-03-07",
+      "status": "complete",
+      "images": [
+        "clips/press-a0558a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0501": {
+      "date": "1913-06-21",
+      "status": "complete",
+      "images": [
+        "clips/press-a0501a.jpg",
+        "clips/press-a0501b.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0549": {
+      "date": "1934-12-06",
+      "status": "complete",
+      "images": [
+        "clips/press-a0549a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0584": {
+      "date": "1950-02-11",
+      "status": "complete",
+      "images": [
+        "clips/press-a0584a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0591": {
+      "date": "1953-09-04",
+      "status": "complete",
+      "images": [
+        "clips/press-a0591a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0574": {
+      "date": "1948-02-10",
+      "status": "complete",
+      "images": [
+        "clips/press-a0574a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0567": {
+      "date": "1946-04-27",
+      "status": "complete",
+      "images": [
+        "clips/press-a0567a.jpg",
+        "clips/press-a0567b.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0571": {
+      "date": "1947-09-14",
+      "status": "complete",
+      "images": [
+        "clips/press-a0571a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0465": {
+      "date": "1910-01-24",
+      "status": "complete",
+      "images": [
+        "clips/press-a0465a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0545": {
+      "date": "1932-12-24",
+      "status": "complete",
+      "images": [
+        "clips/press-a0545a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0589": {
+      "date": "1953-08-14",
+      "status": "complete",
+      "images": [
+        "clips/press-a0589a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0553": {
+      "date": "1937-11-19",
+      "status": "complete",
+      "images": [
+        "clips/press-a0553a.jpg",
+        "clips/press-a0553b.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0554": {
+      "date": "1938-09-14",
+      "status": "complete",
+      "images": [
+        "clips/press-a0554a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0568": {
+      "date": "1946-05-07",
+      "status": "complete",
+      "images": [
+        "clips/press-a0568a.jpg",
+        "clips/press-a0568b.jpg"
+      ],
+      "public_note": "Printed page 4, viewer page 6."
+    },
+    "A0588": {
+      "date": "1953-08-11",
+      "status": "complete",
+      "images": [
+        "clips/press-a0588a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0603": {
+      "date": "1958-08-11",
+      "status": "complete",
+      "images": [
+        "clips/press-a0603a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0597": {
+      "date": "1956-01-17",
+      "status": "complete",
+      "images": [
+        "clips/press-a0597a.jpg",
+        "clips/press-a0597b.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0598": {
+      "date": "1956-11-29",
+      "status": "complete",
+      "images": [
+        "clips/press-a0598a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0163": {
+      "date": "1907-11-29",
+      "status": "complete",
+      "images": [
+        "clips/press-a0163a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0166": {
+      "date": "1908-02-07",
+      "status": "complete",
+      "images": [
+        "clips/press-a0166a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0542": {
+      "date": "1930-04-18",
+      "status": "complete",
+      "images": [
+        "clips/press-a0542a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0055": {
+      "date": "1896-10-28",
+      "status": "complete",
+      "images": [
+        "clips/press-a0055a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0074": {
+      "date": "1898-11-05",
+      "status": "complete",
+      "images": [
+        "clips/press-a0074a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0583": {
+      "date": "1950-01-13",
+      "status": "complete",
+      "images": [
+        "clips/press-a0583a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0578": {
+      "date": "1948-03-04",
+      "status": "complete",
+      "images": [
+        "clips/press-a0578a.jpg",
+        "clips/press-a0578b.jpg",
+        "clips/press-a0578c.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0543": {
+      "date": "1930-04-30",
+      "status": "complete",
+      "images": [
+        "clips/press-a0543a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0590": {
+      "date": "1953-08-19",
+      "status": "complete",
+      "images": [
+        "clips/press-a0590a.jpg"
+      ],
+      "public_note": ""
+    },
+    "A0263": {
+      "date": "1948-06-23",
+      "status": "complete",
+      "images": [
+        "clips/press-a0263a.jpg"
+      ],
+      "public_note": ""
+    }
+  },
+  "other_records": [],
+  "questions": []
+}
