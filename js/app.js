@@ -1645,7 +1645,7 @@
     ['#card-flow,#card-race','Custody by recorded offense and race'],
     ['#card-era','Racial disparities before and after 1908'],
     ['#family-claims','When families asked for the body'],
-    ['#dignity .gallery','Three dissecting club photographs'],
+    ['#dignity .gallery:not(.gallery-two)','Three dissecting club photographs'],
     ['#card-session','Compare photographs with school years'],
     ['#overview .source-figure','Decade chart and evidence by period']
   ];

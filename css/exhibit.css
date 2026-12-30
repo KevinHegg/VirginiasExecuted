@@ -369,3 +369,6 @@
 .court-paper .court-scan{display:block;margin-top:.6rem;background:#f4f0e9;cursor:zoom-in}
 .court-paper .court-scan img{display:block;width:100%;height:auto;margin:auto}
 .court-paper .court-scan:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+/* Two Richmond photographs, side by side on a wide screen. */
+#richmond{margin:2.4rem 0 1.6rem}
+@media(min-width:48rem){.gallery-two{grid-template-columns:repeat(2,1fr);margin-left:0;margin-right:0;align-items:start}}

@@ -128,7 +128,7 @@
   });
   const seen=new Set(clips.flatMap(g=>g.map(a=>a.clip)));
   const leads=groups(articles.filter(a=>a.clip&&!eligible(a)&&!seen.has(a.clip)),key);
-  const photos=[['1893','Sixth Club','1892'],['1898–99','Eighth Club','1898'],['1899–1900','Sixth Club','1899'],['1909','Third Club','1908']];
+  const photos=[['1893','Sixth Club','1892'],['1898–99','Eighth Club','1898'],['1899–1900','Sixth Club','1899'],['1909','Third Club','1908'],['1899–1900','Medical College of Virginia, Class No. 1','mcv-1899'],['1910','Medical College of Virginia, sophomores','mcv-1910']];
   const laws=[['1884','Chapter 48 · Distribution of bodies','acts-1884-chapter-48'],['1948','Chapter 19 · Transfer of the Board’s duties','code-1948-chapter-19']];
   const categories=[
     ['press','Newspaper clippings','On site',newspaper(clips),'Each clipping has accompanying text. Some transcripts cover only part of an article. Search by name, phrase, date or article ID.'],
@@ -141,7 +141,7 @@
     ['early-court','Original court records','FamilySearch',audit.flatMap(r=>(r.originalCourtLinks||[]).map(url=>row(r.e.name+' · '+(r.e.trial.links.find(x=>x[1]===url)?.[0]||'Court record'),r.e.county,()=>[link('Original record',url),record(r.e)]))),'Original city, county and circuit court records. The Lynchburg sentences are corroborated by a shared burial entry. An execution-specific expense order confirms Anthony’s execution in 1868; the scheduled day is provisional.'],
     ['executive','Government report','On site',[row('Governor Swanson · 1910 clemency report','Virginia Senate Document No. 5, pp. 56–63',()=>[link('Original scan excerpt','img/research/swanson-1910-clemency-excerpt.pdf'),record(byId.get('anat-19080911-51113-01').e)])],'Original legislative report records clemency decisions and respites.'],
     ['text','Newspaper text only','On site',newspaper(texts),'Transcribed passages without an accompanying scan. Search the text or an article ID.'],
-    ['photos','Dissection photographs','On site',photos.map(([year,name,id])=>row(year+' · '+name,'Group photograph with remains obscured',()=>[link('View with caption','#photo-'+id)])),'These photographs document teaching practices. The people on the tables remain unidentified.'],
+    ['photos','Dissection photographs','On site',photos.map(([year,name,id])=>row(year+' · '+name,'Group photograph with remains obscured',()=>[link('View with caption','#photo-'+id)])),'These photographs document teaching practices. The people on the tables remain unidentified. Two of the photographs come from Richmond and four from Charlottesville.'],
     ['laws','Printed laws','On site',laws.map(([year,name,file])=>row(year,name,()=>[link('Read the page','img/'+file+'.jpg'),link('Legislative history','#law')])),'Scanned pages reproduced in the legislative history.']
   ];
   const controls=[], panel=by('ev-panel'), query=by('ev-query'), list=by('ev-list'), count=by('ev-count');

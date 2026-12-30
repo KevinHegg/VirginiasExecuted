@@ -6,7 +6,7 @@
   var GROUPS = [
     ['Life', [['#pattern', 'The life'], ['mob.html', 'Mob threats'], ['due-process.html', 'Juries and lawyers'], ['#executions-by-year', 'Execution map'], ['#card-units', 'Race and offense'], ['#overview', 'Compare periods']]],
     ['Body', [['#numbers', 'The body'], ['#map', 'Where bodies went'], ['#family-claims', 'Family claims'], ['#paper', 'Death records'], ['undertaker.html', 'The undertaker'], ['#law', 'The law'], ['#timeline', 'Timeline']]],
-    ['Dignity', [['#dignity', 'The dignity'], ['#richmond-1901', 'Richmond, 1901'], ['#card-session', 'Same years'], ['#remains', 'Remains'], ['photographs.html', 'Other photographs']]],
+    ['Dignity', [['#dignity', 'The dignity'], ['#richmond', 'Richmond'], ['#card-session', 'Same years'], ['#remains', 'Remains'], ['photographs.html', 'Other photographs']]],
     ['Records', [['#records', 'Case files'], ['#names', 'Names'], ['#evidence', 'Evidence'], ['#press', 'Newspapers'], ['press-network.html', 'Press network'], ['sources.html', 'Source files'], ['execution-checks.html', 'Unconfirmed claims']]],
     ['About', [['#ai', 'How AI helped'], ['#sources', 'Sources'], ['next-steps.html', 'Next steps']]]
   ];
