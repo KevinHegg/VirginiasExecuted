@@ -187,3 +187,6 @@
 .small-acts figcaption{font-size:.9rem;color:var(--muted);margin:.45rem 0 0}
 .small-acts-more{padding-top:.2rem}
 @media(max-width:40rem){.small-acts-in{padding:1.2rem 1.1rem .8rem}}
+.small-acts details{margin:0 0 1.1rem}
+.small-acts details ul{list-style:none;margin:.7rem 0 0;padding:0}
+.small-acts details li{border-top:1px solid var(--rule);padding:.6rem 0;line-height:1.5}
