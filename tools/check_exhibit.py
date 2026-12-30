@@ -36,6 +36,8 @@ def check(browser, width):
     assert not errors, errors
     assert page.evaluate("document.documentElement.scrollWidth") <= width
     assert page.locator('.phone-fold').count()==(8 if width<=960 else 0)
+    # The law section says that everyone the rape exception covered was Black and that every outcome is known.
+    assert page.evaluate('GTD.S.exc_n===GTD.S.exc_black && GTD.S.exc_n===GTD.S.exc_known')
     # The pardon cases have their own page. The timeline does not list them.
     assert page.locator('#pardon .pardon-count a:visible').count()==3
     assert page.locator('#files,#pardons-2021').count()==0

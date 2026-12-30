@@ -174,6 +174,16 @@
   S.rape_black = count(V, function (e) { return e.rape && isB(e); });
   S.att_total = count(V, function (e) { return /attempt/i.test(e.crime); });
   S.att_black = count(V, function (e) { return /attempt/i.test(e.crime) && isB(e); });
+  /* Code of 1919, section 4946: no right to the body where the execution was for rape or attempt. In force January 13, 1920 to June 18, 1946. */
+  var rapeOnly = function (e) { return /rape/i.test(e.crime) && !/murder/i.test(e.crime); };
+  var exc = V.filter(function (e) { return rapeOnly(e) && e.date >= '1920-01-13' && e.date < '1946-06-19'; });
+  var pre = V.filter(function (e) { return rapeOnly(e) && e.date >= '1908-06-26' && e.date < '1920-01-13' && known(e); });
+  S.exc_n = exc.length;
+  S.exc_black = count(exc, isB);
+  S.exc_sent = count(exc, isY);
+  S.exc_known = count(exc, known);
+  S.pre_known = pre.length;
+  S.pre_sent = count(pre, isY);
   S.gap_total = count(V, function (e) { return e.date >= '1908-10-01' && e.date < '1912-07-01'; });
   S.gap_unknown = count(V, function (e) { return e.date >= '1908-10-01' && e.date < '1912-07-01' && !known(e); });
   S.n_age = count(V, function (e) { return e.age !== ''; });
@@ -664,7 +674,7 @@
     var eras = [
       [0, '1880 to January 27, 1884', 'Before the Board existed, medical schools negotiated directly with condemned men.'],
       [1, 'January 28, 1884 to September 1908', 'The new law gave the Board priority over families.'],
-      [2, 'October 1908 to ' + CUTOFF_YEAR, 'Families could claim a body at their own expense.']
+      [2, 'October 1908 to ' + CUTOFF_YEAR, 'Families could claim a body at their own expense. From 1920 to 1946 one section of the Code made an exception where the execution was for rape.']
     ];
     box.appendChild(shareLegend('Transfer'));
     var rows = [];
@@ -988,6 +998,8 @@
     dlRow(detail,'Execution',fmtDate(e.date)+' · '+e.method);
     dlRow(detail,'Locality',e.county||'Unrecorded');
     if(e.method==='Electrocution' && e.date>='1908-10-13')dlRow(detail,'Execution site','State Penitentiary, Richmond');
+    /* The electric chair law kept hanging for older crimes. William Turner (1921) was hanged under federal law. */
+    if(e.method==='Hanging' && e.date>='1908-06-26' && e.date<'1910')dlRow(detail,'Why he was hanged','The electric chair law took effect on June 26, 1908. It left hanging in place for crimes committed before that date.');
     const caseInfo=el('section',{class:'case-info',id:'rec-case'},[
       el('h3',{text:'The case'}),detail,
       el('p',{class:'art-note',text:'The register may list an allegation. Check the court proceedings for the conviction and sentence.'})]);

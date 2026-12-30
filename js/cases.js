@@ -28,7 +28,7 @@
           src: 'Acts of Assembly, 1883\u201384, chapter 48.' },
         { t: 'text', h: 'Two more laws', p: [
           'In 1894 Virginia made attempted rape a capital crime. Every person in the 1880–1948 register executed on an attempted rape charge was Black.',
-          'In 1908 a new law let a family claim its dead. The family had to learn the date and pay to bring the body home.' ] },
+          'In 1908 a new law let a family claim its dead. The family had to learn the date and pay to bring the body home. From 1920 to 1946 one section of the Code withheld that right where the execution was for rape.' ] },
         { t: 'stats', h: 'What it came to',
           after: 'The case files draw on newspapers, court opinions and death records.' }
       ]
@@ -1856,6 +1856,16 @@
           "after": "A medical examination, an autopsy and a later anatomical dissection are distinct events. This certificate answers the autopsy question. It supplies no account of a dissection.",
           "src": "Virginia death certificate 10584, May 20, 1932",
           "url": "img/certs/1932-05-20-pannell.jpg"
+        },
+        {
+          "t": "text",
+          "h": "What the law said about his family",
+          "p": [
+            "In 1932 section 4946 of the Code let relatives claim the body of an executed person, “except where the execution was for rape or attempt to rape.” Pannell had been convicted of rape. Under that section his family had no right to bring him home.",
+            "Another section let any relative claim a body and pay for the burial. Five years earlier officials had released the body of William Gee, also executed for rape, to his relatives. Whether Pannell’s family asked is not known."
+          ],
+          "src": "Code of Virginia, 1919, sections 1731 and 4946",
+          "url": "https://archive.org/details/codevirginiawit00statgoog/page/n256/mode/1up"
         },
         {
           "t": "text",

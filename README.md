@@ -89,6 +89,7 @@ original research sheet. The build combines workbook entries with the editorial 
 | Appeal leads | Opinions not confirmed, or checked and rejected | no |
 | Photograph holdings | Where dissection photographs are held and how far each lead was checked | no |
 | Remains evidence | What is known about remains after dissection, how each item was checked, and where records may be | no |
+| Statutes | The laws on the bodies of the executed, 1884 to 1948: dates in force, the exact words on the family’s claim, sources, and how each was checked | no |
 | Illustrations | Newspaper pictures of people in the records, their sources, and where each is used on the site | no |
 | Summary, Follow-up | Counts and open questions from the merge | no |
 
