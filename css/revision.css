@@ -175,3 +175,15 @@
 @media(min-width:60rem){#records #filters .f-check:not(#pardon-review){padding-left:1.4rem}}
 [data-network] main{padding-top:0;margin-top:0}
 [data-network] .mapband{margin-top:0}
+
+/* A short aside between the life and the body. */
+.small-acts{max-width:var(--wide);margin:0 auto;padding:2.4rem var(--pad) 1rem;scroll-margin-top:3.6rem}
+.small-acts-in{max-width:44rem;background:var(--card);border-left:3px solid var(--red);padding:1.6rem 1.8rem 1.3rem}
+.small-acts h2{font:400 clamp(1.7rem,3.6vw,2.2rem)/1.12 var(--display);margin:.2rem 0 .9rem}
+.small-acts p{margin:0 0 .95rem;line-height:1.6}
+.small-acts .eyebrow{margin:0}
+.small-acts figure{margin:1.2rem 0 1.3rem;max-width:30rem}
+.small-acts figure img{display:block;width:100%;height:auto}
+.small-acts figcaption{font-size:.9rem;color:var(--muted);margin:.45rem 0 0}
+.small-acts-more{padding-top:.2rem}
+@media(max-width:40rem){.small-acts-in{padding:1.2rem 1.1rem .8rem}}
