@@ -172,3 +172,6 @@
 #evidence p>.link-btn+.link-btn{margin-left:1.6rem}
 @media(max-width:47.99rem){#evidence p>.link-btn+.link-btn{margin-left:0}}
 #ai .chart-note+.fold{margin-top:1.6rem}
+@media(min-width:60rem){#records #filters .f-check:not(#pardon-review){padding-left:1.4rem}}
+[data-network] main{padding-top:0;margin-top:0}
+[data-network] .mapband{margin-top:0}
