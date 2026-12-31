@@ -5620,5 +5620,51 @@
       "clips/press-a1228a.jpg"
     ],
     "public_note": ""
+  },
+  "A1229": {
+    "date": "1881-09-06",
+    "images": [
+      "clips/press-a1229a.jpg"
+    ],
+    "public_note": "The Baltimore postcard threatens dissection. The verse from Danville, Virginia, appears separately at the end of the article."
+  },
+  "A1230": {
+    "date": "1901-10-19",
+    "images": [
+      "clips/press-a1230a.jpg"
+    ],
+    "public_note": "This notice predicts what would happen to Czolgosz’s body. The same prediction appeared in two other Pennsylvania papers."
+  },
+  "A1231": {
+    "date": "1901-10-25",
+    "images": [
+      "clips/press-a1231a.jpg"
+    ],
+    "public_note": "This item repeats the October 19 prediction in Public Opinion."
+  },
+  "A1232": {
+    "date": "1901-10-31",
+    "images": [
+      "clips/press-a1232a.jpg"
+    ],
+    "public_note": "The paper printed this prediction on October 31, two days after the execution."
+  },
+  "A1233": {
+    "date": "1901-10-30",
+    "images": [
+      "clips/press-a1233a.jpg",
+      "clips/press-a1233b.jpg",
+      "clips/press-a1233c.jpg",
+      "clips/press-a1233d.jpg",
+      "clips/press-a1233e.jpg"
+    ],
+    "public_note": "The article continues on page 2. The Inquirer reports that quicklime and acids went into the grave."
+  },
+  "A1234": {
+    "date": "1901-10-30",
+    "images": [
+      "clips/press-a1234a.jpg"
+    ],
+    "public_note": "The Post reports that officials found a test of quicklime unsatisfactory and poured acid into the coffin. The Philadelphia Inquirer reports both quicklime and acids."
   }
 }

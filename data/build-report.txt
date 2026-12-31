@@ -6,10 +6,10 @@ THE NUMBERS ON THE SITE
   other disposition                 153
   unknown                            68
   all records, every year           484
-  newspaper catalog rows           1421
+  newspaper catalog rows           1427   (was 1421)
 
 WHAT CHANGED SINCE THE LAST BUILD
-  Nothing that changes a number.
+  new articles: 6 (ChatGPT: 6)
 
 TO LOOK AT
   excluded by master:
@@ -44,6 +44,10 @@ TO LOOK AT
     - Article H0329 (Smithfield Times, 1954-01-14): the article type "Retrospective" is new. It appears under "All" in the press section but under none of the filters.
     - Article H0330 (Danville Bee, 1951-01-04): the article type "Editorial" is new. It appears under "All" in the press section but under none of the filters.
     - Article H0069 (Peninsula Enterprise, 1900-10-27): the article type "Newspaper clipping" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A1229 (The Daily News (Lynchburg, Va.), 1881-09-06): the article type "Related execution report" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A1232 (The Fulton County News (McConnellsburg, Pa.), 1901-10-31): the article type "Related execution report" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A1233 (The Philadelphia Inquirer (Philadelphia, Pa.), 1901-10-30): the article type "Related execution report" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A1234 (The Pittsburg Post (Pittsburgh, Pa.), 1901-10-30): the article type "Related execution report" is new. It appears under "All" in the press section but under none of the filters.
     - 10 articles have no Genre (Reporting or Editorial), so they appear under neither: A0689, A0695, A0696, A0697, A0698, A0716, A0718, A0768, A0770, A0779
   link broken:
     - Article A0125 (Staunton Daily News, 1904-02-11) points to the execution ID "anat-19040212-unknown-01", which is not in the Executions tab. Shown as a general article.
@@ -76,7 +80,7 @@ TO LOOK AT
 
 FULL REGISTER AND EVIDENCE
   Board or school 177, other 188, unresolved 119
-  Distinct clippings 1350, catalog rows without a reading 0
+  Distinct clippings 1356, catalog rows without a reading 0
   Death records 249, pages 251
   Court entries 68, people 63
   Family relationships 310 people, 702 relatives, 25 names withheld
