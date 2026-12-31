@@ -1,0 +1,81 @@
+{
+  "batch": "2026-12-30-newspapers-a",
+  "date": "2026-12-30",
+  "contributor": "ChatGPT",
+  "area": "newspapers",
+  "branch": "research/newspapers-2026-12-30",
+  "starting_commit": "515e80e19ac390ea41486407001074bc18b31860",
+  "master_fields": [
+    "Article ID",
+    "Article type",
+    "Newspaper",
+    "Issue date",
+    "Page",
+    "Archive",
+    "Page URL",
+    "Transcription",
+    "Clip file",
+    "Topic / headline",
+    "Notes",
+    "Found by",
+    "Clip check",
+    "Genre",
+    "Reading"
+  ],
+  "articles": {
+    "A1229": {
+      "date": "1881-09-06",
+      "status": "complete",
+      "images": [
+        "clips/press-a1229a.jpg"
+      ],
+      "public_note": "The Baltimore postcard threatens dissection. The verse from Danville, Virginia, appears separately at the end of the article."
+    },
+    "A1230": {
+      "date": "1901-10-19",
+      "status": "complete",
+      "images": [
+        "clips/press-a1230a.jpg"
+      ],
+      "public_note": "This notice predicts what would happen to Czolgosz’s body. The same prediction appeared in two other Pennsylvania papers."
+    },
+    "A1231": {
+      "date": "1901-10-25",
+      "status": "complete",
+      "images": [
+        "clips/press-a1231a.jpg"
+      ],
+      "public_note": "This item repeats the October 19 prediction in Public Opinion."
+    },
+    "A1232": {
+      "date": "1901-10-31",
+      "status": "complete",
+      "images": [
+        "clips/press-a1232a.jpg"
+      ],
+      "public_note": "The paper printed this prediction on October 31, two days after the execution."
+    },
+    "A1233": {
+      "date": "1901-10-30",
+      "status": "complete",
+      "images": [
+        "clips/press-a1233a.jpg",
+        "clips/press-a1233b.jpg",
+        "clips/press-a1233c.jpg",
+        "clips/press-a1233d.jpg",
+        "clips/press-a1233e.jpg"
+      ],
+      "public_note": "The article continues on page 2. The Inquirer reports that quicklime and acids went into the grave."
+    },
+    "A1234": {
+      "date": "1901-10-30",
+      "status": "complete",
+      "images": [
+        "clips/press-a1234a.jpg"
+      ],
+      "public_note": "The Post reports that officials found a test of quicklime unsatisfactory and poured acid into the coffin. The Philadelphia Inquirer reports both quicklime and acids."
+    }
+  },
+  "other_records": [],
+  "questions": []
+}
